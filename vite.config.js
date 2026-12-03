@@ -192,8 +192,45 @@ function socialAssets() {
   }
 }
 
+/**
+ * Solo dev server: /prints/<id>/<lato>.webp, i disegni leggeri che in build
+ * scrive scripts/web-prints.js (stessa scelta del file per lato). Senza, in
+ * locale il trittico della scheda mostrava i mockup lisci senza disegno.
+ */
+function devPrints() {
+  const RAW = /^https:\/\/raw\.githubusercontent\.com\/[^/]+\/[^/]+\/main\/public/
+  const cache = new Map()
+  return {
+    name: 'dev-prints',
+    apply: 'serve',
+    configureServer(server) {
+      server.middlewares.use(async (req, res, next) => {
+        const m = /^\/prints\/([^/]+)\/(front|back)\.webp$/.exec(req.url.split('?')[0])
+        if (!m) return next()
+        try {
+          const key = `${m[1]}/${m[2]}`
+          if (!cache.has(key)) {
+            const { mainSide } = await import('./src/lib/printSides.js')
+            const p = readAdminProducts().find((x) => x.id === decodeURIComponent(m[1]))
+            const main = p && mainSide(p)
+            const url = main && (m[2] === main ? p.printFileUrl : p.altPrintFileUrl)
+            const file = url && RAW.test(url) && path.join(server.config.publicDir, decodeURIComponent(url.replace(RAW, '')))
+            if (!file || !existsSync(file)) { res.statusCode = 404; return res.end() }
+            const { default: sharp } = await import('sharp')
+            cache.set(key, await sharp(file).resize({ width: 900 }).webp({ quality: 82 }).toBuffer())
+          }
+          res.setHeader('Content-Type', 'image/webp')
+          res.end(cache.get(key))
+        } catch (err) {
+          next(err)
+        }
+      })
+    },
+  }
+}
+
 export default defineConfig({
-  plugins: [react(), storefrontProducts(), socialAssets()],
+  plugins: [react(), storefrontProducts(), socialAssets(), devPrints()],
   // ffmpeg.wasm avvia un proprio worker: il pre-bundle di Vite lo rompe.
   optimizeDeps: { exclude: ['@ffmpeg/ffmpeg', '@ffmpeg/util'] },
   resolve: {

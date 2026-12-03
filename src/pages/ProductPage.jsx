@@ -622,36 +622,39 @@ export default function ProductPage() {
   // miniature (il trittico li prende dalla libreria dei mockup lisci).
   const isDetail = (u) => /-(front|collar)-\d+\./.test(u)
   const allOwners = buildImageOwnership(product?.colors, product?.images || [], product?.imageColors)
-  // Il trittico di un colore. Il retro stampato e' il render Gelato vero;
-  // fronte, retro liscio e colletto vengono dalla libreria dei mockup lisci
-  // (src/data/mockupLibrary.js), la stessa inquadratura di Gelato.
-  // Con "Front": fronte + disegno sul petto, retro liscio, colletto.
+  // Il trittico di un colore, sul lato MOSTRATO (non su quello principale):
+  // grande il lato stampato, piccoli l'altro lato liscio e il colletto.
+  // Mockup lisci dalla libreria (src/data/mockupLibrary.js, stessa inquadratura
+  // di Gelato) con sopra il disegno nell'area di stampa reale.
+  // Unica eccezione: il retro di una maglia back usa il render Gelato vero,
+  // se e' stampato. I render delle maglie front no: Gelato li manda misti
+  // (fronti stampati, retro lisci, angoli storti), e fino al 3/12 il fronte
+  // stampato finiva nel riquadro "Back" sia con Front sia con Back.
   // Lato scelto in admin per ogni foto (B/F): 'front' | 'back' | assente.
   const sideOf = (u) => product?.imageSides?.[u] || null
-  const lookFor = (back) => {
+  const shownSide = activeSide || mainSide(product) || 'back'
+  const lookFor = (img) => {
     // Una foto con un lato scelto in admin (B/F) si mostra cosi' com'e', mai come trittico.
     // I capi Zack (felpe comprese) non usano la libreria della tee 64000.
-    if (isZack || (back && sideOf(back))) return null
-    const color = back && allOwners.get(back)?.id
+    if (isZack || (img && sideOf(img))) return null
+    const color = img && allOwners.get(img)?.id
     const plainFront = plainMockup(color, 'front')
+    const plainBack  = plainMockup(color, 'back')
     if (!color || !plainFront) return null
-    const frontMode = altPrint && activeSide === 'front'
-    // Mockup Gelato senza stampa (fronte liscio, vedi findBlankMockups): al suo
-    // posto il retro liscio con il disegno sopra.
-    const blankBack = !frontMode && product.blankImages?.includes(back) && !!plainMockup(color, 'back')
     // Disegni leggeri generati alla build (scripts/web-prints.js): public/designs
     // non va nel deploy.
     const print = (side) => `/prints/${product.id}/${side}.webp`
-    return {
-      frontMode,
-      finished: color === finishedColor,
-      main:   frontMode ? plainFront : blankBack ? plainMockup(color, 'back') : back,
-      side:   frontMode ? plainMockup(color, 'back') : plainFront,
-      collar: plainFront,
-      overlay: frontMode ? { src: print('front'), area: FRONT_PRINT_AREA }
-        : blankBack ? { src: print('back'), area: BACK_PRINT_AREA }
-        : null,
+    const base = { finished: color === finishedColor, collar: plainFront }
+    if (shownSide === 'front') {
+      return { ...base, frontMode: true, main: plainFront, side: plainBack,
+        overlay: { src: print('front'), area: FRONT_PRINT_AREA } }
     }
+    // Retro: il render Gelato vale solo per le maglie back e solo se e'
+    // stampato (findBlankMockups); altrimenti retro liscio + disegno.
+    const gelatoBack = mainSide(product) === 'back' && !product.blankImages?.includes(img)
+    if (gelatoBack || !plainBack) return { ...base, frontMode: false, main: img, side: plainFront, overlay: null }
+    return { ...base, frontMode: false, main: plainBack, side: plainFront,
+      overlay: { src: print('back'), area: BACK_PRINT_AREA } }
   }
   // In galleria: le foto hero e un solo retro per colore. Fronte e colletto non
   // hanno una miniatura propria: compaiono insieme al retro del loro colore.
@@ -775,6 +778,7 @@ export default function ProductPage() {
   // colore d'apertura e non un flag "prima volta": in sviluppo StrictMode
   // esegue l'effetto due volte e il flag verrebbe consumato dal primo giro.
   const openingColor = useRef(videoInfo ? selectedColor : null)
+  const colorJump = useRef(null) // indice su cui la galleria sta andando per il colore scelto
   useEffect(() => {
     if (openingColor.current !== null) {
       if (selectedColor === openingColor.current) return
@@ -786,11 +790,18 @@ export default function ProductPage() {
     const colorObj = product.colors.find(c => c.id === selectedColor)
     if (!colorObj) return
     const idx = findColorImageIndex(colorObj, product.colors, displayImages, product.imageColors)
-    if (idx >= 0 && idx !== activeImage) setActiveImage(idx)
+    if (idx >= 0 && idx !== activeImage) { colorJump.current = idx; setActiveImage(idx) }
   }, [selectedColor])
 
-  // Reverse sync: when the active gallery image is a color variant, highlight its swatch
+  // Reverse sync: when the active gallery image is a color variant, highlight its swatch.
+  // Mentre la galleria sta andando sul colore scelto (colorJump) l'immagine
+  // vecchia non deve rimettere il suo colore: all'apertura lo swatch passava
+  // al colore dell'immagine 1 e la galleria a quello d'apertura (Flareon:
+  // swatch Red, maglia nera; 3/12).
   useEffect(() => {
+    const jump = colorJump.current
+    colorJump.current = null // vale un giro solo: non resta mai appeso
+    if (jump !== null && jump !== activeImage) return
     if (activeImage < 0 || !product?.colors || !displayImages) return
     const match = findImageColor(activeImage, product.colors, displayImages, product.imageColors)
     if (match && match.id !== selectedColor) setSelectedColor(match.id)
@@ -834,22 +845,27 @@ export default function ProductPage() {
     ...(product?.sidePhotos?.[side] || []),
   ]
   const neutral = galleryFilter(shownBase.filter((u) => !sideOf(u)))
-  const frontGallery  = altPrint && activeSide === 'front'
+  // Lato alternativo (Front su una back, Back su una front): il video e le
+  // foto senza colore mostrano l'altro lato, quindi via. Sulle maglie front
+  // solo trittici anche sul lato principale: i render Gelato senza colore
+  // sono misti (retro lisci, colletti). Zack ha la sua galleria.
+  const altGallery    = !isZack && altPrint
+  const looksOnly     = !isZack && (altPrint || mainSide(product) === 'front')
   const displayImages = [
-    ...(frontGallery ? neutral.filter((u) => lookFor(u)) : neutral),
+    ...(looksOnly ? neutral.filter((u) => lookFor(u)) : neutral),
     ...(activeSide ? sideExtras(activeSide) : []),
   ]
-  const galleryVideo  = frontGallery ? null : videoInfo
+  const galleryVideo  = altGallery ? null : videoInfo
   // Cambiando lato si riparte dalla prima vista di quel lato.
   const sideSwitched = useRef(false)
   useEffect(() => {
     if (!sideSwitched.current) { sideSwitched.current = true; return }
-    if (!frontGallery && videoInfo) { setActiveImage(-1); return }
+    if (!altGallery && videoInfo) { setActiveImage(-1); return }
     // Resta sul colore scelto, nella lista del nuovo lato.
     const colorObj = product?.colors?.find(c => c.id === selectedColor)
     const idx = colorObj ? findColorImageIndex(colorObj, product.colors, displayImages, product.imageColors) : -1
     setActiveImage(idx >= 0 ? idx : 0)
-  }, [frontGallery]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [altGallery]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // Random starting image — shuffle on every product open (not on re-render).
   //
