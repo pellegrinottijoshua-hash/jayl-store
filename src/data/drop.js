@@ -24,7 +24,7 @@ export const drop = {
       "farfetch-d-t-shirt"
     ],
     "startsAt": "2026-11-23T00:15:00Z",
-    "endsAt": "2026-12-02T00:15:00Z",
+    "endsAt": "2026-12-08T00:15:00Z",
     "cap": 20,
     "caps": {},
     "dropPrice": 2000,
