@@ -8,6 +8,8 @@ import { shortProductName as shortName } from '@/lib/utils'
 import { homeVideoSrc, stripSourceRect } from '@/lib/heroVideo'
 import NewMark from './NewMark'
 import ShippedPrice from './ShippedPrice'
+import KineticLine from './KineticLine'
+import TrustLine from './TrustLine'
 import { VIDEO_VIGNETTE } from './videoVignette'
 
 /**
@@ -246,6 +248,7 @@ export default function DropHero() {
   return (
     <div className="relative flex-1 min-h-0 flex flex-col pt-[84px]">
       <NewMark word={(showingCurrent && cfg.current.headline) || 'NEW'} />
+      <KineticLine text="Wearable art · printed for you" />
 
       {/* Palco: occhio all'altezza del bordo alto (che resta dritto), cosi' curva solo il bordo basso. Prima: occhio sopra il bordo alto, cosi' sia il
           bordo alto sia quello basso delle schede curvano verso il basso al
@@ -394,7 +397,8 @@ export default function DropHero() {
         )}
       </motion.div>
 
-      <ShippedPrice cents={price} />
+      <ShippedPrice cents={price} className="pt-3 pb-2" />
+      <TrustLine className="pb-4" />
     </div>
   )
 }

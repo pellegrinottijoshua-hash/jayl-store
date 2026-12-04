@@ -6,7 +6,8 @@ import { Star } from 'lucide-react'
  * allo shop. Il valore è quello che Etsy mostra nello shop: va aggiornato a
  * mano qui sotto quando cambia in modo visibile.
  */
-const RATING = 4.9
+// Esportato: lo riusa la riga sotto il prezzo della home (TrustLine).
+export const RATING = 4.9
 const SHOP_URL = 'https://www.etsy.com/shop/JaylArtStore'
 const ETSY_ORANGE = '#E0693A'
 

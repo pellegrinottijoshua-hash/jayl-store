@@ -5,6 +5,8 @@ import { getProductById } from '@/data/products'
 import { getDrop } from '../../../api/_lib/drop.js'
 import NewMark from './NewMark'
 import ShippedPrice from './ShippedPrice'
+import KineticLine from './KineticLine'
+import TrustLine from './TrustLine'
 import { VIDEO_VIGNETTE } from './videoVignette'
 import { homeVideoSrc } from '@/lib/heroVideo'
 import { shortProductName as shortName } from '@/lib/utils'
@@ -77,6 +79,7 @@ export default function DropDesktop() {
       {items.length > 0 && (
         <div className="h-full min-h-[600px] flex flex-col pt-[78px] pb-4">
           <NewMark word={(showingCurrent && cfg.current?.headline) || 'NEW'} fontSize="clamp(2.5rem, 4vw, 3.75rem)" />
+          <KineticLine text="Wearable art · printed for you" className="mb-2" />
 
 
           <div className="flex-1 flex items-center justify-center gap-6 xl:gap-10 px-8">
@@ -89,7 +92,7 @@ export default function DropDesktop() {
                   to={`/product/${p.id}`}
                   onMouseEnter={() => replay(i)}
                   className="group relative block overflow-hidden bg-off-black"
-                  style={{ height: 'min(calc(100svh - 295px), 820px)', aspectRatio: '2 / 3' }}
+                  style={{ height: 'min(calc(100svh - 345px), 820px)', aspectRatio: '2 / 3' }}
                 >
                   {/* Col video niente foto sotto: si vedeva per un attimo prima del primo fotogramma. */}
                   {!src && <img src={photo} alt={p.altText || p.name} className="absolute inset-0 w-full h-full object-cover" style={{ objectPosition: '50% 30%' }} />}
@@ -123,6 +126,7 @@ export default function DropDesktop() {
           </div>
 
           <ShippedPrice cents={price} className="pt-4" fontSize="clamp(2.25rem, 3.6vw, 3.25rem)" />
+          <TrustLine className="pt-3" />
         </div>
       )}
     </>
