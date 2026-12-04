@@ -12,12 +12,11 @@ export default function KineticLine({ text, className = '' }) {
   const reduce = useReducedMotion()
   const words = text.split(' ')
   return (
-    <p
-      aria-label={text}
-      className={`text-center text-cream/60 text-[11px] tracking-[0.32em] pl-[0.32em] uppercase leading-none select-none ${className}`}
-    >
+    // Niente aria-label + parole nascoste (come NewMark): su un <p> l'etichetta
+    // non conta per i lettori di schermo, che leggono il testo delle parole.
+    <p className={`text-center text-cream/60 text-[11px] tracking-[0.32em] pl-[0.32em] uppercase leading-none select-none ${className}`}>
       {words.map((w, i) => (
-        <span key={i} aria-hidden>
+        <span key={i}>
           <motion.span
             className="inline-block will-change-transform"
             initial={reduce ? false : { opacity: 0, y: '0.4em', filter: 'blur(8px)' }}
