@@ -70,13 +70,10 @@ export const useCartStore = create(
 
       clearCart: () => set({ items: [] }),
 
-      get itemCount() {
-        return get().items.reduce((sum, i) => sum + i.quantity, 0)
-      },
-
-      get subtotal() {
-        return get().items.reduce((sum, i) => sum + i.unitPrice * i.quantity, 0)
-      },
+      // Niente getter qui (c'erano itemCount e subtotal): persist li leggeva
+      // al primo caricamento, quando get() e' ancora vuoto, e il carrello
+      // salvato non tornava mai (scripts/test-cart-persist.js). Conteggio e
+      // totale li calcola chi li mostra (Navbar, CartDrawer, Checkout).
     }),
     {
       name: 'jayl-cart',
