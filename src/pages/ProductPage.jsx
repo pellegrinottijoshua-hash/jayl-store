@@ -16,7 +16,7 @@ import { shownColors, imagesForShownColors } from '@/lib/shownColors'
 import { sizeGuideFor, bySize } from '@/data/sizeGuides'
 import { sidesFor, mainSide } from '@/lib/printSides'
 import { isZackProduct, JAYL_HOME } from '@/lib/world'
-import { plainMockup } from '@/data/mockupLibrary'
+import { plainMockup, FRONT_PRINT_AREA, BACK_PRINT_AREA } from '@/data/mockupLibrary'
 import { useDropStatus } from '@/hooks/useDropStatus'
 import { dropWindowState, BEFORE, LIVE, CLOSED } from '@/components/drop/dropWindowState'
 import { getDrop, productState, capFor, basePriceFor, DROP } from '../../api/_lib/drop.js'
@@ -277,13 +277,8 @@ function StarRating({ value, onChange, isLight }) {
 // com'e' la stampa dietro e com'e' finito il colletto. Desktop: retro grande
 // a sinistra, fronte e colletto impilati a destra. Mobile: retro sopra,
 // fronte e colletto affiancati sotto.
-// Area di stampa del fronte sul mockup Gelato Gildan 64000, ricavata da
-// maglie front vere (file di stampa ↔ dove Gelato lo mostra nel suo render):
-// il canvas 3661×4843 copre x 32,5→67,5% e y 24,4→71,5% dell'immagine.
-const FRONT_PRINT_AREA = { left: 0.325, top: 0.244, width: 0.35, height: 0.471 }
-// Stesso calcolo per il retro, misurato su un render Gelato stampato
-// (Kabutops sand) contro il retro liscio dello stesso colore.
-const BACK_PRINT_AREA = { left: 0.348, top: 0.175, width: 0.301, height: 0.396 }
+// Le aree di stampa (FRONT_PRINT_AREA, BACK_PRINT_AREA) stanno in
+// mockupLibrary: le usano anche le miniature Front/Back della home.
 const areaStyle = (a) => ({ left: `${a.left * 100}%`, top: `${a.top * 100}%`, width: `${a.width * 100}%`, height: `${a.height * 100}%` })
 // Colletto: una fascia su scollo e spalle, tagliata sopra l'area di stampa
 // (che parte al 24,4%), cosi' il logo del petto non entra mai
