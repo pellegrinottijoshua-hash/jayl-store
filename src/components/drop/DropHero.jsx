@@ -6,6 +6,8 @@ import { getProductById } from '@/data/products'
 import { getDrop } from '../../../api/_lib/drop.js'
 import { shortProductName as shortName } from '@/lib/utils'
 import { homeVideoSrc, stripSourceRect } from '@/lib/heroVideo'
+import { openingColor, sideLooks } from '@/lib/homeFace'
+import { trackUmami } from '@/lib/analytics'
 import NewMark from './NewMark'
 import ShippedPrice from './ShippedPrice'
 import KineticLine from './KineticLine'
@@ -316,7 +318,8 @@ export default function DropHero() {
                   onClick={(e) => {
                     if (moved.current) { e.preventDefault(); moved.current = false; return }
                     // Una laterale non apre il prodotto: la porta davanti.
-                    if (!isCenter) { e.preventDefault(); goTo(s) }
+                    if (!isCenter) { e.preventDefault(); goTo(s); return }
+                    trackUmami('home-choose', { id: p.id, layout: 'mobile' })
                   }}
                   className="absolute left-0 top-0"
                   style={{ transformStyle: 'preserve-3d' }}
@@ -358,19 +361,27 @@ export default function DropHero() {
         {stage.w > 0 && (
           <div
             className="absolute inset-x-0 z-20 pointer-events-none text-center"
-            style={{ top: `calc(50% + ${H / 2 - 38}px)` }}
+            style={{ top: `calc(50% + ${H / 2 - 50}px)` }}
           >
             <AnimatePresence mode="wait" initial={false}>
-              <motion.p
+              <motion.div
                 key={current.id}
                 initial={{ opacity: 0, y: 4 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: 0.25 }}
-                className="text-white text-[11px] tracking-[0.32em] uppercase pl-[0.32em]"
               >
-                {shortName(current.name)}
-              </motion.p>
+                <p className="text-white text-[11px] tracking-[0.32em] uppercase pl-[0.32em]">
+                  {shortName(current.name)}
+                </p>
+                {/* Fronte o retro si sceglie nella scheda: qui solo il suggerimento,
+                    e solo se il pezzo li ha davvero tutti e due in quel colore. */}
+                {sideLooks(current, openingColor(current, showingCurrent ? cfg.current : null)).length === 2 && (
+                  <p className="mt-1.5 text-white/65 text-[9px] tracking-[0.32em] uppercase pl-[0.32em]">
+                    tap · front/back
+                  </p>
+                )}
+              </motion.div>
             </AnimatePresence>
           </div>
         )}
