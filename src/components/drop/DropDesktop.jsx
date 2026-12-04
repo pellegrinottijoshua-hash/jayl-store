@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { useReducedMotion } from 'framer-motion'
+import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion'
 import { getProductById } from '@/data/products'
 import { getDrop } from '../../../api/_lib/drop.js'
 import NewMark from './NewMark'
@@ -10,6 +10,9 @@ import TrustLine from './TrustLine'
 import { VIDEO_VIGNETTE } from './videoVignette'
 import { homeVideoSrc } from '@/lib/heroVideo'
 import { shortProductName as shortName } from '@/lib/utils'
+import { openingColor, sideLooks } from '@/lib/homeFace'
+import { trackUmami } from '@/lib/analytics'
+import SideThumbs from './SideThumbs'
 
 /**
  * Il drop su desktop: NEW animato come sul telefono, la scia dorata del tempo
@@ -23,10 +26,55 @@ import { shortProductName as shortName } from '@/lib/utils'
  * video riparte dall'inizio. I bordi sfumano nel nero della pagina, come nel
  * cilindro del telefono (videoVignette). Con "riduci movimento" o il
  * risparmio dati restano le foto.
+ *
+ * Le schede entrano una dopo l'altra e si inclinano appena verso il mouse
+ * (≤4°, solo con mouse vero). In fondo: le miniature Front/Back del colore
+ * d'apertura, il nome e «Choose yours», che compare al passaggio (sempre
+ * visibile dove l'hover non esiste, come sui tablet).
  */
 
 // Tempo massimo di attesa perche' i tre video siano pronti: dopo, parte chi c'e'.
 const START_TIMEOUT_MS = 2500
+// Le miniature Front/Back arrivano dopo i video: fuori dal primo caricamento.
+const THUMBS_DELAY_MS = 1200
+const EASE_OUT_EXPO = [0.16, 1, 0.3, 1]
+const TILT_DEG = 4
+const FINE_POINTER = '(hover: hover) and (pointer: fine)'
+
+// Una scheda: ingresso a cascata (contenitore esterno) e tilt (interno). Il
+// tilt sta attorno al Link e non sul <video>: Chrome disegna il video su un
+// suo livello e la sfumatura deve restargli sopra.
+function DesktopCard({ index, reduce, children }) {
+  const rx = useMotionValue(0)
+  const ry = useMotionValue(0)
+  const rotateX = useSpring(rx, { stiffness: 150, damping: 18 })
+  const rotateY = useSpring(ry, { stiffness: 150, damping: 18 })
+  const [tilt] = useState(() => !reduce && typeof window !== 'undefined' && window.matchMedia(FINE_POINTER).matches)
+
+  const onMove = (e) => {
+    if (!tilt) return
+    const r = e.currentTarget.getBoundingClientRect()
+    ry.set(((e.clientX - r.left) / r.width - 0.5) * 2 * TILT_DEG)
+    rx.set(-((e.clientY - r.top) / r.height - 0.5) * 2 * TILT_DEG)
+  }
+  const onLeave = () => { rx.set(0); ry.set(0) }
+
+  return (
+    <motion.div
+      initial={reduce ? false : { opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5, delay: 0.2 + index * 0.12, ease: EASE_OUT_EXPO }}
+    >
+      <motion.div
+        style={tilt ? { rotateX, rotateY, transformPerspective: 900 } : undefined}
+        onPointerMove={onMove}
+        onPointerLeave={onLeave}
+      >
+        {children}
+      </motion.div>
+    </motion.div>
+  )
+}
 
 export default function DropDesktop() {
   const cfg = getDrop()
@@ -43,6 +91,11 @@ export default function DropDesktop() {
   const price = showingCurrent ? cfg.current.dropPrice : cfg.archivePrice
   const withVideo = !reduceMotion && !saveData
 
+  const [thumbsReady, setThumbsReady] = useState(false)
+  useEffect(() => {
+    const t = setTimeout(() => setThumbsReady(true), THUMBS_DELAY_MS)
+    return () => clearTimeout(t)
+  }, [])
 
   // I tre video partono insieme: si aspetta che abbiano tutti dati.
   const videos = useRef([])
@@ -86,12 +139,14 @@ export default function DropDesktop() {
             {items.map((p, i) => {
               const src = withVideo ? homeVideoSrc(entry, p) : null
               const photo = entry?.heroImages?.[p.id] ?? p.heroImage ?? p.image
+              const looks = sideLooks(p, openingColor(p, entry))
               return (
+                <DesktopCard key={p.id} index={i} reduce={reduceMotion}>
                 <Link
-                  key={p.id}
                   to={`/product/${p.id}`}
                   onMouseEnter={() => replay(i)}
-                  className="group relative block overflow-hidden bg-off-black"
+                  onClick={() => trackUmami('home-choose', { id: p.id, layout: 'desktop' })}
+                  className="group relative block overflow-hidden bg-off-black isolate"
                   style={{ height: 'min(calc(100svh - 345px), 820px)', aspectRatio: '2 / 3' }}
                 >
                   {/* Col video niente foto sotto: si vedeva per un attimo prima del primo fotogramma. */}
@@ -117,10 +172,17 @@ export default function DropDesktop() {
                       la sfumatura, e in fondo alla scheda restava una riga del video.
                       -1px: col bordo esatto la foto sporgeva di un pixel. */}
                   <div aria-hidden className="absolute -inset-px z-[1] pointer-events-none" style={{ background: VIDEO_VIGNETTE }} />
-                  <p className="absolute z-[2] inset-x-0 bottom-5 text-center text-white text-[11px] tracking-[0.32em] uppercase pl-[0.32em]">
-                    {shortName(p.name)}
-                  </p>
+                  <div className="absolute z-[2] inset-x-0 bottom-4 flex flex-col items-center gap-2.5 pointer-events-none">
+                    {thumbsReady && <SideThumbs looks={looks} size={40} />}
+                    <p className="text-center text-white text-[11px] tracking-[0.32em] uppercase pl-[0.32em]">
+                      {shortName(p.name)}
+                    </p>
+                    <p className="text-accent text-[10px] tracking-[0.32em] uppercase pl-[0.32em] opacity-0 translate-y-1 transition duration-300 group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0 [@media(hover:none)]:opacity-100 [@media(hover:none)]:translate-y-0">
+                      Choose yours →
+                    </p>
+                  </div>
                 </Link>
+                </DesktopCard>
               )
             })}
           </div>
