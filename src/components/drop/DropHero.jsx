@@ -11,7 +11,6 @@ import { trackUmami } from '@/lib/analytics'
 import NewMark from './NewMark'
 import ShippedPrice from './ShippedPrice'
 import KineticLine from './KineticLine'
-import TrustLine from './TrustLine'
 import { VIDEO_VIGNETTE } from './videoVignette'
 
 /**
@@ -408,8 +407,7 @@ export default function DropHero() {
         )}
       </motion.div>
 
-      <ShippedPrice cents={price} className="pt-3 pb-2" />
-      <TrustLine className="pb-4" />
+      <ShippedPrice cents={price} className="pt-3 pb-4" />
     </div>
   )
 }

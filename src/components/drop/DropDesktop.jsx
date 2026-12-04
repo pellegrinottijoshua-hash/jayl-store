@@ -6,13 +6,10 @@ import { getDrop } from '../../../api/_lib/drop.js'
 import NewMark from './NewMark'
 import ShippedPrice from './ShippedPrice'
 import KineticLine from './KineticLine'
-import TrustLine from './TrustLine'
 import { VIDEO_VIGNETTE } from './videoVignette'
 import { homeVideoSrc } from '@/lib/heroVideo'
 import { shortProductName as shortName } from '@/lib/utils'
-import { openingColor, sideLooks } from '@/lib/homeFace'
 import { trackUmami } from '@/lib/analytics'
-import SideThumbs from './SideThumbs'
 
 /**
  * Il drop su desktop: NEW animato come sul telefono, la scia dorata del tempo
@@ -36,7 +33,6 @@ import SideThumbs from './SideThumbs'
 // Tempo massimo di attesa perche' i tre video siano pronti: dopo, parte chi c'e'.
 const START_TIMEOUT_MS = 2500
 // Le miniature Front/Back arrivano dopo i video: fuori dal primo caricamento.
-const THUMBS_DELAY_MS = 1200
 const EASE_OUT_EXPO = [0.16, 1, 0.3, 1]
 const TILT_DEG = 4
 const FINE_POINTER = '(hover: hover) and (pointer: fine)'
@@ -91,12 +87,6 @@ export default function DropDesktop() {
   const price = showingCurrent ? cfg.current.dropPrice : cfg.archivePrice
   const withVideo = !reduceMotion && !saveData
 
-  const [thumbsReady, setThumbsReady] = useState(false)
-  useEffect(() => {
-    const t = setTimeout(() => setThumbsReady(true), THUMBS_DELAY_MS)
-    return () => clearTimeout(t)
-  }, [])
-
   // I tre video partono insieme: si aspetta che abbiano tutti dati.
   const videos = useRef([])
   const videoKey = items.map((p) => homeVideoSrc(entry, p) || '').join('|')
@@ -139,7 +129,6 @@ export default function DropDesktop() {
             {items.map((p, i) => {
               const src = withVideo ? homeVideoSrc(entry, p) : null
               const photo = entry?.heroImages?.[p.id] ?? p.heroImage ?? p.image
-              const looks = sideLooks(p, openingColor(p, entry))
               return (
                 <DesktopCard key={p.id} index={i} reduce={reduceMotion}>
                 <Link
@@ -173,7 +162,6 @@ export default function DropDesktop() {
                       -1px: col bordo esatto la foto sporgeva di un pixel. */}
                   <div aria-hidden className="absolute -inset-px z-[1] pointer-events-none" style={{ background: VIDEO_VIGNETTE }} />
                   <div className="absolute z-[2] inset-x-0 bottom-4 flex flex-col items-center gap-2.5 pointer-events-none">
-                    {thumbsReady && <SideThumbs looks={looks} size={40} />}
                     <p className="text-center text-white text-[11px] tracking-[0.32em] uppercase pl-[0.32em]">
                       {shortName(p.name)}
                     </p>
@@ -188,7 +176,6 @@ export default function DropDesktop() {
           </div>
 
           <ShippedPrice cents={price} className="pt-4" fontSize="clamp(2.25rem, 3.6vw, 3.25rem)" />
-          <TrustLine className="pt-3" />
         </div>
       )}
     </>
