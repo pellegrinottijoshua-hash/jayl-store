@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { motion, useReducedMotion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { X, Plus, Minus, ShoppingBag, ArrowRight } from 'lucide-react'
 import { useCartStore } from '@/store/cartStore'
@@ -19,9 +20,25 @@ function livePriceFor(item, cfg) {
   return basePriceFor(item.product.id, sizeObj, item.product, cfg) + (frameObj?.price ?? 0)
 }
 
-export default function CartDrawer() {
+// Il pezzo appena aggiunto entra nel cassetto scorrendo da destra con un
+// lampo oro, e la quantita' fa un piccolo pop quando cambia: il cassetto si
+// apre sopra l'icona del carrello, quindi e' qui che si vede l'aggiunta.
+// `known`: i pezzi (e le quantita') gia' visti, cosi' al caricamento della
+// pagina il carrello salvato non si anima. Spento nel mondo Zack
+// (withMotion) e con "riduci movimento".
+const GOLD_FLASH = 'rgba(196, 163, 90, 0.15)'
+const GOLD_NONE  = 'rgba(196, 163, 90, 0)'
+
+export default function CartDrawer({ withMotion = true }) {
   const { items, isOpen, closeCart, removeItem, updateQuantity } = useCartStore()
   const drawerRef = useRef(null)
+  const reduce = useReducedMotion()
+  const animateItems = withMotion && !reduce
+  const known = useRef(null)
+  if (known.current === null) known.current = new Map(items.map((i) => [i.variantKey, i.quantity]))
+  useEffect(() => {
+    known.current = new Map(items.map((i) => [i.variantKey, i.quantity]))
+  }, [items])
 
   const cfg      = getDrop()
   const subtotal = items.reduce((sum, i) => sum + livePriceFor(i, cfg) * i.quantity, 0)
@@ -109,8 +126,16 @@ export default function CartDrawer() {
             <ul className="space-y-6">
               {items.map((item) => {
                 const price = livePriceFor(item, cfg)
+                const isNew = animateItems && !known.current.has(item.variantKey)
+                const bumped = animateItems && known.current.has(item.variantKey) && known.current.get(item.variantKey) !== item.quantity
                 return (
-                <li key={item.variantKey} className="flex gap-4">
+                <motion.li
+                  key={item.variantKey}
+                  className="flex gap-4 -mx-2 px-2 -my-1 py-1"
+                  initial={isNew ? { opacity: 0, x: 24, backgroundColor: GOLD_FLASH } : false}
+                  animate={{ opacity: 1, x: 0, backgroundColor: GOLD_NONE }}
+                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1], backgroundColor: { duration: 1.2, delay: 0.2 } }}
+                >
                   {/* Thumbnail */}
                   <div className="w-20 h-20 flex-shrink-0 bg-surface-2 overflow-hidden">
                     <img
@@ -167,9 +192,15 @@ export default function CartDrawer() {
                         >
                           <Minus size={12} />
                         </button>
-                        <span className="text-sm font-medium w-5 text-center text-text-primary">
+                        <motion.span
+                          key={item.quantity}
+                          className="text-sm font-medium w-5 text-center text-text-primary"
+                          initial={bumped ? { scale: 1.4 } : false}
+                          animate={{ scale: 1 }}
+                          transition={{ type: 'spring', stiffness: 500, damping: 18 }}
+                        >
                           {item.quantity}
-                        </span>
+                        </motion.span>
                         <button
                           onClick={() => updateQuantity(item.variantKey, item.quantity + 1)}
                           className="w-8 h-8 flex items-center justify-center text-text-secondary hover:text-text-primary transition-colors"
@@ -184,7 +215,7 @@ export default function CartDrawer() {
                       </span>
                     </div>
                   </div>
-                </li>
+                </motion.li>
                 )
               })}
             </ul>

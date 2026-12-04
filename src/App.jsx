@@ -1,5 +1,5 @@
 import { Routes, Route, Navigate, Link, useLocation, useParams } from 'react-router-dom'
-import { useLayoutEffect, useEffect, lazy, Suspense } from 'react'
+import { useLayoutEffect, useEffect, useRef, lazy, Suspense } from 'react'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import CartDrawer from '@/components/cart/CartDrawer'
@@ -91,6 +91,25 @@ function ProductPageFresh() {
   return <ProductPage key={id} />
 }
 
+// Cambio pagina: la pagina nuova entra con una dissolvenza breve (180 ms).
+// Web Animations API sul <main>, niente remount: ScrollToTop e lo stato delle
+// pagine restano come sono. Mai al primo caricamento (non deve ritardare il
+// primo disegno), mai nel mondo Zack, mai con "riduci movimento".
+function usePageFade(ref, pathname, skip) {
+  // Il percorso gia' mostrato: al primo caricamento (anche col doppio giro
+  // di StrictMode in sviluppo) e' lo stesso, quindi niente dissolvenza.
+  const shown = useRef(pathname)
+  useLayoutEffect(() => {
+    if (shown.current === pathname) return
+    shown.current = pathname
+    const el = ref.current
+    if (skip || !el?.animate) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const a = el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' })
+    return () => a.cancel()
+  }, [ref, pathname, skip])
+}
+
 export default function App() {
   const { pathname, search } = useLocation()
   const isAdmin = pathname.startsWith('/admin')
@@ -103,6 +122,8 @@ export default function App() {
 
   useGA4PageTracking()
   useSiteThemeAttribute(isAdmin || isZack)
+  const mainRef = useRef(null)
+  usePageFade(mainRef, pathname, isAdmin || isZack)
   // <html data-world="zack">: il font di Zack (Montserrat, come la scritta del
   // logo) al posto di quelli JAYL, solo nel mondo Zack. Vedi index.css.
   useLayoutEffect(() => {
@@ -114,7 +135,7 @@ export default function App() {
     <>
       <ScrollToTop />
       {!isAdmin && (isZack ? <ZackNavbar /> : <Navbar />)}
-      {!isAdmin && <CartDrawer />}
+      {!isAdmin && <CartDrawer withMotion={!isZack} />}
       {/* Popup email spento (23/11, scelta di Joshua). Il componente resta. */}
 
       <Suspense fallback={null}>
@@ -125,7 +146,7 @@ export default function App() {
 
         {/* ── Public site ──────────────────────────────── */}
         <Route path="*" element={
-          <main>
+          <main ref={mainRef}>
             {away ? null : <Routes>
               <Route path="/"                               element={SITE === 'jayl' ? <HomePage /> : <ZackHomePage />} />
               <Route path="/jayl"                           element={SITE === 'jayl' ? <Navigate to="/" replace /> : <HomePage />} />

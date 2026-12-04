@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { products } from '@/data/products'
 import { shortProductName as shortName } from '@/lib/utils'
 import { useThemeStore } from '@/store/themeStore'
@@ -39,6 +40,17 @@ function useIsDesktop() {
   return desktop
 }
 
+// Parallasse leggera dell'archivio: mentre la sezione attraversa lo schermo
+// le foto scorrono di ±3% dentro la loro cornice. Il contenitore delle foto e'
+// alto il 108% (−4% sopra e sotto), cosi' il bordo non si scopre mai. Con
+// "riduci movimento" niente.
+function useArchiveParallax(ref) {
+  const reduce = useReducedMotion()
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
+  const y = useTransform(scrollYProgress, [0, 1], ['-3%', '3%'])
+  return reduce ? undefined : { y }
+}
+
 function FallingS() {
   return (
     <span
@@ -63,6 +75,8 @@ function FallingS() {
 // foto resta 9:16 al centro, con la stessa foto sfocata dietro a riempire.
 function ArchiveReel({ items }) {
   const trackRef = useRef(null)
+  const sectionRef = useRef(null)
+  const parallax = useArchiveParallax(sectionRef)
   const [idx, setIdx] = useState(0)
 
   useEffect(() => {
@@ -85,6 +99,7 @@ function ArchiveReel({ items }) {
 
   return (
     <section
+      ref={sectionRef}
       data-nav-theme="dark"
       className="relative h-[100svh] min-h-[560px] w-screen bg-off-black overflow-hidden"
       aria-roledescription="carousel"
@@ -116,15 +131,17 @@ function ArchiveReel({ items }) {
                 loading="lazy"
                 className="hidden sm:block absolute inset-0 w-full h-full object-cover scale-110 blur-3xl opacity-35"
               />
-              <div className="relative h-full w-full sm:w-auto sm:aspect-[9/16]">
-                <img
-                  src={src}
-                  alt={p.altText || p.name}
-                  loading={i < 2 ? 'eager' : 'lazy'}
-                  className="absolute inset-0 w-full h-full object-cover"
-                  style={{ objectPosition: '50% 30%' }}
-                  onError={(e) => { e.currentTarget.style.display = 'none' }}
-                />
+              <div className="relative h-full w-full sm:w-auto sm:aspect-[9/16] overflow-hidden">
+                <motion.div className="absolute inset-x-0 -top-[4%] h-[108%]" style={parallax}>
+                  <img
+                    src={src}
+                    alt={p.altText || p.name}
+                    loading={i < 2 ? 'eager' : 'lazy'}
+                    className="absolute inset-0 w-full h-full object-cover"
+                    style={{ objectPosition: '50% 30%' }}
+                    onError={(e) => { e.currentTarget.style.display = 'none' }}
+                  />
+                </motion.div>
                 {/* Testo sopra la foto: bianco vero in entrambe le versioni
                     del sito, la foto e' la stessa. */}
                 <div className="absolute inset-x-0 bottom-0 px-6 pb-14 pt-28 text-center bg-gradient-to-t from-black/70 via-black/25 to-transparent">
@@ -180,6 +197,8 @@ function ArchiveReel({ items }) {
 // all'inizio senza salto visibile.
 function ArchiveStrip({ items }) {
   const ref  = useRef(null)
+  const sectionRef = useRef(null)
+  const parallax = useArchiveParallax(sectionRef)
   const drag = useRef({ active: false, hovered: false, startX: 0, startScroll: 0, moved: false })
 
   useEffect(() => {
@@ -226,7 +245,7 @@ function ArchiveStrip({ items }) {
   const stop = () => { drag.current.active = false }
 
   return (
-    <section data-nav-theme="dark" className="relative h-[100svh] min-h-[560px] w-screen bg-off-black overflow-hidden" aria-label="The Archive">
+    <section ref={sectionRef} data-nav-theme="dark" className="relative h-[100svh] min-h-[560px] w-screen bg-off-black overflow-hidden" aria-label="The Archive">
       <div
         ref={ref}
         className="flex h-full overflow-x-scroll scrollbar-hide select-none cursor-grab active:cursor-grabbing"
@@ -248,14 +267,16 @@ function ArchiveStrip({ items }) {
               onClick={(e) => { if (drag.current.moved) e.preventDefault() }}
               className="group relative shrink-0 w-[33.3333vw] h-full overflow-hidden border-r border-off-black"
             >
-              <img
-                src={p.heroImage ?? p.image}
-                alt={clone ? '' : (p.altText || p.name)}
-                loading="lazy"
-                draggable={false}
-                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03] pointer-events-none"
-                style={{ objectPosition: '50% 30%' }}
-              />
+              <motion.div className="absolute inset-x-0 -top-[4%] h-[108%] pointer-events-none" style={parallax}>
+                <img
+                  src={p.heroImage ?? p.image}
+                  alt={clone ? '' : (p.altText || p.name)}
+                  loading="lazy"
+                  draggable={false}
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03] pointer-events-none"
+                  style={{ objectPosition: '50% 30%' }}
+                />
+              </motion.div>
               <div className="absolute inset-x-0 bottom-0 px-6 pb-12 pt-28 text-center bg-gradient-to-t from-black/70 via-black/25 to-transparent pointer-events-none">
                 <p className="text-white text-[11px] tracking-[0.32em] uppercase">{shortName(p.name)}</p>
                 <p className="font-display font-light text-white text-4xl leading-none mt-2">
