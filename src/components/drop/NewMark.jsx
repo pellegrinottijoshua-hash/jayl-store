@@ -35,7 +35,9 @@ const NEW_FONT = { family: "'Tenor Sans', 'Space Grotesk', sans-serif", weight: 
 
 export default function NewMark({ word = 'NEW', fontSize = 'clamp(4.25rem, 21vw, 8.5rem)' }) {
   const reduce = useReducedMotion()
-  const [shown, setShown] = useState(false)
+  // Con riduci movimento NEW nasce gia' ferma e nitida: niente entrata
+  // sfocata (initial={false} e shown gia' vero al primo render).
+  const [shown, setShown] = useState(!!reduce)
 
   useEffect(() => {
     if (reduce) { setShown(true); return }
@@ -53,7 +55,7 @@ export default function NewMark({ word = 'NEW', fontSize = 'clamp(4.25rem, 21vw,
       aria-label={word}
       className="relative leading-[0.9] flex justify-center select-none mb-3 text-accent [[data-site-theme=cream]_&]:text-ink"
       style={{ fontFamily: NEW_FONT.family, fontWeight: NEW_FONT.weight, fontSize, letterSpacing: NEW_FONT.tracking, paddingLeft: `calc(${NEW_FONT.tracking} + 0.04em)` }}
-      initial="hidden"
+      initial={reduce ? false : 'hidden'}
       animate={shown ? 'shown' : 'hidden'}
     >
       {word.split('').map((l, i) => (

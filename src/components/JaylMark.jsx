@@ -58,7 +58,9 @@ export default function JaylMark({ size = 28, className = '', title = 'JAYL', st
           key={trace}
           d={MARK_D}
           fill="none"
-          stroke="var(--jayl-gold)"
+          // L'oro nello style, non nell'attributo stroke: Firefox non legge
+          // var() negli attributi SVG e il ripasso restava invisibile.
+          style={{ stroke: 'var(--jayl-gold)' }}
           strokeWidth={STROKE}
           strokeLinejoin="round"
           initial={{ pathLength: 0, opacity: 1 }}

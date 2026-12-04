@@ -177,7 +177,7 @@ export default function App() {
       </Suspense>
 
       {!isAdmin && (isZack ? <ZackFooter /> : <Footer />)}
-      {!isAdmin && <CookieBanner zack={isZack} />}
+      {!isAdmin && <CookieBanner zack={isZack} waitForMove={!isZack && (pathname === '/' || pathname === '/jayl')} />}
     </>
   )
 }

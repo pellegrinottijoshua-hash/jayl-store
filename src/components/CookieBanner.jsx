@@ -12,11 +12,29 @@ const COPY = {
   zack: { title: 'Zack doesn’t care about cookies.', sub: 'We do. Analytics & ads, only if you say yes.', yes: 'Fine.' },
 }
 
-export default function CookieBanner({ zack = false }) {
+// Sul telefono il banner e' largo quanto lo schermo (sotto sm, 640 px).
+const NARROW = '(max-width: 639px)'
+const FIRST_MOVE = ['scroll', 'pointerdown', 'keydown', 'wheel']
+
+// waitForMove: nella home JAYL sul telefono il banner coprirebbe prezzo e
+// riga ★ proprio nel primo colpo d'occhio. Li' aspetta il primo gesto
+// (scroll, tocco, tasto); cambiando pagina compare subito. Nessun cookie
+// non essenziale parte prima del si', quindi aspettare non cambia il consenso.
+export default function CookieBanner({ zack = false, waitForMove = false }) {
   const copy = zack ? COPY.zack : COPY.jayl
   const [visible, setVisible] = useState(false)
   const [biting, setBiting]   = useState(false)
   const [bitten, setBitten]   = useState(false)
+  const [moved, setMoved]     = useState(false)
+  const holdForMove = waitForMove && !moved && window.matchMedia?.(NARROW)?.matches
+
+  useEffect(() => {
+    if (!holdForMove) return
+    const go = () => setMoved(true)
+    const opts = { capture: true, passive: true }
+    FIRST_MOVE.forEach((e) => window.addEventListener(e, go, opts))
+    return () => FIRST_MOVE.forEach((e) => window.removeEventListener(e, go, opts))
+  }, [holdForMove])
 
   useEffect(() => {
     let choice = null
@@ -70,7 +88,7 @@ export default function CookieBanner({ zack = false }) {
     setVisible(false)
   }
 
-  if (!visible) return null
+  if (!visible || holdForMove) return null
 
   return (
     <AnimatePresence>

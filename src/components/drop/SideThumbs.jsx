@@ -24,7 +24,8 @@ export default function SideThumbs({ looks, size = 40, className = '' }) {
             <img src={l.base} alt="" decoding="async" className="absolute inset-0 w-full h-full object-contain" />
             <img src={l.print} alt="" decoding="async" className="absolute" style={areaStyle(l.area)} />
           </span>
-          <span className="text-[8px] tracking-[0.25em] pl-[0.25em] uppercase text-white/70">{l.side}</span>
+          {/* Su una pastiglia scura: sopra una maglia bianca il bianco spariva. */}
+          <span className="text-[8px] leading-none tracking-[0.25em] pl-[0.5em] pr-[0.25em] py-[2px] uppercase text-white/85 bg-black/55 rounded-[2px]">{l.side}</span>
         </span>
       ))}
     </motion.div>
