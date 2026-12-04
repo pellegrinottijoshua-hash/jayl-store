@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from 'react'
+import { useReducedMotion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { ShoppingBag, Menu, X, Heart } from 'lucide-react'
 import { useWishlistStore } from '@/store/wishlistStore'
@@ -11,19 +12,40 @@ import JaylMark from '@/components/JaylMark'
 import { JAYL_HOME, ZACK_HOME } from '@/lib/world'
 import ZackMark from '@/components/zack/ZackMark'
 
+// Il logo si disegna una volta per sessione, alla prima pagina: dopo resta
+// fermo anche cambiando pagina o tema (il key qui sotto lo rimonta).
+const DRAW_KEY = 'jaylMarkDrawn'
+let drawPending = (() => {
+  try { return !sessionStorage.getItem(DRAW_KEY) } catch { return false }
+})()
+function markDrawn() {
+  drawPending = false
+  try { sessionStorage.setItem(DRAW_KEY, '1') } catch { /* sessione privata: si ridisegna, pazienza */ }
+}
+
 // Il logo V2 segue lo sfondo: sulla panna resta nero, sul nero respira
 // panna ↔ oro (.logo-breathe in index.css).
 // Un solo SVG a currentColor invece di un file per variante.
-function NavLogo({ isLight, size }) {
+// `intro`: solo il logo della barra si disegna all'arrivo (non quello del
+// menu del telefono, nascosto). Al passaggio del mouse, un ripasso oro.
+function NavLogo({ isLight, size, intro = false }) {
+  const reduce = useReducedMotion()
+  const [draw] = useState(() => intro && drawPending && !reduce)
+  const [trace, setTrace] = useState(0)
   return (
-    <JaylMark
-      size={size}
-      // key: le keyframes con var() si fissano all'avvio dell'animazione; senza
-      // ripartire, il logo restava sul nero del primo render anche sul fondo nero.
-      key={isLight ? 'light' : 'dark'}
-      className={isLight ? 'block text-ink' : 'block logo-breathe'}
-      style={isLight ? undefined : { '--logo-base': '#F5F0E8' }}
-    />
+    <span className="block" onMouseEnter={reduce ? undefined : () => setTrace((t) => t + 1)}>
+      <JaylMark
+        size={size}
+        // key: le keyframes con var() si fissano all'avvio dell'animazione; senza
+        // ripartire, il logo restava sul nero del primo render anche sul fondo nero.
+        key={isLight ? 'light' : 'dark'}
+        className={isLight ? 'block text-ink' : 'block logo-breathe'}
+        style={isLight ? undefined : { '--logo-base': '#F5F0E8' }}
+        draw={draw && drawPending}
+        onDrawn={markDrawn}
+        trace={trace}
+      />
+    </span>
   )
 }
 
@@ -250,7 +272,7 @@ export default function Navbar() {
                 Grotesk 12px: la x-height siede sotto il centro della riga). */}
             <div className="flex items-center gap-3.5">
               <Link to={JAYL_HOME} aria-label="JAYL — Home" className="inline-block translate-y-[4px]">
-                <NavLogo isLight={isLight} size={30} />
+                <NavLogo isLight={isLight} size={30} intro />
               </Link>
               {/* Instagram e TikTok anche sul telefono, accanto al logo: a
                   destra (tema, carrello, menu) non c'e' posto senza spostare
