@@ -1,6 +1,6 @@
 # STATO — jayl.store
 
-Aggiornato: 2026-12-04 da Troy (home A pubblicata e verificata live, carrello che torna dopo la ricarica). Diagnosi di ottobre: `~/Desktop/jayl streetwear/DIAGNOSI-STORE-2026-10-30.md`.
+Aggiornato: 2026-12-04 da Troy (home A pubblicata e verificata live, carrello che torna dopo la ricarica). Diagnosi di ottobre: `~/Desktop/jayl streetwear/_archivio/2026-12/DIAGNOSI-STORE-2026-10-30.md`.
 
 ## A che punto siamo
 - **Due domini, un progetto Vercel:** zacktheduck.com = solo Zack, www.jayl.store = solo JAYL (home Pokémon su `/`). Il mondo lo sceglie il dominio (`src/lib/world.js`, `SITE`); redirect per host in `vercel.json` (www, schede/collezioni dell'altro mondo, `/jayl`). Admin unico su jayl.store/admin (zacktheduck.com/admin ci rimanda). Stripe, API e catalogo in comune; carrelli separati per dominio. DNS zacktheduck.com su Cloudflare (A → 76.76.21.21, proxy spento). In locale: launch `site-zack` / `site-jayl`. Su Vercel l'HTML esce come `app.html` (`scripts/spa-shell.js`), cosi' i bot sulla home vedono il prerender del loro dominio. Email: ordini solo-Zack firmate Zack the Duck. Stripe (acct …mmRAI6rhYpKYy): wallet su jayl.store, www.jayl.store, zacktheduck.com dal 22/11; prima la carta funzionava ma Apple/Google Pay non comparivano.

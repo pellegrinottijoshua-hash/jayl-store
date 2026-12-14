@@ -47,13 +47,13 @@ Apri Claude Code in `~/jayl-store/` e scrivi:
 4. **Verificare con Gelato** la spedizione di un ordine da 3 maglie: se è un pacco solo, i 3 a 49,99 sono l'offerta con più margine.
 
 ## Video
-- **Hero Kling:** prompt ufficiale Kling v3 (muto) in `~/Desktop/jayl streetwear/pokemon prompts /HERO-MAGLIA-VIVA.md`. Eccezione ai crediti approvata: circa 3,75 crediti, al massimo 2 tentativi a prodotto.
+- **Hero Kling:** prompt ufficiale Kling v3 (muto) in `~/Desktop/jayl streetwear/grafiche/pokemon prompts /HERO-MAGLIA-VIVA.md`. Eccezione ai crediti approvata: circa 3,75 crediti, al massimo 2 tentativi a prodotto.
 - **I 3 hero con lo whoosh del Dragonite**, pronti da pubblicare, in `drop 6/_ditto/2026-09-30/hero-audio/`.
 - **Ad v2**, 12,6 s, in `drop 6/_ditto/2026-09-30/v2/`:
   - NEW → T-SHIRTS → HAVE ARRIVED;
   - cartolina con logo animato;
   - "only €19.99 shipped".
-- **Archivio motion:** `~/Desktop/jayl streetwear/ARCHIVIO-MOTION.md` e `v2/archivio-animazioni.mp4`.
+- **Archivio motion:** `~/Desktop/jayl streetwear/_archivio/2026-12/ARCHIVIO-MOTION.md` e `v2/archivio-animazioni.mp4`.
   - 16 animazioni (A-P) e 12 font (F01-F12).
   - Joshua preferisce **C slam** e **D tracking**.
 - **Prossimo passo:** Joshua sceglie animazione + font dall'archivio. Poi si rifà l'ad con `~/jayl-motion/kit/hero-ad.sh <stile> <traccia|fuoco>`, e l'audio con `kit/hero-ad-mix.sh`.
