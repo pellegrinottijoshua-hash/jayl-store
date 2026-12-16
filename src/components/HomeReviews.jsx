@@ -27,7 +27,7 @@ const MAX = 20
 // Quanto resta a schermo ogni recensione: un attimo per le brevi, di più per
 // le lunghe — a tempo fisso di un secondo una frase da cento caratteri non si
 // finisce di leggere prima che sparisca.
-const holdMs = (text = '') => Math.min(3400, 1300 + text.length * 20)
+const holdMs = (text = '') => Math.min(2600, 900 + text.length * 15)
 
 function Stars({ rating }) {
   if (!rating) return null
@@ -90,7 +90,7 @@ export default function HomeReviews() {
             initial={reduce ? { opacity: 0 } : { opacity: 0, x: 48 }}
             animate={{ opacity: 1, x: 0 }}
             exit={reduce ? { opacity: 0 } : { opacity: 0, x: -48 }}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
           >
             <Stars rating={r.rating} />
             <blockquote className="font-display text-xl sm:text-2xl text-cream leading-[1.45]">

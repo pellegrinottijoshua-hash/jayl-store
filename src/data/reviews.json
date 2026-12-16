@@ -1,5 +1,55 @@
 [
   {
+    "id": "etsy-nicole",
+    "productId": "psyduck-pok-mon-t-shirt-cool-anime-fan-art-gift-retro-90s-style-funny-pok-mon-lover-gift-gildan-64000",
+    "author": "Nicole",
+    "rating": 5,
+    "body": "Item as described. Fast shipping!",
+    "status": "approved",
+    "source": "etsy",
+    "createdAt": "2026-12-14T00:00:00.000Z"
+  },
+  {
+    "id": "etsy-ndoquadro",
+    "productId": "cool-mewtwo-back-t-shirt",
+    "author": "NdoQuadro",
+    "rating": 5,
+    "body": "Buon prodotto, buona qualità di stampa.",
+    "status": "approved",
+    "source": "etsy",
+    "createdAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "etsy-sarah",
+    "productId": null,
+    "author": "Sarah",
+    "rating": 5,
+    "body": "Its good quality and the perfect gift.",
+    "status": "approved",
+    "source": "etsy",
+    "createdAt": "2026-12-09T00:00:00.000Z"
+  },
+  {
+    "id": "etsy-iris",
+    "productId": null,
+    "author": "Iris",
+    "rating": 5,
+    "body": "The Colours are a little different than expected but i‘m not bothered by that, still looks very good! 😊",
+    "status": "approved",
+    "source": "etsy",
+    "createdAt": "2026-12-05T00:00:00.000Z"
+  },
+  {
+    "id": "etsy-annie",
+    "productId": null,
+    "author": "Annie",
+    "rating": 5,
+    "body": "Got the charmander mug for a Xmas gift and it’s so cute! Great communication with seller as he checked in about shipping status and arrival.",
+    "status": "approved",
+    "source": "etsy",
+    "createdAt": "2026-11-17T00:00:00.000Z"
+  },
+  {
     "id": "etsy-neil",
     "productId": null,
     "author": "Neil",
@@ -138,5 +188,15 @@
     "status": "approved",
     "source": "etsy",
     "createdAt": "2026-08-23T00:00:00.000Z"
+  },
+  {
+    "id": "etsy-genji",
+    "productId": null,
+    "author": "Genji",
+    "rating": 5,
+    "body": "Great and cute t-shirt, ships fast!",
+    "status": "approved",
+    "source": "etsy",
+    "createdAt": "2026-07-16T00:00:00.000Z"
   }
 ]
