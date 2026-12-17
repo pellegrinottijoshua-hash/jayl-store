@@ -28130,5 +28130,273 @@ export const adminProducts = [
     "neckLabelUrl": "https://raw.githubusercontent.com/pellegrinottijoshua-hash/jayl-store/main/public/designs/jayl-neck-label.png",
     "createdAt": "2026-12-17T12:41:04.404Z",
     "updatedAt": "2026-12-17T12:41:04.404Z"
+  },
+  {
+    "id": "magby-t-shirt",
+    "section": "objects",
+    "collection": "cool Pokèmon",
+    "name": "Magby T-Shirt",
+    "subtitle": "cool Pokèmon",
+    "price": 2500,
+    "currency": "eur",
+    "description": "With its vibrant orange hues and playful smirk, this Magby artwork captures the mischievous spirit of the beloved Fire-type Pokémon. Printed on a Gildan premium tee using state-of-the-art DTG technology, this small chest design showcases Magby's fiery charm in rich detail. A perfect gift for those with a nostalgic connection to Pokémon lore or aspiring trainers who appreciate quality craftsmanship in their apparel.",
+    "altText": "Playful Magby grinning brightly in a retro 90s anime style on a small chest print of a premium JAYL tee.",
+    "details": [
+      "Gildan 64000 Softstyle — premium ring-spun cotton tee",
+      "Fabrication: Solid colors 100% ring-spun cotton; Sport Grey 90% cotton / 10% polyester; Heather colors 35% cotton / 65% polyester; Graphite Heather 65% cotton / 35% polyester",
+      "Lightweight 4.5 oz/yd² (153 g/m²) with a soft, modern semi-fitted cut",
+      "Side-seamed construction, twin-needle stitching, tear-away label",
+      "DTG print — made to order, fulfilled via Gelato",
+      "Machine wash cold inside-out, tumble dry low"
+    ],
+    "sizes": [
+      {
+        "id": "L",
+        "label": "L",
+        "price": 2500
+      },
+      {
+        "id": "S",
+        "label": "S",
+        "price": 2500
+      },
+      {
+        "id": "M",
+        "label": "M",
+        "price": 2500
+      },
+      {
+        "id": "2XL",
+        "label": "2XL",
+        "price": 2500
+      },
+      {
+        "id": "XL",
+        "label": "XL",
+        "price": 2500
+      }
+    ],
+    "image": "/images/magby-t-shirt-pok-mon-fan-art-gildan-tee-small-chest-print/magby-t-shirt-pok-mon-fan-art-gildan-tee-smal-mockup-01.jpg",
+    "imageSides": {
+      "/images/magby-t-shirt/hf_20260911_124521_4c8362a2-ac84-4fe2-8d25-219008d10c6f.png": "back",
+      "/images/magby-t-shirt/hf_20260911_130547_f05ddfaa-d442-4a60-9dfd-83bbfed2ee5d.png": "back",
+      "/images/magby-t-shirt/hf_20260911_130617_3677fcb7-260f-4ba5-9367-37b1b17ebdea.png": "back",
+      "/images/magby-t-shirt/hf_20261104_121559_e3826a2a-f48c-461f-9a7f-ed445774b882.png": "front",
+      "/images/magby-t-shirt/hf_20261104_121611_3bd31464-94e1-4c89-80da-be8ac1d9a7cf.png": "front",
+      "/images/magby-t-shirt/pomelli_photoshoot_image_9_16_1001.png": "front"
+    },
+    "heroImage": "/images/magby-t-shirt/hf_20260911_130617_3677fcb7-260f-4ba5-9367-37b1b17ebdea.png",
+    "detailImage": "/images/magby-t-shirt/hf_20261104_121153_83b412e9-054a-48db-8c26-1201c6522f9f.png",
+    "images": [
+      "/images/magby-t-shirt/magby-t-shirt-gelato-01.jpg",
+      "/images/magby-t-shirt/magby-t-shirt-gelato-02.jpg",
+      "/images/magby-t-shirt/magby-t-shirt-gelato-03.jpg",
+      "/images/magby-t-shirt/magby-t-shirt-gelato-04.jpg",
+      "/images/magby-t-shirt/magby-t-shirt-gelato-05.jpg",
+      "/images/magby-t-shirt/magby-t-shirt-gelato-06.jpg"
+    ],
+    "imageAlts": {
+      "/images/magby-t-shirt-pok-mon-fan-art-gildan-tee-small-chest-print/magby-t-shirt-pok-mon-fan-art-gildan-tee-smal-mockup-01.jpg": "Playful Magby grinning brightly in a retro 90s anime style on a small chest print of a premium JAYL tee.",
+      "/images/magby-t-shirt-pok-mon-fan-art-gildan-tee-small-chest-print/magby-t-shirt-pok-mon-fan-art-gildan-tee-smal-mockup-02.jpg": "Playful Magby grinning brightly in a retro 90s anime style on a small chest print of a premium JAYL tee.",
+      "/images/magby-t-shirt-pok-mon-fan-art-gildan-tee-small-chest-print/magby-t-shirt-pok-mon-fan-art-gildan-tee-smal-white-01.jpg": "Playful Magby grinning brightly in a retro 90s anime style on a small chest print of a premium JAYL tee.",
+      "/images/magby-t-shirt-pok-mon-fan-art-gildan-tee-small-chest-print/magby-t-shirt-pok-mon-fan-art-gildan-tee-smal-red-01.jpg": "Playful Magby grinning brightly in a retro 90s anime style on a small chest print of a premium JAYL tee.",
+      "/images/magby-t-shirt-pok-mon-fan-art-gildan-tee-small-chest-print/magby-t-shirt-pok-mon-fan-art-gildan-tee-smal-black-01.jpg": "Playful Magby grinning brightly in a retro 90s anime style on a small chest print of a premium JAYL tee.",
+      "/images/magby-t-shirt-pok-mon-fan-art-gildan-tee-small-chest-print/magby-t-shirt-pok-mon-fan-art-gildan-tee-smal-mockup-03.jpg": "Playful Magby grinning brightly in a retro 90s anime style on a small chest print of a premium JAYL tee."
+    },
+    "tags": [
+      "magby",
+      "pokemon",
+      "fan art",
+      "gildan tee",
+      "apparel",
+      "anime",
+      "fire type",
+      "vintage style",
+      "collectibles",
+      "geek fashion",
+      "gamer gift",
+      "unisex shirt",
+      "nostalgia"
+    ],
+    "featured": false,
+    "gelatoProductId": "0b295a35-76ee-4575-a520-569886c06fc1",
+    "movement": "cool Pokèmon",
+    "adminManaged": true,
+    "primaryKeywords": [
+      "magby t-shirt",
+      "pokemon apparel",
+      "fan art shirt",
+      "gildan tee",
+      "anime clothing"
+    ],
+    "longTailKeywords": [
+      "buy magby pokemon shirt online",
+      "retro pokemon fan merchandise",
+      "gildan pokemon t-shirt for sale",
+      "small chest print magby tee",
+      "unique gifts for pokemon fans",
+      "pokemon character t-shirt unisex",
+      "trendy pokemon graphic tees",
+      "best pokemon themed apparel",
+      "quality print-on-demand shirts",
+      "casual wear for anime lovers"
+    ],
+    "hashtags": "#pokemon #magby #anime #fannart #fashion #retrovibes #gildan #printondemand #teeshirt #geekfashion #nostalgia #firetype #pokemongifts #cooltshirts #uniqueapparel #fanmerchandise #artwear #otakuclothing #trendytees #stylishshirts #giftideas #collectibleshop #nerdstuff #animeartwork #geekyapparel #taylormadeartists #ivanandfriendsartworks #playfulshirts @wearableart",
+    "instagramCaption": "\"Why blend in when you can stand out with Magby? This fiery little character adds the perfect spark to your style! 🔥 Grab yours now! 💥#magby#pokemon#fannart\"",
+    "pinterestCaption": "\"Rev up your wardrobe with our Magby T-Shirt, featuring vibrant fan art of the iconic Fire-type Pokémon. Perfect addition for casual looks or as a unique gift for any Pokémon enthusiast! Explore our collection today!\"",
+    "seoTitle": "Magby T-Shirt | Retro Pokémon Fan Art Gift | Gildan Tee",
+    "variants": [
+      {
+        "uid": "6e9b301f-7477-4e92-97fc-368b031da852",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_l_gco_white_gpr_4-0_inlbl_gildan_64000",
+        "color": "White",
+        "size": "L",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "93a86765-bbaf-46ea-a16e-062e8f428469",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_s_gco_red_gpr_4-0_inlbl_gildan_64000",
+        "color": "Red",
+        "size": "S",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "2d79fe9a-ed6b-4656-9a0b-c00a4773bcd6",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_m_gco_red_gpr_4-0_inlbl_gildan_64000",
+        "color": "Red",
+        "size": "M",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "3ffe9828-00e8-4191-abf4-decc0316ac2e",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_l_gco_black_gpr_4-0_inlbl_gildan_64000",
+        "color": "Black",
+        "size": "L",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "3391303b-530a-4954-8f9a-94d9f671a175",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_2xl_gco_white_gpr_4-0_inlbl_gildan_64000",
+        "color": "White",
+        "size": "2XL",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "0ff15a67-a4d1-44d4-b790-90bc4adc1d8e",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_2xl_gco_red_gpr_4-0_inlbl_gildan_64000",
+        "color": "Red",
+        "size": "2XL",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "bf19ee46-e37b-49f8-84e4-4e8f9dc68ae5",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_s_gco_white_gpr_4-0_inlbl_gildan_64000",
+        "color": "White",
+        "size": "S",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "79b734c7-8e0f-4d0f-a701-a76c5b0e0044",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_m_gco_white_gpr_4-0_inlbl_gildan_64000",
+        "color": "White",
+        "size": "M",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "4cc06d75-4bb6-408f-b3be-59dab49ebdef",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_xl_gco_red_gpr_4-0_inlbl_gildan_64000",
+        "color": "Red",
+        "size": "XL",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "5daf9bed-6de4-466c-8faf-53227b40670b",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_m_gco_black_gpr_4-0_inlbl_gildan_64000",
+        "color": "Black",
+        "size": "M",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "af85fe18-0fc0-4745-95a1-8b06c94c5575",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_xl_gco_black_gpr_4-0_inlbl_gildan_64000",
+        "color": "Black",
+        "size": "XL",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "ef934e01-e769-4735-8a2c-83f8ddd569ab",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_2xl_gco_black_gpr_4-0_inlbl_gildan_64000",
+        "color": "Black",
+        "size": "2XL",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "143b6e1a-fef3-4104-94c6-a4d695097473",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_l_gco_red_gpr_4-0_inlbl_gildan_64000",
+        "color": "Red",
+        "size": "L",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "4d6ccb58-79d0-44b8-84e6-483d1b44b30f",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_xl_gco_white_gpr_4-0_inlbl_gildan_64000",
+        "color": "White",
+        "size": "XL",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "71480de8-9df1-4a77-a656-eab23794e385",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_s_gco_black_gpr_4-0_inlbl_gildan_64000",
+        "color": "Black",
+        "size": "S",
+        "price": null,
+        "currency": null
+      }
+    ],
+    "colors": [
+      {
+        "id": "white",
+        "label": "White",
+        "hex": "#888888",
+        "image": "/images/magby-t-shirt-pok-mon-fan-art-gildan-tee-small-chest-print/magby-t-shirt-pok-mon-fan-art-gildan-tee-smal-white-01.jpg"
+      },
+      {
+        "id": "red",
+        "label": "Red",
+        "hex": "#888888",
+        "image": "/images/magby-t-shirt-pok-mon-fan-art-gildan-tee-small-chest-print/magby-t-shirt-pok-mon-fan-art-gildan-tee-smal-red-01.jpg"
+      },
+      {
+        "id": "black",
+        "label": "Black",
+        "hex": "#888888",
+        "image": "/images/magby-t-shirt-pok-mon-fan-art-gildan-tee-small-chest-print/magby-t-shirt-pok-mon-fan-art-gildan-tee-smal-black-01.jpg"
+      }
+    ],
+    "gelatoCdnImages": [
+      "https://gelato-api-live.s3.eu-west-1.amazonaws.com/ecommerce/store_product_image/f19de959-cc20-40be-ae75-bef42119124f/preview?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA3QM3COBP5QN4IUGA%2F20261217%2Feu-west-1%2Fs3%2Faws4_request&X-Amz-Date=20261217T124219Z&X-Amz-SignedHeaders=host&X-Amz-Expires=86400&X-Amz-Signature=7ca88b7904b1100cd3bb0824bac3ade2058494ede081b8c6192a95628708b010",
+      "https://gelato-api-live.s3.eu-west-1.amazonaws.com/ecommerce/store_product_image/00a1c62b-7acb-4ca5-87f0-bc932dad6a78/preview?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA3QM3COBP5QN4IUGA%2F20261217%2Feu-west-1%2Fs3%2Faws4_request&X-Amz-Date=20261217T124219Z&X-Amz-SignedHeaders=host&X-Amz-Expires=86400&X-Amz-Signature=60a22ae215e01a7a8a47e7ac45543c4c7ddec809916e181a0079677495fa0ce6",
+      "https://gelato-api-live.s3.eu-west-1.amazonaws.com/ecommerce/store_product_image/d85f4784-f537-4f52-b488-69e2a49c224c/preview?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA3QM3COBP5QN4IUGA%2F20261217%2Feu-west-1%2Fs3%2Faws4_request&X-Amz-Date=20261217T124219Z&X-Amz-SignedHeaders=host&X-Amz-Expires=86400&X-Amz-Signature=7fb0377e0de10dae2e4d75c8513d7a7bbb901bd315b7318ec1dfd32320989fe5",
+      "https://gelato-api-live.s3.eu-west-1.amazonaws.com/ecommerce/store_product_image/ab4b64d1-cdd6-418e-b5ab-8e127a0d1aa3/preview?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA3QM3COBP5QN4IUGA%2F20261217%2Feu-west-1%2Fs3%2Faws4_request&X-Amz-Date=20261217T124219Z&X-Amz-SignedHeaders=host&X-Amz-Expires=86400&X-Amz-Signature=8f9a210ebb8f854d73157fce22fd7a2e7d0f2418be0ab6fd689f63c131477494",
+      "https://gelato-api-live.s3.eu-west-1.amazonaws.com/ecommerce/store_product_image/39fd6d86-25e6-4d76-9d14-49868a003acd/preview?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA3QM3COBP5QN4IUGA%2F20261217%2Feu-west-1%2Fs3%2Faws4_request&X-Amz-Date=20261217T124219Z&X-Amz-SignedHeaders=host&X-Amz-Expires=86400&X-Amz-Signature=75e34d30be226e86be5b31bea3db52cd2a9024ceae78383a77415ba87feeb9c3",
+      "https://gelato-api-live.s3.eu-west-1.amazonaws.com/ecommerce/store_product_image/f45994b2-ab36-430b-8a7c-c125004b7fbe/preview?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA3QM3COBP5QN4IUGA%2F20261217%2Feu-west-1%2Fs3%2Faws4_request&X-Amz-Date=20261217T124219Z&X-Amz-SignedHeaders=host&X-Amz-Expires=86400&X-Amz-Signature=9b297a9ecff6b2bada5324007f6940c52fe7adc53432f2e0c8a2078eafdace7d"
+    ],
+    "neckLabelUrl": "https://raw.githubusercontent.com/pellegrinottijoshua-hash/jayl-store/main/public/designs/jayl-neck-label.png",
+    "createdAt": "2026-12-17T12:45:23.144Z",
+    "updatedAt": "2026-12-17T12:45:23.144Z"
   }
 ]
