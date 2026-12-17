@@ -27646,5 +27646,247 @@ export const adminProducts = [
     "neckLabelUrl": "https://raw.githubusercontent.com/pellegrinottijoshua-hash/jayl-store/main/public/designs/jayl-neck-label.png",
     "createdAt": "2026-12-17T12:33:48.127Z",
     "updatedAt": "2026-12-17T12:33:48.127Z"
+  },
+  {
+    "id": "heracross-t-shirt-pok-mon-fan-art-gildan-tee-large-back-print",
+    "section": "objects",
+    "collection": "cool Pokèmon",
+    "name": "Heracross T-Shirt – Pokémon Fan Art Gildan Tee, Large Back Print",
+    "subtitle": "cool Pokèmon",
+    "price": 2500,
+    "currency": "eur",
+    "description": "Heracross embodies the spirit of the underdog, charging into battle with unmatched determination and that classic bug-and-fighting charm. This Gildan premium tee showcases vibrant fan art with a large back print that captures Heracross's iconic pose, reflecting its tenacity and quirky essence. Each shirt is printed using DTG technology, ensuring every detail pops vividly on quality fabric. It’s a standout gift for those who admire fighting spirit and quirky vibes alike.",
+    "altText": "Dynamic Heracross striking an action pose in vibrant colors on a premium JAYL tee with a large back print in retro 90s anime style.",
+    "details": [
+      "Gildan 64000 Softstyle — premium ring-spun cotton tee",
+      "Fabrication: Solid colors 100% ring-spun cotton; Sport Grey 90% cotton / 10% polyester; Heather colors 35% cotton / 65% polyester; Graphite Heather 65% cotton / 35% polyester",
+      "Lightweight 4.5 oz/yd² (153 g/m²) with a soft, modern semi-fitted cut",
+      "Side-seamed construction, twin-needle stitching, tear-away label",
+      "DTG print — made to order, fulfilled via Gelato",
+      "Machine wash cold inside-out, tumble dry low"
+    ],
+    "sizes": [
+      {
+        "id": "L",
+        "label": "L",
+        "price": 2500
+      },
+      {
+        "id": "XL",
+        "label": "XL",
+        "price": 2500
+      },
+      {
+        "id": "S",
+        "label": "S",
+        "price": 2500
+      },
+      {
+        "id": "M",
+        "label": "M",
+        "price": 2500
+      }
+    ],
+    "image": "/images/heracross-t-shirt-pok-mon-fan-art-gildan-tee-large-back-print/heracross-t-shirt-pok-mon-fan-art-gildan-tee--mockup-01.jpg",
+    "imageSides": {
+      "/images/heracross-t-shirt-pok-mon-fan-art-gildan-tee-large-back-print/hf_20261109_160903_67d668af-5f97-4e76-aec2-badedbe6f3d0.png": "front",
+      "/images/heracross-t-shirt-pok-mon-fan-art-gildan-tee-large-back-print/hf_20261109_161342_226b4c10-d4e8-4e59-8804-c0d07475b0ec.png": "front",
+      "/images/heracross-t-shirt-pok-mon-fan-art-gildan-tee-large-back-print/hf_20261109_162445_8eec8a07-7eef-43ac-947b-de1b6968c528.png": "front",
+      "/images/heracross-t-shirt-pok-mon-fan-art-gildan-tee-large-back-print/hf_20261109_162500_6b5bef43-3c23-4ae9-893c-b9a91dae34ef.png": "front",
+      "/images/heracross-t-shirt-pok-mon-fan-art-gildan-tee-large-back-print/hf_20261109_163611_f2d6dcf1-6415-40c8-80ce-3d35e0da1543.png": "back",
+      "/images/heracross-t-shirt-pok-mon-fan-art-gildan-tee-large-back-print/hf_20261109_164302_e679587c-fe76-4084-b3df-c6621e100d2e.png": "back",
+      "/images/heracross-t-shirt-pok-mon-fan-art-gildan-tee-large-back-print/hf_20261109_164454_63d87b9c-362a-4593-9af9-4a3564e50486.png": "back"
+    },
+    "heroImage": "/images/heracross-t-shirt-pok-mon-fan-art-gildan-tee-large-back-print/hf_20261109_162445_8eec8a07-7eef-43ac-947b-de1b6968c528.png",
+    "detailImage": "/images/heracross-t-shirt-pok-mon-fan-art-gildan-tee-large-back-print/hf_20261109_160917_39cc8ba4-8894-4416-a698-9168ed8754fe.png",
+    "images": [
+      "/images/heracross-t-shirt-pok-mon-fan-art-gildan-tee-large-back-print/heracross-t-shirt-pok-mon-fan-art-gildan-tee--gelato-01.jpg",
+      "/images/heracross-t-shirt-pok-mon-fan-art-gildan-tee-large-back-print/heracross-t-shirt-pok-mon-fan-art-gildan-tee--gelato-02.jpg",
+      "/images/heracross-t-shirt-pok-mon-fan-art-gildan-tee-large-back-print/heracross-t-shirt-pok-mon-fan-art-gildan-tee--gelato-03.jpg",
+      "/images/heracross-t-shirt-pok-mon-fan-art-gildan-tee-large-back-print/heracross-t-shirt-pok-mon-fan-art-gildan-tee--gelato-04.jpg",
+      "/images/heracross-t-shirt-pok-mon-fan-art-gildan-tee-large-back-print/heracross-t-shirt-pok-mon-fan-art-gildan-tee--gelato-05.jpg",
+      "/images/heracross-t-shirt-pok-mon-fan-art-gildan-tee-large-back-print/heracross-t-shirt-pok-mon-fan-art-gildan-tee--gelato-06.jpg"
+    ],
+    "imageAlts": {
+      "/images/heracross-t-shirt-pok-mon-fan-art-gildan-tee-large-back-print/heracross-t-shirt-pok-mon-fan-art-gildan-tee--mockup-01.jpg": "Dynamic Heracross striking an action pose in vibrant colors on a premium JAYL tee with a large back print in retro 90s anime style.",
+      "/images/heracross-t-shirt-pok-mon-fan-art-gildan-tee-large-back-print/heracross-t-shirt-pok-mon-fan-art-gildan-tee--mockup-02.jpg": "Dynamic Heracross striking an action pose in vibrant colors on a premium JAYL tee with a large back print in retro 90s anime style.",
+      "/images/heracross-t-shirt-pok-mon-fan-art-gildan-tee-large-back-print/heracross-t-shirt-pok-mon-fan-art-gildan-tee--black-01.jpg": "Dynamic Heracross striking an action pose in vibrant colors on a premium JAYL tee with a large back print in retro 90s anime style.",
+      "/images/heracross-t-shirt-pok-mon-fan-art-gildan-tee-large-back-print/heracross-t-shirt-pok-mon-fan-art-gildan-tee--mockup-03.jpg": "Dynamic Heracross striking an action pose in vibrant colors on a premium JAYL tee with a large back print in retro 90s anime style.",
+      "/images/heracross-t-shirt-pok-mon-fan-art-gildan-tee-large-back-print/heracross-t-shirt-pok-mon-fan-art-gildan-tee--white-01.jpg": "Dynamic Heracross striking an action pose in vibrant colors on a premium JAYL tee with a large back print in retro 90s anime style.",
+      "/images/heracross-t-shirt-pok-mon-fan-art-gildan-tee-large-back-print/heracross-t-shirt-pok-mon-fan-art-gildan-tee--military-green-01.jpg": "Dynamic Heracross striking an action pose in vibrant colors on a premium JAYL tee with a large back print in retro 90s anime style."
+    },
+    "tags": [
+      "heracross",
+      "pokemon",
+      "tee shirt",
+      "fan art",
+      "gildan apparel",
+      "anime clothing",
+      "gaming gifts",
+      "graphic tee",
+      "collectibles",
+      "loyalty",
+      "unique designs",
+      "culture wear",
+      "retro art"
+    ],
+    "featured": false,
+    "gelatoProductId": "c7b64fe9-68da-4454-b1e1-fc0aee0ca5aa",
+    "movement": "cool Pokèmon",
+    "adminManaged": true,
+    "videoUrl": "https://raw.githubusercontent.com/pellegrinottijoshua-hash/jayl-store/main/public/images/heracross-t-shirt-pok-mon-fan-art-gildan-tee-large-back-print/hero-1797510942975.mp4",
+    "primaryKeywords": [
+      "heracross shirt",
+      "pokemon t-shirt",
+      "fan art apparel",
+      "gildan tee",
+      "anime shirt"
+    ],
+    "longTailKeywords": [
+      "funny heracross fan t-shirt",
+      "pokemon themed clothing",
+      "unique graphic tees for gamers",
+      "high quality pokemon apparel",
+      "limited edition heracross merch",
+      "playful pokemon character shirts",
+      "vibrant game-inspired t-shirts",
+      "retro anime fan clothing",
+      "quirky gifts for pokemon fans",
+      "premium t-shirt with large print"
+    ],
+    "hashtags": "#heracross #pokemon #tee #shirt #fanart #gildan #apparel #anime #gaming #gift #graphictee #collectibles #unique #retroat #style #nerdwear #geekfashion #pokedex #memewear #charactershirt #pokemergear #fandomlife #artapparel #whimsicalshirts #characterclothing #quirkyfashion #limitededitiontee #noveltytshirts #graphicsweater #playfulwear",
+    "instagramCaption": "#Heracross brings the fight like no other! Channel your inner bug fighter and rock this epic tee. Grab one now before it crawls away! 🐞⚔️#PokemonFanArt #GamerStyle #GraphicTees",
+    "pinterestCaption": "'Get ready to embrace your inner hero with this playful Heracross T-shirt, showcasing vibrant fan art that celebrates this beloved Pokémon. Crafted on a premium Gildan tee, it's a unique addition to any gamer's wardrobe—don’t miss out!",
+    "seoTitle": "Heracross T-Shirt | Pokémon Art Apparel | Unique Gamer Gift",
+    "variants": [
+      {
+        "uid": "1603114c-25b4-4d68-bd62-738059e1e6c7",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_l_gco_black_gpr_0-4_inlbl_gildan_64000",
+        "color": "Black",
+        "size": "L",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "a377a40f-06db-48ff-b495-0e8840111531",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_xl_gco_white_gpr_0-4_inlbl_gildan_64000",
+        "color": "White",
+        "size": "XL",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "669eaf09-69a1-4602-84e5-ee63dda078de",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_s_gco_military-green_gpr_0-4_inlbl_gildan_64000",
+        "color": "Military Green",
+        "size": "S",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "7185b674-418a-43c2-9be4-37478a464c46",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_l_gco_white_gpr_0-4_inlbl_gildan_64000",
+        "color": "White",
+        "size": "L",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "b8b1198e-37d8-4171-88c6-b84ca815af7e",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_s_gco_black_gpr_0-4_inlbl_gildan_64000",
+        "color": "Black",
+        "size": "S",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "b96ca521-b5f8-499d-bf21-bbe523dfec6e",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_m_gco_white_gpr_0-4_inlbl_gildan_64000",
+        "color": "White",
+        "size": "M",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "d7ef0498-17cf-4877-957c-832d5b3f59f7",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_m_gco_military-green_gpr_0-4_inlbl_gildan_64000",
+        "color": "Military Green",
+        "size": "M",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "e0dd9881-0e91-4c12-a011-60fb28296e20",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_m_gco_black_gpr_0-4_inlbl_gildan_64000",
+        "color": "Black",
+        "size": "M",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "19b1085d-a133-4879-b243-0a5a9e433ca2",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_xl_gco_black_gpr_0-4_inlbl_gildan_64000",
+        "color": "Black",
+        "size": "XL",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "53c41ca5-7385-4953-8693-4d4ac6c93146",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_s_gco_white_gpr_0-4_inlbl_gildan_64000",
+        "color": "White",
+        "size": "S",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "70413f1b-703c-425f-b365-782817acc756",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_xl_gco_military-green_gpr_0-4_inlbl_gildan_64000",
+        "color": "Military Green",
+        "size": "XL",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "29985c7b-ed69-4fa9-bd78-c42ae3337e12",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_l_gco_military-green_gpr_0-4_inlbl_gildan_64000",
+        "color": "Military Green",
+        "size": "L",
+        "price": null,
+        "currency": null
+      }
+    ],
+    "colors": [
+      {
+        "id": "black",
+        "label": "Black",
+        "hex": "#888888",
+        "image": "/images/heracross-t-shirt-pok-mon-fan-art-gildan-tee-large-back-print/heracross-t-shirt-pok-mon-fan-art-gildan-tee--black-01.jpg"
+      },
+      {
+        "id": "white",
+        "label": "White",
+        "hex": "#888888",
+        "image": "/images/heracross-t-shirt-pok-mon-fan-art-gildan-tee-large-back-print/heracross-t-shirt-pok-mon-fan-art-gildan-tee--white-01.jpg"
+      },
+      {
+        "id": "military-green",
+        "label": "Military Green",
+        "hex": "#888888",
+        "image": "/images/heracross-t-shirt-pok-mon-fan-art-gildan-tee-large-back-print/heracross-t-shirt-pok-mon-fan-art-gildan-tee--military-green-01.jpg"
+      }
+    ],
+    "gelatoCdnImages": [
+      "https://gelato-api-live.s3.eu-west-1.amazonaws.com/ecommerce/store_product_image/7bfaa212-0533-43e1-978a-dfdc50db9c4f/preview?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA3QM3COBP5QN4IUGA%2F20261217%2Feu-west-1%2Fs3%2Faws4_request&X-Amz-Date=20261217T123522Z&X-Amz-SignedHeaders=host&X-Amz-Expires=86400&X-Amz-Signature=ef8d44b28f4e0f62335e5ebba5baeb2863a3c6beaae37fcdcc43eb1fb2d2cadf",
+      "https://gelato-api-live.s3.eu-west-1.amazonaws.com/ecommerce/store_product_image/077a6510-4127-4274-b661-c83eefd5f64b/preview?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA3QM3COBP5QN4IUGA%2F20261217%2Feu-west-1%2Fs3%2Faws4_request&X-Amz-Date=20261217T123522Z&X-Amz-SignedHeaders=host&X-Amz-Expires=86400&X-Amz-Signature=97122ecfedc1b311ed2065b0b97b1d6a9a4e105fa61d8642e761df46179fb8e0",
+      "https://gelato-api-live.s3.eu-west-1.amazonaws.com/ecommerce/store_product_image/6e3b19f0-90b3-4286-a789-8dd007b4cf0f/preview?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA3QM3COBP5QN4IUGA%2F20261217%2Feu-west-1%2Fs3%2Faws4_request&X-Amz-Date=20261217T123522Z&X-Amz-SignedHeaders=host&X-Amz-Expires=86400&X-Amz-Signature=330365679985d606c2f784ca14e9c5d253d285e53d850e6f3ac29ca96330b67f",
+      "https://gelato-api-live.s3.eu-west-1.amazonaws.com/ecommerce/store_product_image/26959db2-e5eb-41e3-b068-602678745c75/preview?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA3QM3COBP5QN4IUGA%2F20261217%2Feu-west-1%2Fs3%2Faws4_request&X-Amz-Date=20261217T123522Z&X-Amz-SignedHeaders=host&X-Amz-Expires=86400&X-Amz-Signature=207d4627e27a0695f98f50e3809c328607c9401ae1b6fdbc4a95add4be3b6e7f",
+      "https://gelato-api-live.s3.eu-west-1.amazonaws.com/ecommerce/store_product_image/8f7a9e57-7a21-46d8-8384-4b450e0d0a64/preview?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA3QM3COBP5QN4IUGA%2F20261217%2Feu-west-1%2Fs3%2Faws4_request&X-Amz-Date=20261217T123522Z&X-Amz-SignedHeaders=host&X-Amz-Expires=86400&X-Amz-Signature=ab970c159526bb8a7da5df937d71f90e1763e9242d63d0645d5d4ae62c8912c9",
+      "https://gelato-api-live.s3.eu-west-1.amazonaws.com/ecommerce/store_product_image/675f2831-c3f1-4c5a-afa4-a2b2b1f11d17/preview?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA3QM3COBP5QN4IUGA%2F20261217%2Feu-west-1%2Fs3%2Faws4_request&X-Amz-Date=20261217T123522Z&X-Amz-SignedHeaders=host&X-Amz-Expires=86400&X-Amz-Signature=515b9131b020e82fa852a09365bab09ff6450a6bc24bb306213b3baeeff4fa8d"
+    ],
+    "printFileUrl": "https://raw.githubusercontent.com/pellegrinottijoshua-hash/jayl-store/main/public/designs/heracross-t-shirt-pok-mon-fan-art-gildan-tee-large-back-print/hf_20260823_222621_d61d6a80-1669-4a65-952e-9fe4ecb6e82e-zack-2.png",
+    "neckLabelUrl": "https://raw.githubusercontent.com/pellegrinottijoshua-hash/jayl-store/main/public/designs/jayl-neck-label.png",
+    "createdAt": "2026-12-17T12:38:03.514Z",
+    "updatedAt": "2026-12-17T12:38:03.514Z"
   }
 ]
