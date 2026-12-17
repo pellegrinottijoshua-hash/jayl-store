@@ -27402,5 +27402,249 @@ export const adminProducts = [
     "neckLabelUrl": "https://raw.githubusercontent.com/pellegrinottijoshua-hash/jayl-store/main/public/designs/jayl-neck-label.png",
     "createdAt": "2026-12-17T12:25:25.856Z",
     "updatedAt": "2026-12-17T12:25:25.856Z"
+  },
+  {
+    "id": "scizor-t-shirt",
+    "section": "objects",
+    "collection": "cool Pokèmon",
+    "name": "Scizor T-Shirt",
+    "subtitle": "cool Pokèmon",
+    "price": 2500,
+    "currency": "eur",
+    "description": "With its sharp pincers and fierce glare, Scizor stands as the cool cousin of Bug-types. This isn’t just a t-shirt; it’s a badge of honor for those who admire this sleek Pokémon's badassery and penchant for stealth. Showcasing striking fan art bursting with retro vibes, this Gildan premium tee features a bold large back print that makes a quietly confident statement while you stroll into your next gym battle—or, you know, your local coffee shop. Gifting? Your fellow trainers are going to love getting decked out in this piece of art.",
+    "altText": "Scizor poised menacingly with gleaming claws in retro 90s anime style on a premium JAYL tee.",
+    "details": [
+      "Gildan 64000 Softstyle — premium ring-spun cotton tee",
+      "Fabrication: Solid colors 100% ring-spun cotton; Sport Grey 90% cotton / 10% polyester; Heather colors 35% cotton / 65% polyester; Graphite Heather 65% cotton / 35% polyester",
+      "Lightweight 4.5 oz/yd² (153 g/m²) with a soft, modern semi-fitted cut",
+      "Side-seamed construction, twin-needle stitching, tear-away label",
+      "DTG print — made to order, fulfilled via Gelato",
+      "Machine wash cold inside-out, tumble dry low"
+    ],
+    "sizes": [
+      {
+        "id": "M",
+        "label": "M",
+        "price": 2500
+      },
+      {
+        "id": "XL",
+        "label": "XL",
+        "price": 2500
+      },
+      {
+        "id": "S",
+        "label": "S",
+        "price": 2500
+      },
+      {
+        "id": "L",
+        "label": "L",
+        "price": 2500
+      }
+    ],
+    "image": "/images/scizor-t-shirt-pok-mon-fan-art-gildan-tee-large-back-print/scizor-t-shirt-pok-mon-fan-art-gildan-tee-lar-mockup-01.jpg",
+    "imageSides": {
+      "/images/scizor-t-shirt-pok-mon-fan-art-gildan-tee-large-back-print/hf_20261109_170303_258c2b45-4106-4509-9a59-c355a6942b3e.png": "front",
+      "/images/scizor-t-shirt-pok-mon-fan-art-gildan-tee-large-back-print/hf_20261109_170519_268359a6-fd06-423b-a534-90a4ce15fbe1.png": "front",
+      "/images/scizor-t-shirt-pok-mon-fan-art-gildan-tee-large-back-print/hf_20261109_170903_39303d0f-e1b2-4a2a-a396-c77cc4222294.png": "front",
+      "/images/scizor-t-shirt-pok-mon-fan-art-gildan-tee-large-back-print/hf_20261109_171453_b1ecf8c3-31db-4b3c-9c00-09517e945b79.png": "front",
+      "/images/scizor-t-shirt-pok-mon-fan-art-gildan-tee-large-back-print/hf_20261109_172546_dc68b690-4219-4381-8563-9613ce7f789b.png": "back",
+      "/images/scizor-t-shirt-pok-mon-fan-art-gildan-tee-large-back-print/hf_20261109_172555_fb544906-0dcd-4409-b18a-89bc51fba838.png": "back",
+      "/images/scizor-t-shirt-pok-mon-fan-art-gildan-tee-large-back-print/hf_20261109_172613_7fce9d9b-3b85-4aa8-956a-b3cf34cd4c1b.png": "back",
+      "/images/scizor-t-shirt-pok-mon-fan-art-gildan-tee-large-back-print/hf_20261109_180528_f7a8640e-7b9f-4189-893e-61353522e94f.png": "front"
+    },
+    "heroImage": "/images/scizor-t-shirt-pok-mon-fan-art-gildan-tee-large-back-print/hf_20261109_172546_dc68b690-4219-4381-8563-9613ce7f789b.png",
+    "detailImage": null,
+    "images": [
+      "/images/scizor-t-shirt/scizor-t-shirt-gelato-01.jpg",
+      "/images/scizor-t-shirt/scizor-t-shirt-gelato-02.jpg",
+      "/images/scizor-t-shirt/scizor-t-shirt-gelato-03.jpg",
+      "/images/scizor-t-shirt/scizor-t-shirt-gelato-04.jpg",
+      "/images/scizor-t-shirt/scizor-t-shirt-gelato-05.jpg",
+      "/images/scizor-t-shirt/scizor-t-shirt-gelato-06.jpg"
+    ],
+    "imageAlts": {
+      "/images/scizor-t-shirt-pok-mon-fan-art-gildan-tee-large-back-print/scizor-t-shirt-pok-mon-fan-art-gildan-tee-lar-mockup-01.jpg": "Scizor poised menacingly with gleaming claws in retro 90s anime style on a premium JAYL tee.",
+      "/images/scizor-t-shirt-pok-mon-fan-art-gildan-tee-large-back-print/scizor-t-shirt-pok-mon-fan-art-gildan-tee-lar-heather-navy-01.jpg": "Scizor poised menacingly with gleaming claws in retro 90s anime style on a premium JAYL tee.",
+      "/images/scizor-t-shirt-pok-mon-fan-art-gildan-tee-large-back-print/scizor-t-shirt-pok-mon-fan-art-gildan-tee-lar-white-01.jpg": "Scizor poised menacingly with gleaming claws in retro 90s anime style on a premium JAYL tee.",
+      "/images/scizor-t-shirt-pok-mon-fan-art-gildan-tee-large-back-print/scizor-t-shirt-pok-mon-fan-art-gildan-tee-lar-mockup-02.jpg": "Scizor poised menacingly with gleaming claws in retro 90s anime style on a premium JAYL tee.",
+      "/images/scizor-t-shirt-pok-mon-fan-art-gildan-tee-large-back-print/scizor-t-shirt-pok-mon-fan-art-gildan-tee-lar-black-01.jpg": "Scizor poised menacingly with gleaming claws in retro 90s anime style on a premium JAYL tee.",
+      "/images/scizor-t-shirt-pok-mon-fan-art-gildan-tee-large-back-print/scizor-t-shirt-pok-mon-fan-art-gildan-tee-lar-mockup-03.jpg": "Scizor poised menacingly with gleaming claws in retro 90s anime style on a premium JAYL tee."
+    },
+    "tags": [
+      "scizor",
+      "pokemon",
+      "fan art",
+      "gildan tee",
+      "large print",
+      "anime",
+      "collectibles",
+      "apparel",
+      "t-shirt",
+      "retro style",
+      "geek wear",
+      "graphic tee",
+      "gift idea"
+    ],
+    "featured": false,
+    "gelatoProductId": "8fa62399-51f6-4e7a-8b21-5411e04d5b37",
+    "movement": "cool Pokèmon",
+    "adminManaged": true,
+    "videoUrl": "/images/scizor-t-shirt-pok-mon-fan-art-gildan-tee-large-back-print/hero-1797510789458.mp4",
+    "primaryKeywords": [
+      "scizor shirt",
+      "pokemon apparel",
+      "gildan t-shirt",
+      "fan art clothing",
+      "large back print"
+    ],
+    "longTailKeywords": [
+      "scizor pokemon fan shirt",
+      "retro pokemon t-shirt design",
+      "artistic scizor clothing online",
+      "gildan premium tees for fans",
+      "unique pokemon merchandise gift idea",
+      "large print scizor graphic tee",
+      "stylish pokémon apparel for collectors",
+      "eye-catching scizor fan art top",
+      "high-quality scizor shirt purchase online",
+      "'90s anime inspired fashion"
+    ],
+    "hashtags": "#scizor #pokemon #fanart #gildantee #tshirt #anime #collectibles #apparel #retrostyle #geekwear #graphictee #giftidea #pokemontshirt #pokemonmerchandise #artshirt #coolclothing #fashionforfans #nerdstuff #pokedexlife #pokefansunite #teamvalor #teaminstinct #teammystic #artlover #creativefashion #limitededitiontee #popupshopdesigns #uniquebranding #characterapparel",
+    "instagramCaption": "#Scizor bringing the heat! Get ready to represent your favorite Bug-type with this epic shirt. What's your battle strategy today? 🌟⚔️#PokemonFanArt#GildanTees#RetroStyle",
+    "pinterestCaption": "#Scizor fans, get excited about this bold t-shirt that boasts an eye-catching large back print! Made from comfy Gildan fabric, it's perfect for casual outings or as a unique gift for Pokémon enthusiasts. Add it to your collection today!",
+    "seoTitle": "Scizor T-Shirt | Retro Pokémon Fan Apparel | Unique Gift",
+    "variants": [
+      {
+        "uid": "c402ca74-21be-42bc-beb6-cce7d000c6f1",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_m_gco_white_gpr_0-4_inlbl_gildan_64000",
+        "color": "White",
+        "size": "M",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "0e6778bb-618f-4e16-9b80-07571a0507a8",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_xl_gco_black_gpr_0-4_inlbl_gildan_64000",
+        "color": "Black",
+        "size": "XL",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "24dab671-405a-47e0-b4a7-0e6b67deb38a",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_s_gco_black_gpr_0-4_inlbl_gildan_64000",
+        "color": "Black",
+        "size": "S",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "d0cd1ad7-c9e4-4243-9849-3c8f1a3b43c9",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_m_gco_heather-navy_gpr_0-4_inlbl_gildan_64000",
+        "color": "Heather Navy",
+        "size": "M",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "c0b3bd93-43d9-4c81-ae79-fbe163c35fa9",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_xl_gco_white_gpr_0-4_inlbl_gildan_64000",
+        "color": "White",
+        "size": "XL",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "d32088ad-16dc-4551-97a7-1276c6aa6de2",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_l_gco_white_gpr_0-4_inlbl_gildan_64000",
+        "color": "White",
+        "size": "L",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "dc1766c8-2944-40ef-8fd6-b4c7cebaa338",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_xl_gco_heather-navy_gpr_0-4_inlbl_gildan_64000",
+        "color": "Heather Navy",
+        "size": "XL",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "c6b1b4b0-7c4e-4208-96ec-b2285948c3cb",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_s_gco_heather-navy_gpr_0-4_inlbl_gildan_64000",
+        "color": "Heather Navy",
+        "size": "S",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "516e6ce4-1406-400b-9908-5a0e86a37003",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_s_gco_white_gpr_0-4_inlbl_gildan_64000",
+        "color": "White",
+        "size": "S",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "2c43e562-b513-418f-bb7b-3125b2138c45",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_l_gco_heather-navy_gpr_0-4_inlbl_gildan_64000",
+        "color": "Heather Navy",
+        "size": "L",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "4ef6689a-21ef-48d3-9862-fc9f64321d30",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_m_gco_black_gpr_0-4_inlbl_gildan_64000",
+        "color": "Black",
+        "size": "M",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "cb66ca62-8193-4961-99cf-979afebb8bba",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_l_gco_black_gpr_0-4_inlbl_gildan_64000",
+        "color": "Black",
+        "size": "L",
+        "price": null,
+        "currency": null
+      }
+    ],
+    "colors": [
+      {
+        "id": "white",
+        "label": "White",
+        "hex": "#888888",
+        "image": "/images/scizor-t-shirt-pok-mon-fan-art-gildan-tee-large-back-print/scizor-t-shirt-pok-mon-fan-art-gildan-tee-lar-white-01.jpg"
+      },
+      {
+        "id": "black",
+        "label": "Black",
+        "hex": "#888888",
+        "image": "/images/scizor-t-shirt-pok-mon-fan-art-gildan-tee-large-back-print/scizor-t-shirt-pok-mon-fan-art-gildan-tee-lar-black-01.jpg"
+      },
+      {
+        "id": "heather-navy",
+        "label": "Heather Navy",
+        "hex": "#888888",
+        "image": "/images/scizor-t-shirt-pok-mon-fan-art-gildan-tee-large-back-print/scizor-t-shirt-pok-mon-fan-art-gildan-tee-lar-heather-navy-01.jpg"
+      }
+    ],
+    "gelatoCdnImages": [
+      "https://gelato-api-live.s3.eu-west-1.amazonaws.com/ecommerce/store_product_image/7f532e2c-3d1e-4bd5-9d62-3935a715019e/preview?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA3QM3COBP5QN4IUGA%2F20261217%2Feu-west-1%2Fs3%2Faws4_request&X-Amz-Date=20261217T123102Z&X-Amz-SignedHeaders=host&X-Amz-Expires=86400&X-Amz-Signature=8024be8c16fcb29b154b712058d6b7fa0bc9c657486b789d3f14b99c982a0f5f",
+      "https://gelato-api-live.s3.eu-west-1.amazonaws.com/ecommerce/store_product_image/b570f692-506d-4302-9dc9-2a6e21fe7672/preview?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA3QM3COBP5QN4IUGA%2F20261217%2Feu-west-1%2Fs3%2Faws4_request&X-Amz-Date=20261217T123102Z&X-Amz-SignedHeaders=host&X-Amz-Expires=86400&X-Amz-Signature=584b4fdda4978778f8c421103496b24858c8608d92f73ba38e1a01e74d53bcb1",
+      "https://gelato-api-live.s3.eu-west-1.amazonaws.com/ecommerce/store_product_image/d349cb71-dee9-42b0-a1da-2d73c79e076a/preview?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA3QM3COBP5QN4IUGA%2F20261217%2Feu-west-1%2Fs3%2Faws4_request&X-Amz-Date=20261217T123102Z&X-Amz-SignedHeaders=host&X-Amz-Expires=86400&X-Amz-Signature=d63b42620673d2d10c28f8b19ab47a3a56e403f68b8a9ab5e25293ef0b29bda7",
+      "https://gelato-api-live.s3.eu-west-1.amazonaws.com/ecommerce/store_product_image/86e0d8ab-91e7-4000-97a8-7ee7cb19f41a/preview?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA3QM3COBP5QN4IUGA%2F20261217%2Feu-west-1%2Fs3%2Faws4_request&X-Amz-Date=20261217T123102Z&X-Amz-SignedHeaders=host&X-Amz-Expires=86400&X-Amz-Signature=ac334f224282009d03f6a13641d7750af578af0e8c69adb99fede0f2a151b9a9",
+      "https://gelato-api-live.s3.eu-west-1.amazonaws.com/ecommerce/store_product_image/5cf07989-691f-4f80-89d0-90fd6c280d00/preview?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA3QM3COBP5QN4IUGA%2F20261217%2Feu-west-1%2Fs3%2Faws4_request&X-Amz-Date=20261217T123102Z&X-Amz-SignedHeaders=host&X-Amz-Expires=86400&X-Amz-Signature=13bd49cce0c649609f60d93e37d867179d45f2d613b078f3d85af3fb2c4d1c90",
+      "https://gelato-api-live.s3.eu-west-1.amazonaws.com/ecommerce/store_product_image/ab68a868-6368-4de2-8aa0-03d2e540c7d7/preview?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA3QM3COBP5QN4IUGA%2F20261217%2Feu-west-1%2Fs3%2Faws4_request&X-Amz-Date=20261217T123102Z&X-Amz-SignedHeaders=host&X-Amz-Expires=86400&X-Amz-Signature=8e2a2222ae24d16f28815a228b9b27f9dfe5922787a96646381f8d86198543ba"
+    ],
+    "printFileUrl": "https://raw.githubusercontent.com/pellegrinottijoshua-hash/jayl-store/main/public/designs/scizor-t-shirt-pok-mon-fan-art-gildan-tee-large-back-print/hf_20260816_185841_2ab4676b-47c4-4a6b-90e1-74d390bc74c7-gelato-front.png",
+    "altPrintFileUrl": "https://raw.githubusercontent.com/pellegrinottijoshua-hash/jayl-store/main/public/designs/scizor-t-shirt-pok-mon-fan-art-gildan-tee-large-back-print/design-front.png",
+    "neckLabelUrl": "https://raw.githubusercontent.com/pellegrinottijoshua-hash/jayl-store/main/public/designs/jayl-neck-label.png",
+    "createdAt": "2026-12-17T12:33:48.127Z",
+    "updatedAt": "2026-12-17T12:33:48.127Z"
   }
 ]
