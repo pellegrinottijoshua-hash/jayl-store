@@ -16,13 +16,15 @@ Video 4 s, 9:16, Seedance 2.5 su Higgsfield. Aggiornato 2026-12-14: tolto il Cla
 | culmine di un gesto, si può tenere ferma con attitudine | V-C · COOL |
 | fine di un gesto giocoso | V-D · CARINO |
 
+Correzione del 15/12: nei vecchi V-B/V-C/V-D la posa cadeva a 0,5–1,2 s, così Seedance partiva da @image1, rifaceva l'azione «prima» e la ripeteva con un taglio verso 0,8–1,2 s (Typhlosion, Feraligatr, Tyranitar, Chansey, Magby, Elekid). Ora @image1 è sempre il primo fotogramma e l'azione va solo avanti, in un'unica ripresa.
+
 Prove del 14/12: Typhlosion con V-B e Tyranitar con V-C hanno funzionato (stacco a 2,2 s, maglia ferma e leggibile per 1,6 s). Nel Tyranitar sono comparsi una barra luminosa e un pavimento grigio: ora sono vietati in tutti i video.
 
 **Pipeline**
 1. NBP: genera la posa con 1, 2 o 3. REF-A = emblema della maglia, REF-B = immagine per la luce (meglio non lo stesso Pokémon, sennò copia la posa).
 2. NBP: genera il frame finale con FRONT o BACK.
 3. Seedance 2.5: `@image1` posa, `@image2` frame finale, `@image3` emblema. Di base lo **stacco nero**; per il **ponte occhiali** sostituisci il blocco SWITCH con quello della sezione «Switch alternativo».
-4. Montaggio (io): logo JAYL animato in coda, eventuale scritta in basso, link alla scheda.
+4. Montaggio (io), Remotion `~/jayl-motion/src/heros/Hero.tsx`: video intero col suo audio, nome sullo stacco, poi **subito la chiusa** su panna (dal 17/12, per accorciare): simbolo JAYL nel colore del Pokémon in alto, **WWW.JAYL.STORE** sotto, e sotto ancora il loghetto del Pokémon animato. Niente più stacco col loghetto su fondo scuro e niente musichetta finale. Ogni video ha un'animazione del loghetto diversa da quelle già usate (11 stili in `StileLogo`; per i nuovi inventarne altri). Il loghetto va pulito in `public/heros/pulito/` (alpha < 90 e righine sottili azzerate). Totale ~5,7 s.
 
 Segnaposto: `{POKEMON}`. **Oggetto nell'emblema** (es. il porro di Farfetch'd): nei prompt immagine cambia la riga ONLY TWO THINGS in «ONLY THREE THINGS EXIST IN THE IMAGE: the creature, its sunglasses and the [oggetto] it holds in REF-A», e nei video aggiungi l'oggetto dopo «its sunglasses» nella riga AVOID.
 
@@ -142,12 +144,13 @@ La posa è a metà dell'azione: ci passa attraverso e l'azione continua.
 4-second vertical 9:16 photoreal commercial, two shots separated by a hard cut to black. No on-screen text.
 
 REFERENCES
-@image1 — the hyper-realistic {POKEMON}: lock identity, materials, sunglasses, light and black background. Its pose is a frame from the MIDDLE of the action: the creature passes through it at 0.8s without stopping.
+@image1 — the hyper-realistic {POKEMON}: lock identity, materials, sunglasses, light and black background. Its pose is the FIRST FRAME of the video, caught in the MIDDLE of the action: the movement is already under way at 0.0s and only goes forward from there.
 @image2 — the final shot: lock the person, outfit, t-shirt, print position, framing and light exactly. The print must stay identical to @image3 and fully readable.
 @image3 — the emblem: the creature's colours and sunglasses, and the exact print on the t-shirt. Never show @image3 as a flat graphic on screen.
 
-0.0–0.8s — The video opens in the middle of a violent, aggressive movement, a fraction of a second before @image1, with at least one foot always on the ground — never jumping. The camera is already moving fast from frame one, close to the creature. At 0.8s the creature passes exactly through the pose of @image1 at full speed.
-0.8–2.2s — The action keeps going and completes: the movement carries through with real force and weight, then a second aggressive beat that ends with the creature facing the lens, breathing hard. The camera follows with an energetic, fast orbit at close range, then snaps in toward the face and sunglasses.
+0.0–1.0s — The very first frame IS @image1, already at full speed: the violent, aggressive movement continues forward from that pose with real force and weight, at least one foot always on the ground — never jumping. The camera is already moving fast from frame one, close to the creature.
+1.0–2.2s — The same movement completes, then a second, different aggressive beat that ends with the creature facing the lens, breathing hard. The camera follows with an energetic, fast orbit at close range, then snaps in toward the face and sunglasses.
+ONE TAKE: 0.0–2.2s is a single continuous shot — no cut, no jump cut, no second angle, no rewind; no movement is ever shown twice.
 
 SWITCH
 2.2–2.4s — HARD CUT to pure black (#0A0A0A), no image at all.
@@ -155,7 +158,7 @@ SWITCH
 
 CONTINUITY: one single warm side key light from the same direction in both shots, thin warm orange rim, seamless true matte black #0A0A0A, same grade and film grain. The creature never morphs into the person: they are two separate shots.
 AUDIO: free.
-AVOID: slow or static opening, stopping on the pose of @image1, jumping or airborne creature, rocks, debris, dust, particles, visible floor or floor reflections, lamps, light bars or any visible light source, or any object other than the creature and its sunglasses, morphing or blending between creature and person, the person turning or covering the print, text, logos, watermarks, cartoon or CGI look, grey or gradient backgrounds.
+AVOID: any cut or jump cut before 2.2s, an action shown twice or rewound, a movement that happens before @image1, slow or static opening, stopping on the pose of @image1, jumping or airborne creature, rocks, debris, dust, particles, visible floor or floor reflections, lamps, light bars or any visible light source, or any object other than the creature and its sunglasses, morphing or blending between creature and person, the person turning or covering the print, text, logos, watermarks, cartoon or CGI look, grey or gradient backgrounds.
 ```
 
 ## V-C · per il COOL
@@ -165,12 +168,13 @@ L'azione è già fatta: la posa è il culmine, si tiene, e lavora la camera.
 4-second vertical 9:16 photoreal commercial, two shots separated by a hard cut to black. No on-screen text.
 
 REFERENCES
-@image1 — the hyper-realistic {POKEMON}: lock identity, materials, sunglasses, light and black background. Its pose is the CULMINATION of a swagger move, reached at 0.5s and then held.
+@image1 — the hyper-realistic {POKEMON}: lock identity, materials, sunglasses, light and black background. Its pose is the FIRST FRAME of the video: the CULMINATION of a swagger move, already reached at 0.0s and then held.
 @image2 — the final shot: lock the person, outfit, t-shirt, print position, framing and light exactly. The print must stay identical to @image3 and fully readable.
 @image3 — the emblem: the creature's colours and sunglasses, and the exact print on the t-shirt. Never show @image3 as a flat graphic on screen.
 
-0.0–0.5s — The video opens on the last instant of a sharp, stylish move, with at least one foot on the ground. At 0.5s the creature locks exactly into the pose of @image1 with a crisp accent.
-0.5–2.2s — It holds the pose of @image1 with total attitude, almost frozen: only a breath, a slight settle of the head, a hint of a smirk. The camera does the work: a fast, dramatic orbit around the held pose, low angle, then a push in to the sunglasses as the key light slides across the lenses.
+0.0–0.4s — The very first frame IS @image1, the move has just landed: a crisp settle of inertia (head, tail, fur or plates), at least one foot on the ground.
+0.4–2.2s — It holds the pose of @image1 with total attitude, almost frozen: only a breath, a slight settle of the head, a hint of a smirk. The camera does the work: a fast, dramatic orbit around the held pose, low angle, then a push in to the sunglasses as the key light slides across the lenses.
+ONE TAKE: 0.0–2.2s is a single continuous shot — no cut, no jump cut, no second angle, no rewind; no movement is ever shown twice.
 
 SWITCH
 2.2–2.4s — HARD CUT to pure black (#0A0A0A), no image at all.
@@ -178,7 +182,7 @@ SWITCH
 
 CONTINUITY: one single warm side key light from the same direction in both shots, thin warm orange rim, seamless true matte black #0A0A0A, same grade and film grain. The creature never morphs into the person: they are two separate shots.
 AUDIO: free.
-AVOID: static camera on the creature, the creature breaking the pose after 0.5s, jumping or airborne creature, rocks, debris, dust, particles, visible floor or floor reflections, lamps, light bars or any visible light source, or any object other than the creature and its sunglasses, morphing or blending between creature and person, the person turning or covering the print, text, logos, watermarks, cartoon or CGI look, grey or gradient backgrounds.
+AVOID: any cut or jump cut before 2.2s, an action shown twice or rewound, a movement that happens before @image1, static camera on the creature, the creature breaking the pose, jumping or airborne creature, rocks, debris, dust, particles, visible floor or floor reflections, lamps, light bars or any visible light source, or any object other than the creature and its sunglasses, morphing or blending between creature and person, the person turning or covering the print, text, logos, watermarks, cartoon or CGI look, grey or gradient backgrounds.
 ```
 
 ## V-D · per il CARINO
@@ -188,12 +192,13 @@ Il gesto si conclude nella posa, con un piccolo assestamento morbido.
 4-second vertical 9:16 photoreal commercial, two shots separated by a hard cut to black. No on-screen text.
 
 REFERENCES
-@image1 — the hyper-realistic {POKEMON}: lock identity, materials, sunglasses, light and black background. Its pose is the END of a playful gesture, reached at 1.2s.
+@image1 — the hyper-realistic {POKEMON}: lock identity, materials, sunglasses, light and black background. Its pose is the FIRST FRAME of the video: the instant a playful gesture lands.
 @image2 — the final shot: lock the person, outfit, t-shirt, print position, framing and light exactly. The print must stay identical to @image3 and fully readable.
 @image3 — the emblem: the creature's colours and sunglasses, and the exact print on the t-shirt. Never show @image3 as a flat graphic on screen.
 
-0.0–1.2s — The video opens already in motion: the creature is in the middle of a joyful, charming gesture invented for this character, with at least one foot always on the ground — never jumping. The camera moves from frame one in a lively orbit. The gesture completes exactly in the pose of @image1 at 1.2s.
-1.2–2.2s — It holds the pose of @image1 while ears, fur, tail or soft parts settle with a soft bounce of inertia; one small extra charming beat (a blink behind the lenses, a tilt of the head). The camera slows its orbit and pushes in gently toward the face and sunglasses.
+0.0–1.2s — The very first frame IS @image1, the gesture has just landed: ears, fur, tail or soft parts settle with a soft bounce of inertia, at least one foot always on the ground — never jumping. The camera moves from frame one in a lively orbit.
+1.2–2.2s — One small new charming beat that only goes forward (a blink behind the lenses, a tilt of the head, a tiny wiggle). The camera slows its orbit and pushes in gently toward the face and sunglasses.
+ONE TAKE: 0.0–2.2s is a single continuous shot — no cut, no jump cut, no second angle, no rewind; no gesture is ever shown twice.
 
 SWITCH
 2.2–2.4s — HARD CUT to pure black (#0A0A0A), no image at all.
@@ -201,7 +206,7 @@ SWITCH
 
 CONTINUITY: one single warm side key light from the same direction in both shots, thin warm orange rim, seamless true matte black #0A0A0A, same grade and film grain. The creature never morphs into the person: they are two separate shots.
 AUDIO: free.
-AVOID: static opening, jumping or airborne creature, rocks, debris, dust, particles, visible floor or floor reflections, lamps, light bars or any visible light source, or any object other than the creature and its sunglasses, morphing or blending between creature and person, the person turning or covering the print, text, logos, watermarks, cartoon or CGI look, grey or gradient backgrounds.
+AVOID: any cut or jump cut before 2.2s, a gesture shown twice or rewound, a gesture that happens before @image1, static opening, jumping or airborne creature, rocks, debris, dust, particles, visible floor or floor reflections, lamps, light bars or any visible light source, or any object other than the creature and its sunglasses, morphing or blending between creature and person, the person turning or covering the print, text, logos, watermarks, cartoon or CGI look, grey or gradient backgrounds.
 ```
 
 ## Switch alternativo — PONTE OCCHIALI
