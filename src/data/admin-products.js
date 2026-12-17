@@ -27888,5 +27888,247 @@ export const adminProducts = [
     "neckLabelUrl": "https://raw.githubusercontent.com/pellegrinottijoshua-hash/jayl-store/main/public/designs/jayl-neck-label.png",
     "createdAt": "2026-12-17T12:38:03.514Z",
     "updatedAt": "2026-12-17T12:38:03.514Z"
+  },
+  {
+    "id": "tyranitar-t-shirt",
+    "section": "objects",
+    "collection": "cool Pokèmon",
+    "name": "Tyranitar T-Shirt",
+    "subtitle": "cool Pokèmon",
+    "price": 2500,
+    "currency": "eur",
+    "description": "When you’re a Tyranitar fan, raw power meets sleek street style. This Gildan premium tee showcases Tyranitar in all its glory, expressing that iconic rock-dark duality with a fierce presence. The large back print captures this beast’s intensity and dominance in vibrant colors, perfect for making your mark in any crowd. Quality DTG print ensures that the striking details last through every wear. Whether you’re hitting the streets or just repping your love for Pokémon culture, this tee is the move. Consider gifting it to a fellow trainer who appreciates both art and adventure.",
+    "altText": "Fierce Tyranitar roaring with electric green eyes, retro fan-art style on a premium Gildan tee with a large back print.",
+    "details": [
+      "Gildan 64000 Softstyle — premium ring-spun cotton tee",
+      "Fabrication: Solid colors 100% ring-spun cotton; Sport Grey 90% cotton / 10% polyester; Heather colors 35% cotton / 65% polyester; Graphite Heather 65% cotton / 35% polyester",
+      "Lightweight 4.5 oz/yd² (153 g/m²) with a soft, modern semi-fitted cut",
+      "Side-seamed construction, twin-needle stitching, tear-away label",
+      "DTG print — made to order, fulfilled via Gelato",
+      "Machine wash cold inside-out, tumble dry low"
+    ],
+    "sizes": [
+      {
+        "id": "M",
+        "label": "M",
+        "price": 2500
+      },
+      {
+        "id": "XL",
+        "label": "XL",
+        "price": 2500
+      },
+      {
+        "id": "S",
+        "label": "S",
+        "price": 2500
+      },
+      {
+        "id": "L",
+        "label": "L",
+        "price": 2500
+      }
+    ],
+    "image": "/images/tyranitar-t-shirt-pok-mon-fan-art-gildan-tee-large-back-print/tyranitar-t-shirt-pok-mon-fan-art-gildan-tee--mockup-01.jpg",
+    "imageSides": {
+      "/images/tyranitar-t-shirt/hf_20261109_174451_cdd2b985-a5dc-4e9d-bfe6-bc41fde2b988.png": "front",
+      "/images/tyranitar-t-shirt/hf_20261109_175154_eee5789e-6e2c-4e2c-9c94-a7e42b4bac64.png": "front",
+      "/images/tyranitar-t-shirt/hf_20261109_175217_07452868-910c-4c79-b79f-aedc621dd199.png": "front",
+      "/images/tyranitar-t-shirt/hf_20261109_175935_8ca4f1c8-0b95-4823-8a65-1da7e9f33991.png": "back",
+      "/images/tyranitar-t-shirt/hf_20261109_175942_0ed8405f-ff43-4a2b-882b-b368b09442a6.png": "back",
+      "/images/tyranitar-t-shirt/hf_20261109_180228_dbc5a2fa-13f1-4397-955a-04cd09b4034b.png": "back",
+      "/images/tyranitar-t-shirt/hf_20261109_180539_acdc1d16-7fce-4396-b9ae-5afcb26d1174.png": "front"
+    },
+    "heroImage": "/images/tyranitar-t-shirt/hf_20261109_175942_0ed8405f-ff43-4a2b-882b-b368b09442a6.png",
+    "detailImage": "/images/tyranitar-t-shirt/hf_20261109_180237_43513630-bbcd-440c-b0dc-3dde7839f92b.png",
+    "images": [
+      "/images/tyranitar-t-shirt/tyranitar-t-shirt-gelato-01.jpg",
+      "/images/tyranitar-t-shirt/tyranitar-t-shirt-gelato-02.jpg",
+      "/images/tyranitar-t-shirt/tyranitar-t-shirt-gelato-03.jpg",
+      "/images/tyranitar-t-shirt/tyranitar-t-shirt-gelato-04.jpg",
+      "/images/tyranitar-t-shirt/tyranitar-t-shirt-gelato-05.jpg",
+      "/images/tyranitar-t-shirt/tyranitar-t-shirt-gelato-06.jpg"
+    ],
+    "imageAlts": {
+      "/images/tyranitar-t-shirt-pok-mon-fan-art-gildan-tee-large-back-print/tyranitar-t-shirt-pok-mon-fan-art-gildan-tee--mockup-01.jpg": "Fierce Tyranitar roaring with electric green eyes, retro fan-art style on a premium Gildan tee with a large back print.",
+      "/images/tyranitar-t-shirt-pok-mon-fan-art-gildan-tee-large-back-print/tyranitar-t-shirt-pok-mon-fan-art-gildan-tee--black-01.jpg": "Fierce Tyranitar roaring with electric green eyes, retro fan-art style on a premium Gildan tee with a large back print.",
+      "/images/tyranitar-t-shirt-pok-mon-fan-art-gildan-tee-large-back-print/tyranitar-t-shirt-pok-mon-fan-art-gildan-tee--mockup-02.jpg": "Fierce Tyranitar roaring with electric green eyes, retro fan-art style on a premium Gildan tee with a large back print.",
+      "/images/tyranitar-t-shirt-pok-mon-fan-art-gildan-tee-large-back-print/tyranitar-t-shirt-pok-mon-fan-art-gildan-tee--white-01.jpg": "Fierce Tyranitar roaring with electric green eyes, retro fan-art style on a premium Gildan tee with a large back print.",
+      "/images/tyranitar-t-shirt-pok-mon-fan-art-gildan-tee-large-back-print/tyranitar-t-shirt-pok-mon-fan-art-gildan-tee--natural-01.jpg": "Fierce Tyranitar roaring with electric green eyes, retro fan-art style on a premium Gildan tee with a large back print.",
+      "/images/tyranitar-t-shirt-pok-mon-fan-art-gildan-tee-large-back-print/tyranitar-t-shirt-pok-mon-fan-art-gildan-tee--mockup-03.jpg": "Fierce Tyranitar roaring with electric green eyes, retro fan-art style on a premium Gildan tee with a large back print."
+    },
+    "tags": [
+      "tyranitar",
+      "pokemon",
+      "fanart",
+      "gildantshirt",
+      "streetwear",
+      "apparel",
+      "tees",
+      "animeart",
+      "graphictee",
+      "giftsforher",
+      "giftsformom",
+      "giftsforhim",
+      "fanmerch"
+    ],
+    "featured": false,
+    "gelatoProductId": "10927c4a-0ae1-4551-b185-17cdc5e4ef54",
+    "movement": "cool Pokèmon",
+    "adminManaged": true,
+    "videoUrl": "/images/tyranitar-t-shirt/hero-1797511199858.mp4",
+    "primaryKeywords": [
+      "tyranitar t-shirt",
+      "pokemon apparel",
+      "fan art t-shirt",
+      "streetwear t-shirt",
+      "gildan t-shirt"
+    ],
+    "longTailKeywords": [
+      "tyranitar graphic tee for fans",
+      "pokemon fan art clothing online",
+      "unique tyranitar merchandise gift ideas",
+      "premium pokemon apparel store online",
+      "best gifts for pokemon lovers t-shirts",
+      "stylish streetwear pokemon tees collection",
+      "collectible tyranitar fan art shirt design",
+      "limited edition pokemon character t-shirts",
+      "cool graphics on gildan t-shirts online shopping",
+      "hybrid rock-type pokemon inspired apparel"
+    ],
+    "hashtags": "#tyranitar #pokemon #streetwear #fanart #apparel #clothing #graphictee #animeart #giftsforher #giftsformom #giftsforhim #coolshirts #fashion #trending #popculture #cartoonstyle #geekfashion #wornwithpride #vintagevibes #artprinttshirt #powervibes #hypebeaststyle #memeclothing #playhardworkharder #casualwearlife #designertshirts #pokecommunity #collectibleshirts #limitededitiontees #shopnow",
+    "instagramCaption": "#Tyranitar energy is unmatched! This isn’t just a shirt; it’s a straight flex for any battle-ready trainer. Grab yours now! ⚡️✨#pokemon#streetwear#fanart",
+    "pinterestCaption": "Show off your love for Pokémon with our exclusive Tyranitar T-Shirt. Crafted from Gildan cotton and detailed with eye-catching fan art, this tee brings style and fandom together seamlessly. Explore more unique designs and elevate your wardrobe.",
+    "seoTitle": "Tyranitar T-Shirt | Rock-type Pokémon Gift | Streetwear Vibe",
+    "variants": [
+      {
+        "uid": "fd6f5562-cf46-4e15-a8e5-9db4558e4595",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_m_gco_black_gpr_0-4_inlbl_gildan_64000",
+        "color": "Black",
+        "size": "M",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "9a8d70cc-2d9b-4f0b-9a81-98a294352317",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_m_gco_natural_gpr_0-4_inlbl_gildan_64000",
+        "color": "Natural",
+        "size": "M",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "b03c5f05-fce4-494e-bd31-6bd60b711b6a",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_xl_gco_black_gpr_0-4_inlbl_gildan_64000",
+        "color": "Black",
+        "size": "XL",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "185d484d-0858-4eb9-98d0-31d6f3fbd96e",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_s_gco_natural_gpr_0-4_inlbl_gildan_64000",
+        "color": "Natural",
+        "size": "S",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "dd04e747-d236-46b4-a60a-375bc9e8f74b",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_s_gco_white_gpr_0-4_inlbl_gildan_64000",
+        "color": "White",
+        "size": "S",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "9f1ed87a-c4e0-458c-8135-e087a9b64b91",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_l_gco_black_gpr_0-4_inlbl_gildan_64000",
+        "color": "Black",
+        "size": "L",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "56902536-b6a7-4e44-9d62-5dca9e4063d7",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_s_gco_black_gpr_0-4_inlbl_gildan_64000",
+        "color": "Black",
+        "size": "S",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "280f3c7d-34b6-49eb-a47b-b721a5084300",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_xl_gco_natural_gpr_0-4_inlbl_gildan_64000",
+        "color": "Natural",
+        "size": "XL",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "baa9cb43-7d46-4f7d-bde5-e8ba5868fb84",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_l_gco_white_gpr_0-4_inlbl_gildan_64000",
+        "color": "White",
+        "size": "L",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "ecc6f65e-032b-4088-a1b2-cc1a78a0cc59",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_m_gco_white_gpr_0-4_inlbl_gildan_64000",
+        "color": "White",
+        "size": "M",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "3f5a67a1-5080-4a41-8e27-a85d5f6ba0ea",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_xl_gco_white_gpr_0-4_inlbl_gildan_64000",
+        "color": "White",
+        "size": "XL",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "6b1a038c-e7cb-4462-816d-669c1148facd",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_l_gco_natural_gpr_0-4_inlbl_gildan_64000",
+        "color": "Natural",
+        "size": "L",
+        "price": null,
+        "currency": null
+      }
+    ],
+    "colors": [
+      {
+        "id": "black",
+        "label": "Black",
+        "hex": "#888888",
+        "image": "/images/tyranitar-t-shirt-pok-mon-fan-art-gildan-tee-large-back-print/tyranitar-t-shirt-pok-mon-fan-art-gildan-tee--black-01.jpg"
+      },
+      {
+        "id": "natural",
+        "label": "Natural",
+        "hex": "#888888",
+        "image": "/images/tyranitar-t-shirt-pok-mon-fan-art-gildan-tee-large-back-print/tyranitar-t-shirt-pok-mon-fan-art-gildan-tee--natural-01.jpg"
+      },
+      {
+        "id": "white",
+        "label": "White",
+        "hex": "#888888",
+        "image": "/images/tyranitar-t-shirt-pok-mon-fan-art-gildan-tee-large-back-print/tyranitar-t-shirt-pok-mon-fan-art-gildan-tee--white-01.jpg"
+      }
+    ],
+    "gelatoCdnImages": [
+      "https://gelato-api-live.s3.eu-west-1.amazonaws.com/ecommerce/store_product_image/89821232-06dc-48ee-88be-ad8fc62dd65e/preview?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA3QM3COBP5QN4IUGA%2F20261217%2Feu-west-1%2Fs3%2Faws4_request&X-Amz-Date=20261217T123857Z&X-Amz-SignedHeaders=host&X-Amz-Expires=86400&X-Amz-Signature=9bb97b4f65cda3cc4ea81d2f426d72d4add9477b9053eb4896a130adb4253d49",
+      "https://gelato-api-live.s3.eu-west-1.amazonaws.com/ecommerce/store_product_image/6615f5dc-3e3c-4439-bb49-770896084e01/preview?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA3QM3COBP5QN4IUGA%2F20261217%2Feu-west-1%2Fs3%2Faws4_request&X-Amz-Date=20261217T123857Z&X-Amz-SignedHeaders=host&X-Amz-Expires=86400&X-Amz-Signature=3dacbd598b1b13845925f119771c4fc25cbf970c085d457002279cd174392ad9",
+      "https://gelato-api-live.s3.eu-west-1.amazonaws.com/ecommerce/store_product_image/664cea8c-fb4b-4fd5-a17d-7abd6d71e5d7/preview?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA3QM3COBP5QN4IUGA%2F20261217%2Feu-west-1%2Fs3%2Faws4_request&X-Amz-Date=20261217T123857Z&X-Amz-SignedHeaders=host&X-Amz-Expires=86400&X-Amz-Signature=5b61e9f18b1d0a2a9cc1eacd1671e40f2be68fe4b2c6307e1ec6537a665fd447",
+      "https://gelato-api-live.s3.eu-west-1.amazonaws.com/ecommerce/store_product_image/a5b901b8-353d-4127-8886-32cf09c79be8/preview?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA3QM3COBP5QN4IUGA%2F20261217%2Feu-west-1%2Fs3%2Faws4_request&X-Amz-Date=20261217T123857Z&X-Amz-SignedHeaders=host&X-Amz-Expires=86400&X-Amz-Signature=58f03014d4da0297ebf9a15e3588fedcc6d60512095d902c670826c0a0996442",
+      "https://gelato-api-live.s3.eu-west-1.amazonaws.com/ecommerce/store_product_image/71043076-1ef1-4f70-9096-8841132927bc/preview?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA3QM3COBP5QN4IUGA%2F20261217%2Feu-west-1%2Fs3%2Faws4_request&X-Amz-Date=20261217T123857Z&X-Amz-SignedHeaders=host&X-Amz-Expires=86400&X-Amz-Signature=c03dd162770aee21d842cf5326249415aa20d7439c109f0921508d2193c83961",
+      "https://gelato-api-live.s3.eu-west-1.amazonaws.com/ecommerce/store_product_image/17988bbd-4ec7-42ba-b2fa-9b27e6f8f0eb/preview?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA3QM3COBP5QN4IUGA%2F20261217%2Feu-west-1%2Fs3%2Faws4_request&X-Amz-Date=20261217T123857Z&X-Amz-SignedHeaders=host&X-Amz-Expires=86400&X-Amz-Signature=25ae1f5d434ba7d9c5ba9c84ac7fad241525c7929071980d8d7506fb1c0437a9"
+    ],
+    "printFileUrl": "https://raw.githubusercontent.com/pellegrinottijoshua-hash/jayl-store/main/public/designs/tyranitar-t-shirt/hf_20260816_230115_3ca38172-91cb-4495-8495-4a29a53e9dbe-9jgtvtz9.png",
+    "neckLabelUrl": "https://raw.githubusercontent.com/pellegrinottijoshua-hash/jayl-store/main/public/designs/jayl-neck-label.png",
+    "createdAt": "2026-12-17T12:41:04.404Z",
+    "updatedAt": "2026-12-17T12:41:04.404Z"
   }
 ]
