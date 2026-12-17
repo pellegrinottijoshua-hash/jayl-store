@@ -26834,5 +26834,289 @@ export const adminProducts = [
     "createdAt": "2026-11-22T23:26:28.206Z",
     "updatedAt": "2026-11-22T23:56:28.192Z",
     "relatedProducts": []
+  },
+  {
+    "id": "typhlosion-t-shirt",
+    "section": "objects",
+    "collection": "cool pokemon back",
+    "name": "Typhlosion T-Shirt",
+    "subtitle": "cool pokemon back",
+    "price": 2500,
+    "currency": "eur",
+    "description": "Bold and fiery, Typhlosion brings the heat both in battle and spirit. This nostalgic character embodies the fierce protector of its trainer, with a raw energy that resonates with 90s kids. Crafted from a Gildan premium tee, this shirt showcases vibrant DTG print quality that highlights Typhlosion’s dynamic pose. Perfect for reminiscing about Saturday morning cartoons or sparking conversations at conventions, this T-shirt makes a fun gift for anyone who carries that childhood magic with them.",
+    "altText": "Inspirational Typhlosion with flames igniting from its back in retro 90s anime style on a small chest print on a Gildan tee.",
+    "details": [
+      "Gildan 64000 Softstyle — premium ring-spun cotton tee",
+      "Fabrication: Solid colors 100% ring-spun cotton; Sport Grey 90% cotton / 10% polyester; Heather colors 35% cotton / 65% polyester; Graphite Heather 65% cotton / 35% polyester",
+      "Lightweight 4.5 oz/yd² (153 g/m²) with a soft, modern semi-fitted cut",
+      "Side-seamed construction, twin-needle stitching, tear-away label",
+      "DTG print — made to order, fulfilled via Gelato",
+      "Machine wash cold inside-out, tumble dry low"
+    ],
+    "sizes": [
+      {
+        "id": "S",
+        "label": "S",
+        "price": 2500
+      },
+      {
+        "id": "L",
+        "label": "L",
+        "price": 2500
+      },
+      {
+        "id": "M",
+        "label": "M",
+        "price": 2500
+      },
+      {
+        "id": "XL",
+        "label": "XL",
+        "price": 2500
+      }
+    ],
+    "image": "/images/typhlosion-gildan-64000-t-shirt-large-back-print-pokemon-design/typhlosion-gildan-64000-t-shirt-large-back-pr-mockup-01.jpg",
+    "imageSides": {
+      "/images/typhlosion-t-shirt/hf_20261111_191016_9e05244a-be15-4020-954a-c86fd80e0da5.png": "front",
+      "/images/typhlosion-t-shirt/hf_20261111_191327_362c060f-c38b-4787-800f-f5008dbdb543.png": "front",
+      "/images/typhlosion-t-shirt/hf_20261111_191648_38a2e468-dae9-4eb7-bfc4-6de054c8510d.png": "front",
+      "/images/typhlosion-t-shirt/hf_20261111_191726_ec884138-7393-4e80-ab3f-f6c008747b99.png": "front",
+      "/images/typhlosion-t-shirt/hf_20261111_232855_aed16c3e-7ee2-4e2f-ab9b-abf2c81e33d7.png": "back",
+      "/images/typhlosion-t-shirt/hf_20261111_232746_d03438a3-e814-4f07-9ac5-826fc7ea5f49.png": "back",
+      "/images/typhlosion-t-shirt/hf_20261111_232655_6e929f72-2cce-4291-a7bd-1f241fa1f8e6.png": "back"
+    },
+    "heroImage": "/images/typhlosion-t-shirt/hf_20261111_232655_6e929f72-2cce-4291-a7bd-1f241fa1f8e6.png",
+    "detailImage": "/images/typhlosion-t-shirt/hf_20261111_232803_9a6f472f-13e7-4959-bac1-6b857fa740dd.png",
+    "images": [
+      "/images/typhlosion-t-shirt/typhlosion-t-shirt-gelato-01.jpg",
+      "/images/typhlosion-t-shirt/typhlosion-t-shirt-gelato-02.jpg",
+      "/images/typhlosion-t-shirt/typhlosion-t-shirt-gelato-03.jpg",
+      "/images/typhlosion-t-shirt/typhlosion-t-shirt-gelato-04.jpg",
+      "/images/typhlosion-t-shirt/typhlosion-t-shirt-gelato-05.jpg",
+      "/images/typhlosion-t-shirt/typhlosion-t-shirt-gelato-06.jpg",
+      "/images/typhlosion-t-shirt/typhlosion-t-shirt-gelato-07.jpg"
+    ],
+    "imageAlts": {
+      "/images/typhlosion-gildan-64000-t-shirt-large-back-print-pokemon-design/typhlosion-gildan-64000-t-shirt-large-back-pr-mockup-01.jpg": "Inspirational Typhlosion with flames igniting from its back in retro 90s anime style on a small chest print on a Gildan tee.",
+      "/images/typhlosion-gildan-64000-t-shirt-large-back-print-pokemon-design/typhlosion-gildan-64000-t-shirt-large-back-pr-red-01.jpg": "Inspirational Typhlosion with flames igniting from its back in retro 90s anime style on a small chest print on a Gildan tee.",
+      "/images/typhlosion-gildan-64000-t-shirt-large-back-print-pokemon-design/typhlosion-gildan-64000-t-shirt-large-back-pr-black-01.jpg": "Inspirational Typhlosion with flames igniting from its back in retro 90s anime style on a small chest print on a Gildan tee.",
+      "/images/typhlosion-gildan-64000-t-shirt-large-back-print-pokemon-design/typhlosion-gildan-64000-t-shirt-large-back-pr-mockup-02.jpg": "Inspirational Typhlosion with flames igniting from its back in retro 90s anime style on a small chest print on a Gildan tee.",
+      "/images/typhlosion-gildan-64000-t-shirt-large-back-print-pokemon-design/typhlosion-gildan-64000-t-shirt-large-back-pr-white-01.jpg": "Inspirational Typhlosion with flames igniting from its back in retro 90s anime style on a small chest print on a Gildan tee.",
+      "/images/typhlosion-gildan-64000-t-shirt-large-back-print-pokemon-design/typhlosion-gildan-64000-t-shirt-large-back-pr-cardinal-red-01.jpg": "Inspirational Typhlosion with flames igniting from its back in retro 90s anime style on a small chest print on a Gildan tee.",
+      "/images/typhlosion-gildan-64000-t-shirt-large-back-print-pokemon-design/typhlosion-gildan-64000-t-shirt-large-back-pr-mockup-03.jpg": "Inspirational Typhlosion with flames igniting from its back in retro 90s anime style on a small chest print on a Gildan tee."
+    },
+    "tags": [
+      "typhlosion",
+      "pokemon shirt",
+      "gildan t-shirt",
+      "vintage art",
+      "anime apparel",
+      "collectible fashion",
+      "retro clothing",
+      "90s nostalgia",
+      "graphic tee",
+      "fan artwear",
+      "pokemon merch",
+      "fire type shirt",
+      "gaming apparel"
+    ],
+    "featured": false,
+    "gelatoProductId": "9db09f71-1515-4427-9ce5-d2f6f00410f6",
+    "movement": "cool pokemon back",
+    "adminManaged": true,
+    "videoUrl": "https://raw.githubusercontent.com/pellegrinottijoshua-hash/jayl-store/main/public/images/typhlosion-t-shirt/typlosion.mp4",
+    "primaryKeywords": [
+      "typhlosion t-shirt",
+      "pokemon shirt",
+      "anime apparel",
+      "dtg print t-shirt",
+      "gildan tee"
+    ],
+    "longTailKeywords": [
+      "Typhlosion Pokemon design shirt",
+      "90s retro anime t-shirt for kids",
+      "large back print pokemon tee",
+      "premium quality pokemon apparel",
+      "unique gifts for pokemon fans",
+      "fiery Typhlosion cosplay clothing",
+      "nostalgic cartoon character shirts",
+      "collectable Pokemon graphic tees",
+      "fun gifts for anime lovers",
+      "vintage style Pokemon t-shirts"
+    ],
+    "hashtags": "#typhlosion #pokemontshirt #gildan #retroart #fanart #vintagefashion #animeapparel #graphictee #nostalgia #90skid #pokemonfan #firetype #collectibleshirt #geekfashion #otakuwear #geekculture #cartoonmerchandise #dtgprints #tshirtcollection #giftideas #gamerstyle #fashionforfans #popcultureclothing #animecommunity #toycollector #nerdlife #tshirtdesigns #streetwearstyle ##cartooncharactermerchandise",
+    "instagramCaption": "\"Fiery protection meets nostalgia on your new favorite tee! 🔥 Dive into those Saturday morning feels with our Typhlosion T-shirt. Grab yours and channel your inner trainer! 👕✨#typhlosion#gleefulnostalgia#pokemonfan\"",
+    "pinterestCaption": "\"Ignite your wardrobe with our vibrant Typhlosion T-Shirt! Perfectly captures the fiery spirit of this iconic Pokémon, all while made from high-quality Gildan fabric. The ideal gift for any collector, don’t miss out on adding it to your collection.\")",
+    "seoTitle": "Typhlosion T-Shirt | Retro 90s Pokémon Apparel | Gift for Kids",
+    "variants": [
+      {
+        "uid": "f8cf196d-9945-4328-becb-fcda985935d7",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_s_gco_cardinal-red_gpr_0-4_inlbl_gildan_64000",
+        "color": "Cardinal Red",
+        "size": "S",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "77b68acd-a44a-4594-974c-ed98fa70363f",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_l_gco_white_gpr_0-4_inlbl_gildan_64000",
+        "color": "White",
+        "size": "L",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "48030308-c7e9-487e-aae0-1d1fe51a8674",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_l_gco_black_gpr_0-4_inlbl_gildan_64000",
+        "color": "Black",
+        "size": "L",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "eadaedca-2a87-4ddb-a4fd-2b1db9e2362c",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_m_gco_white_gpr_0-4_inlbl_gildan_64000",
+        "color": "White",
+        "size": "M",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "afa8c112-10f4-4b06-a46c-466af71008b5",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_m_gco_black_gpr_0-4_inlbl_gildan_64000",
+        "color": "Black",
+        "size": "M",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "0bfbb9e2-6cd4-48c5-a419-bee53cfa9b4f",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_xl_gco_white_gpr_0-4_inlbl_gildan_64000",
+        "color": "White",
+        "size": "XL",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "f968121e-15e2-4b22-97b3-0e74d53b1145",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_s_gco_red_gpr_0-4_inlbl_gildan_64000",
+        "color": "Red",
+        "size": "S",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "56f109a9-74c3-4fe1-85fa-b9a0cb02cc40",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_xl_gco_cardinal-red_gpr_0-4_inlbl_gildan_64000",
+        "color": "Cardinal Red",
+        "size": "XL",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "81f5372d-ba01-4b40-924a-78ca57942dca",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_xl_gco_red_gpr_0-4_inlbl_gildan_64000",
+        "color": "Red",
+        "size": "XL",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "917dbfd1-7fc4-4797-a4a9-fff33e34fff5",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_xl_gco_black_gpr_0-4_inlbl_gildan_64000",
+        "color": "Black",
+        "size": "XL",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "82c5dc0e-c728-4a2c-8291-eeaa14d4d45f",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_s_gco_white_gpr_0-4_inlbl_gildan_64000",
+        "color": "White",
+        "size": "S",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "b4c33441-1d0e-4215-968e-7b9268d1c714",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_l_gco_cardinal-red_gpr_0-4_inlbl_gildan_64000",
+        "color": "Cardinal Red",
+        "size": "L",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "e1cfc02b-0707-4d09-8e2d-83c73bc81b57",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_l_gco_red_gpr_0-4_inlbl_gildan_64000",
+        "color": "Red",
+        "size": "L",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "c8fe1ba3-4724-420b-85bc-4a712b52e9a1",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_m_gco_red_gpr_0-4_inlbl_gildan_64000",
+        "color": "Red",
+        "size": "M",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "03c088f7-7480-46bf-be3b-3251da3f8f2a",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_m_gco_cardinal-red_gpr_0-4_inlbl_gildan_64000",
+        "color": "Cardinal Red",
+        "size": "M",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "c591ad53-6c3b-4180-8f08-5622e1c083e1",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_s_gco_black_gpr_0-4_inlbl_gildan_64000",
+        "color": "Black",
+        "size": "S",
+        "price": null,
+        "currency": null
+      }
+    ],
+    "colors": [
+      {
+        "id": "cardinal-red",
+        "label": "Cardinal Red",
+        "hex": "#888888",
+        "image": "/images/typhlosion-gildan-64000-t-shirt-large-back-print-pokemon-design/typhlosion-gildan-64000-t-shirt-large-back-pr-cardinal-red-01.jpg"
+      },
+      {
+        "id": "white",
+        "label": "White",
+        "hex": "#888888",
+        "image": "/images/typhlosion-gildan-64000-t-shirt-large-back-print-pokemon-design/typhlosion-gildan-64000-t-shirt-large-back-pr-white-01.jpg"
+      },
+      {
+        "id": "black",
+        "label": "Black",
+        "hex": "#888888",
+        "image": "/images/typhlosion-gildan-64000-t-shirt-large-back-print-pokemon-design/typhlosion-gildan-64000-t-shirt-large-back-pr-black-01.jpg"
+      },
+      {
+        "id": "red",
+        "label": "Red",
+        "hex": "#888888",
+        "image": "/images/typhlosion-gildan-64000-t-shirt-large-back-print-pokemon-design/typhlosion-gildan-64000-t-shirt-large-back-pr-red-01.jpg"
+      }
+    ],
+    "gelatoCdnImages": [
+      "https://gelato-api-live.s3.eu-west-1.amazonaws.com/ecommerce/store_product_image/ca81562a-e3c5-4d1b-8368-dff959c3213f/preview?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA3QM3COBP5QN4IUGA%2F20261217%2Feu-west-1%2Fs3%2Faws4_request&X-Amz-Date=20261217T121904Z&X-Amz-SignedHeaders=host&X-Amz-Expires=86400&X-Amz-Signature=cb7d70d22d5a7b59ce4e3ae9aabfaeeea86b984a01ce19dd67c1a154c90f6549",
+      "https://gelato-api-live.s3.eu-west-1.amazonaws.com/ecommerce/store_product_image/c9caaea6-1cb4-4f53-b89c-3a1ff1ff3aca/preview?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA3QM3COBP5QN4IUGA%2F20261217%2Feu-west-1%2Fs3%2Faws4_request&X-Amz-Date=20261217T121904Z&X-Amz-SignedHeaders=host&X-Amz-Expires=86400&X-Amz-Signature=75632333fcf9b75ebd24821fc62a45fd294af0ca6ec0022293072613fe36d5c5",
+      "https://gelato-api-live.s3.eu-west-1.amazonaws.com/ecommerce/store_product_image/52993640-d6b8-44a3-87f4-5d05b739016b/preview?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA3QM3COBP5QN4IUGA%2F20261217%2Feu-west-1%2Fs3%2Faws4_request&X-Amz-Date=20261217T121904Z&X-Amz-SignedHeaders=host&X-Amz-Expires=86400&X-Amz-Signature=c7924c0c9eb938757f7d024e8003c02ddd720ea8a206d4bb4e05e0301442b0b5",
+      "https://gelato-api-live.s3.eu-west-1.amazonaws.com/ecommerce/store_product_image/fac914ba-a443-4217-a7cc-cf73139262a1/preview?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA3QM3COBP5QN4IUGA%2F20261217%2Feu-west-1%2Fs3%2Faws4_request&X-Amz-Date=20261217T121904Z&X-Amz-SignedHeaders=host&X-Amz-Expires=86400&X-Amz-Signature=15fb63796a0303bb91c563313dd031cd246bcfe423200fd5e773dfc3f745a74f",
+      "https://gelato-api-live.s3.eu-west-1.amazonaws.com/ecommerce/store_product_image/ef79b227-1f80-42aa-af34-40726ce1a2da/preview?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA3QM3COBP5QN4IUGA%2F20261217%2Feu-west-1%2Fs3%2Faws4_request&X-Amz-Date=20261217T121904Z&X-Amz-SignedHeaders=host&X-Amz-Expires=86400&X-Amz-Signature=2c1605a2c83dd5ace20a9220c4f3dff184de9f5361f525a35fbfc13d2f9bb891",
+      "https://gelato-api-live.s3.eu-west-1.amazonaws.com/ecommerce/store_product_image/8f3c0de8-ed73-4266-8f0c-68009152322e/preview?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA3QM3COBP5QN4IUGA%2F20261217%2Feu-west-1%2Fs3%2Faws4_request&X-Amz-Date=20261217T121904Z&X-Amz-SignedHeaders=host&X-Amz-Expires=86400&X-Amz-Signature=ca5ccc23d0305f9c1e05be3ceb087ed9deb0d2abe9a97da0f867848e3b04745d",
+      "https://gelato-api-live.s3.eu-west-1.amazonaws.com/ecommerce/store_product_image/faf421aa-c210-4cae-a9b8-5f695d713275/preview?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA3QM3COBP5QN4IUGA%2F20261217%2Feu-west-1%2Fs3%2Faws4_request&X-Amz-Date=20261217T121904Z&X-Amz-SignedHeaders=host&X-Amz-Expires=86400&X-Amz-Signature=7666e9e767f1687c1ab2fa78c9d7553da38aba3c628e50403ce8e398383b000b"
+    ],
+    "printFileUrl": "https://raw.githubusercontent.com/pellegrinottijoshua-hash/jayl-store/main/public/designs/typhlosion-t-shirt/hf_20260816_231925_603bba55-f4b5-4d05-b120-4c26370bcb3d-copia.png",
+    "altPrintFileUrl": "https://raw.githubusercontent.com/pellegrinottijoshua-hash/jayl-store/main/public/designs/typhlosion-t-shirt/design-front.png",
+    "neckLabelUrl": "https://raw.githubusercontent.com/pellegrinottijoshua-hash/jayl-store/main/public/designs/jayl-neck-label.png",
+    "createdAt": "2026-12-17T12:22:31.895Z",
+    "updatedAt": "2026-12-17T12:22:31.895Z"
   }
 ]
