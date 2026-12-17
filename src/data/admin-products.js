@@ -15582,9 +15582,9 @@ export const adminProducts = [
         "price": 2399
       }
     ],
-    "image": "/images/elekid-back-print-shirt-funny-retro-90s-anime-graphic-tee-large-back-design-unisex-cotton-t-shirt-electric-pokemon-gift-for-him/elekid-back-print-shirt-funny-retro-90s-anime-mockup-01.jpg",
+    "image": "/images/elekid-back-print-shirt-funny-retro-90s-anime-graphic-tee-large-back-design-unisex-cotton-t-shirt-electric-pokemon-gift-for-him/hf_20260827_115831_29d8ff92-6d2f-49e3-b8bc-af07e25533b0.png",
     "heroImage": "/images/elekid-back-print-shirt-funny-retro-90s-anime-graphic-tee-large-back-design-unisex-cotton-t-shirt-electric-pokemon-gift-for-him/hf_20260827_115140_b4ebe8f3-5e8e-470e-929e-c64540464d6a.png",
-    "detailImage": "/images/elekid-back-print-shirt-funny-retro-90s-anime-graphic-tee-large-back-design-unisex-cotton-t-shirt-electric-pokemon-gift-for-him/hf_20260827_120239_c1842783-115f-4fc9-9911-eb5be2170641.png",
+    "detailImage": "https://raw.githubusercontent.com/pellegrinottijoshua-hash/jayl-store/main/public/images/elekid-back-print-shirt-funny-retro-90s-anime-graphic-tee-large-back-design-unisex-cotton-t-shirt-electric-pokemon-gift-for-him/hf_20260827_120239_c1842783-115f-4fc9-9911-eb5be2170641.png",
     "images": [
       "/images/elekid-back-print-shirt-funny-retro-90s-anime-graphic-tee-large-back-design-unisex-cotton-t-shirt-electric-pokemon-gift-for-him/elekid-back-print-shirt-funny-retro-90s-anime-gelato-01.jpg",
       "/images/elekid-back-print-shirt-funny-retro-90s-anime-graphic-tee-large-back-design-unisex-cotton-t-shirt-electric-pokemon-gift-for-him/elekid-back-print-shirt-funny-retro-90s-anime-gelato-02.jpg",
@@ -16080,7 +16080,7 @@ export const adminProducts = [
       "https://gelato-api-live.s3.eu-west-1.amazonaws.com/ecommerce/store_product_image/07faf2ee-b274-468b-a724-e7cd08e1013c/preview?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA3QM3COBP5QN4IUGA%2F20260831%2Feu-west-1%2Fs3%2Faws4_request&X-Amz-Date=20260831T163754Z&X-Amz-SignedHeaders=host&X-Amz-Expires=86400&X-Amz-Signature=ac0f7c25e88dbc733ef458ecaf3289130f8bcf3be32c1941a70accc9b6482c1a"
     ],
     "createdAt": "2026-08-31T16:40:55.281Z",
-    "updatedAt": "2026-09-28T14:33:44.681Z",
+    "updatedAt": "2026-12-17T12:47:34.379Z",
     "relatedProducts": [],
     "printFileUrl": "https://raw.githubusercontent.com/pellegrinottijoshua-hash/jayl-store/main/public/designs/elekid-back-print-shirt-funny-retro-90s-anime-graphic-tee-large-back-design-unisex-cotton-t-shirt-electric-pokemon-gift-for-him/hf_20260816_133035_531b4c22-ed29-4cfc-b4d1-df3ce4226aab-gela-wdkvn19t-gelato-front.png",
     "neckLabelUrl": "https://raw.githubusercontent.com/pellegrinottijoshua-hash/jayl-store/main/public/designs/jayl-neck-label.png",
@@ -16164,7 +16164,9 @@ export const adminProducts = [
     "heroShots": [
       "/images/elekid-back-print-shirt-funny-retro-90s-anime-graphic-tee-large-back-design-unisex-cotton-t-shirt-electric-pokemon-gift-for-him/hf_20260827_115831_29d8ff92-6d2f-49e3-b8bc-af07e25533b0.png",
       "/images/elekid-back-print-shirt-funny-retro-90s-anime-graphic-tee-large-back-design-unisex-cotton-t-shirt-electric-pokemon-gift-for-him/hf_20260827_115840_8206e7eb-7196-4eb0-87d7-af9592428daa.png"
-    ]
+    ],
+    "altPrintFileUrl": "https://raw.githubusercontent.com/pellegrinottijoshua-hash/jayl-store/main/public/designs/elekid-back-print-shirt-funny-retro-90s-anime-graphic-tee-large-back-design-unisex-cotton-t-shirt-electric-pokemon-gift-for-him/design-front.png",
+    "videoUrl": "https://raw.githubusercontent.com/pellegrinottijoshua-hash/jayl-store/main/public/images/elekid-back-print-shirt-funny-retro-90s-anime-graphic-tee-large-back-design-unisex-cotton-t-shirt-electric-pokemon-gift-for-him/elekid.mp4"
   },
   {
     "id": "ursaring-back-print-shirt-funny-retro-90s-anime-graphic-tee-large-back-design-unisex-cotton-t-shirt-pokemon-gift-for-him",
