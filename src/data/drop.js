@@ -43,7 +43,11 @@ export const drop = {
       }
     },
     "defaultSide": "front",
-    "heroVideos": {}
+    "heroVideos": {
+      "sudowoodo-t-shirt-pok-mon-fan-art-tee-funny-pok-mon-gift": "/images/sudowoodo-t-shirt-pok-mon-fan-art-tee-funny-pok-mon-gift/home-1797509694137.mp4",
+      "chansey-t-shirt": "/images/chansey-t-shirt/home-1797509705325.mp4",
+      "farfetch-d-t-shirt": "/images/farfetch-d-t-shirt/home-1797509711477.mp4"
+    }
   },
   "previous": {
     "number": 11,
