@@ -27118,5 +27118,289 @@ export const adminProducts = [
     "neckLabelUrl": "https://raw.githubusercontent.com/pellegrinottijoshua-hash/jayl-store/main/public/designs/jayl-neck-label.png",
     "createdAt": "2026-12-17T12:22:31.895Z",
     "updatedAt": "2026-12-17T12:22:31.895Z"
+  },
+  {
+    "id": "feraligatr-gildan-64000-t-shirt-large-back-print-pokemon-design",
+    "section": "objects",
+    "collection": "cool Pokèmon",
+    "name": "Feraligatr Gildan 64000 T-Shirt, Large Back Print Pokemon Design",
+    "subtitle": "cool Pokèmon",
+    "price": 2500,
+    "currency": "eur",
+    "description": "Feraligatr leaps into action, jaws wide and fierce, with an energy that screams both fun and nostalgia. This playful water-type is ready to invoke your childhood memories as you strut around town in a Gildan premium tee adorned with vibrant DTG print quality that captures every scale of its wild disposition. Whether you're reminiscing about epic battles or simply embracing your inner Pokémon trainer, this shirt makes a thoughtful gift for fellow fans who appreciate the thrill of catching them all.",
+    "altText": "Ferocious Feraligatr lunging forward with open jaws in retro 90s anime style on a small chest print of a Gildan tee.",
+    "details": [
+      "Gildan 64000 Softstyle — premium ring-spun cotton tee",
+      "Fabrication: Solid colors 100% ring-spun cotton; Sport Grey 90% cotton / 10% polyester; Heather colors 35% cotton / 65% polyester; Graphite Heather 65% cotton / 35% polyester",
+      "Lightweight 4.5 oz/yd² (153 g/m²) with a soft, modern semi-fitted cut",
+      "Side-seamed construction, twin-needle stitching, tear-away label",
+      "DTG print — made to order, fulfilled via Gelato",
+      "Machine wash cold inside-out, tumble dry low"
+    ],
+    "sizes": [
+      {
+        "id": "M",
+        "label": "M",
+        "price": 2500
+      },
+      {
+        "id": "XL",
+        "label": "XL",
+        "price": 2500
+      },
+      {
+        "id": "L",
+        "label": "L",
+        "price": 2500
+      },
+      {
+        "id": "S",
+        "label": "S",
+        "price": 2500
+      }
+    ],
+    "image": "/images/feraligatr-gildan-64000-t-shirt-large-back-print-pokemon-design/feraligatr-gildan-64000-t-shirt-large-back-pr-mockup-01.jpg",
+    "imageSides": {
+      "/images/feraligatr-gildan-64000-t-shirt-large-back-print-pokemon-design/hf_20261112_000252_8a3f0b75-bc4c-4374-978c-9aaac9318911.png": "back",
+      "/images/feraligatr-gildan-64000-t-shirt-large-back-print-pokemon-design/hf_20261112_000356_f56f2a2e-d3ed-424e-b6a1-a60db7497a70.png": "back",
+      "/images/feraligatr-gildan-64000-t-shirt-large-back-print-pokemon-design/hf_20261111_234527_7f99f23e-7a55-482c-bcb8-a65dc10ade9b.png": "front",
+      "/images/feraligatr-gildan-64000-t-shirt-large-back-print-pokemon-design/hf_20261111_234739_adc122f7-cf28-4335-b2dc-e83205f1f610.png": "front",
+      "/images/feraligatr-gildan-64000-t-shirt-large-back-print-pokemon-design/hf_20261111_234751_f94b6fab-5951-4809-be96-e3430708eb2a.png": "front",
+      "/images/feraligatr-gildan-64000-t-shirt-large-back-print-pokemon-design/hf_20261111_235138_5401e97d-f06b-4d82-b53b-497306e48cb1.png": "front",
+      "/images/feraligatr-gildan-64000-t-shirt-large-back-print-pokemon-design/hf_20261111_235844_44f7ffc4-5016-48f1-aa41-71a44e85c5cf.png": "back"
+    },
+    "heroImage": "/images/feraligatr-gildan-64000-t-shirt-large-back-print-pokemon-design/hf_20261112_000356_f56f2a2e-d3ed-424e-b6a1-a60db7497a70.png",
+    "detailImage": "/images/feraligatr-gildan-64000-t-shirt-large-back-print-pokemon-design/hf_20261112_000324_c3de026b-2021-46e1-b115-4a602ebf28b0.png",
+    "images": [
+      "/images/feraligatr-gildan-64000-t-shirt-large-back-print-pokemon-design/feraligatr-gildan-64000-t-shirt-large-back-pr-gelato-01.jpg",
+      "/images/feraligatr-gildan-64000-t-shirt-large-back-print-pokemon-design/feraligatr-gildan-64000-t-shirt-large-back-pr-gelato-02.jpg",
+      "/images/feraligatr-gildan-64000-t-shirt-large-back-print-pokemon-design/feraligatr-gildan-64000-t-shirt-large-back-pr-gelato-03.jpg",
+      "/images/feraligatr-gildan-64000-t-shirt-large-back-print-pokemon-design/feraligatr-gildan-64000-t-shirt-large-back-pr-gelato-04.jpg",
+      "/images/feraligatr-gildan-64000-t-shirt-large-back-print-pokemon-design/feraligatr-gildan-64000-t-shirt-large-back-pr-gelato-05.jpg",
+      "/images/feraligatr-gildan-64000-t-shirt-large-back-print-pokemon-design/feraligatr-gildan-64000-t-shirt-large-back-pr-gelato-06.jpg",
+      "/images/feraligatr-gildan-64000-t-shirt-large-back-print-pokemon-design/feraligatr-gildan-64000-t-shirt-large-back-pr-gelato-07.jpg"
+    ],
+    "imageAlts": {
+      "/images/feraligatr-gildan-64000-t-shirt-large-back-print-pokemon-design/feraligatr-gildan-64000-t-shirt-large-back-pr-mockup-01.jpg": "Ferocious Feraligatr lunging forward with open jaws in retro 90s anime style on a small chest print of a Gildan tee.",
+      "/images/feraligatr-gildan-64000-t-shirt-large-back-print-pokemon-design/feraligatr-gildan-64000-t-shirt-large-back-pr-white-01.jpg": "Ferocious Feraligatr lunging forward with open jaws in retro 90s anime style on a small chest print of a Gildan tee.",
+      "/images/feraligatr-gildan-64000-t-shirt-large-back-print-pokemon-design/feraligatr-gildan-64000-t-shirt-large-back-pr-royal-01.jpg": "Ferocious Feraligatr lunging forward with open jaws in retro 90s anime style on a small chest print of a Gildan tee.",
+      "/images/feraligatr-gildan-64000-t-shirt-large-back-print-pokemon-design/feraligatr-gildan-64000-t-shirt-large-back-pr-black-01.jpg": "Ferocious Feraligatr lunging forward with open jaws in retro 90s anime style on a small chest print of a Gildan tee.",
+      "/images/feraligatr-gildan-64000-t-shirt-large-back-print-pokemon-design/feraligatr-gildan-64000-t-shirt-large-back-pr-heather-royal-01.jpg": "Ferocious Feraligatr lunging forward with open jaws in retro 90s anime style on a small chest print of a Gildan tee.",
+      "/images/feraligatr-gildan-64000-t-shirt-large-back-print-pokemon-design/feraligatr-gildan-64000-t-shirt-large-back-pr-mockup-02.jpg": "Ferocious Feraligatr lunging forward with open jaws in retro 90s anime style on a small chest print of a Gildan tee.",
+      "/images/feraligatr-gildan-64000-t-shirt-large-back-print-pokemon-design/feraligatr-gildan-64000-t-shirt-large-back-pr-mockup-03.jpg": "Ferocious Feraligatr lunging forward with open jaws in retro 90s anime style on a small chest print of a Gildan tee."
+    },
+    "tags": [
+      "feraligatr",
+      "pokemon",
+      "t-shirt",
+      "apparel",
+      "gamer gear",
+      "anime fashion",
+      "water type",
+      "nostalgia",
+      "geek wear",
+      "fan art",
+      "retro style",
+      "gift idea",
+      "print on demand"
+    ],
+    "featured": false,
+    "gelatoProductId": "701eb59a-c95d-455b-9e87-becccb3cbc99",
+    "movement": "cool Pokèmon",
+    "adminManaged": true,
+    "videoUrl": "https://raw.githubusercontent.com/pellegrinottijoshua-hash/jayl-store/main/public/images/feraligatr-gildan-64000-t-shirt-large-back-print-pokemon-design/feraligatr.mp4",
+    "primaryKeywords": [
+      "feraligatr t-shirt",
+      "pokemon apparel",
+      "gildan t-shirt",
+      "anime clothing",
+      "fan gear"
+    ],
+    "longTailKeywords": [
+      "feraligatr print on shirt",
+      "unique pokemon gifts for fans",
+      "buy feraligatr t-shirt online",
+      "retro pokemon fan apparel",
+      "gildan premium pokemon shirts",
+      "cool shirts for anime lovers",
+      "best gifts for gamers and geeks",
+      "collectible pokemon merchandise t-shirt",
+      "stylish tees with pokemon designs",
+      "DTG printed feraligatr tee"
+    ],
+    "hashtags": "#feraligatr #pokemon #tshirt #apparel #gamergear #animefashion #watertype #nostalgia #geekwear #fanart #retrostyle #giftidea #printondemand #pokemergear #pokemonmerchandise #childhoodmemories #dtgprinting #vintageanime #pocketmonsters #catchthemall #pokefansunite #jaydroolworthyartwork #wearableartwork #stylewithsoul #pokeproud#pokemonforever#tradingcards#retroanime#epicbattles#pokedreams",
+    "instagramCaption": "*Swooping in like a tidal wave!* 🌊 Feraligatr brings the heat to your wardrobe. Ready to join the squad? Grab yours now! 💦🐉#feraligatr#pokemon#spiritedwearing",
+    "pinterestCaption": "*Dive into nostalgia with our Feraligatr T-Shirt!* This unique design captures the spirited essence of this iconic Pokémon, perfect for any collector's closet. Don't miss out—grab yours today!",
+    "seoTitle": "Feraligatr T-Shirt | Nostalgic Pokémon Apparel | Gift for Fans",
+    "variants": [
+      {
+        "uid": "87417e85-4c7e-492f-bf9c-34b3189238aa",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_m_gco_heather-royal_gpr_0-4_inlbl_gildan_64000",
+        "color": "Heather Royal",
+        "size": "M",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "7139c74c-9549-4983-ae8f-20b718bee9d3",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_m_gco_white_gpr_0-4_inlbl_gildan_64000",
+        "color": "White",
+        "size": "M",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "6094f934-e4eb-4423-b58d-0c56cff2ce03",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_xl_gco_heather-royal_gpr_0-4_inlbl_gildan_64000",
+        "color": "Heather Royal",
+        "size": "XL",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "77ad8701-2662-402f-b248-d97828b80456",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_l_gco_royal_gpr_0-4_inlbl_gildan_64000",
+        "color": "Royal",
+        "size": "L",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "78e7b7d2-e179-4230-b31d-f46137bfc954",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_s_gco_black_gpr_0-4_inlbl_gildan_64000",
+        "color": "Black",
+        "size": "S",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "675b438b-f2b5-4ac3-88d4-ba797a4c4323",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_m_gco_black_gpr_0-4_inlbl_gildan_64000",
+        "color": "Black",
+        "size": "M",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "9409bae2-079f-449d-804a-c5e5a3bf6fdd",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_xl_gco_black_gpr_0-4_inlbl_gildan_64000",
+        "color": "Black",
+        "size": "XL",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "c228d01f-f1d7-4bb4-ac19-c5b1fa601eee",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_xl_gco_royal_gpr_0-4_inlbl_gildan_64000",
+        "color": "Royal",
+        "size": "XL",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "be0ba78d-5708-4d2b-8f41-63f763a7e9f8",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_l_gco_black_gpr_0-4_inlbl_gildan_64000",
+        "color": "Black",
+        "size": "L",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "44593c9c-0435-4707-b9dd-5b119a8a1198",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_s_gco_white_gpr_0-4_inlbl_gildan_64000",
+        "color": "White",
+        "size": "S",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "f9f3474b-2e3a-4025-bd0c-4b6f327e7623",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_m_gco_royal_gpr_0-4_inlbl_gildan_64000",
+        "color": "Royal",
+        "size": "M",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "185bef3d-3489-4b10-9df8-4e335899fe4a",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_l_gco_white_gpr_0-4_inlbl_gildan_64000",
+        "color": "White",
+        "size": "L",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "29074eb4-65ce-4a65-8038-d31d65faa186",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_s_gco_royal_gpr_0-4_inlbl_gildan_64000",
+        "color": "Royal",
+        "size": "S",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "271f80a4-264d-4b03-a3c9-d0dbb6173d2d",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_s_gco_heather-royal_gpr_0-4_inlbl_gildan_64000",
+        "color": "Heather Royal",
+        "size": "S",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "e8b485af-a9c6-4122-8429-e1593f273e06",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_xl_gco_white_gpr_0-4_inlbl_gildan_64000",
+        "color": "White",
+        "size": "XL",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "5b4db418-3a0c-480d-89dd-f080d644ef22",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_l_gco_heather-royal_gpr_0-4_inlbl_gildan_64000",
+        "color": "Heather Royal",
+        "size": "L",
+        "price": null,
+        "currency": null
+      }
+    ],
+    "colors": [
+      {
+        "id": "heather-royal",
+        "label": "Heather Royal",
+        "hex": "#888888",
+        "image": "/images/feraligatr-gildan-64000-t-shirt-large-back-print-pokemon-design/feraligatr-gildan-64000-t-shirt-large-back-pr-heather-royal-01.jpg"
+      },
+      {
+        "id": "white",
+        "label": "White",
+        "hex": "#888888",
+        "image": "/images/feraligatr-gildan-64000-t-shirt-large-back-print-pokemon-design/feraligatr-gildan-64000-t-shirt-large-back-pr-white-01.jpg"
+      },
+      {
+        "id": "royal",
+        "label": "Royal",
+        "hex": "#888888",
+        "image": "/images/feraligatr-gildan-64000-t-shirt-large-back-print-pokemon-design/feraligatr-gildan-64000-t-shirt-large-back-pr-royal-01.jpg"
+      },
+      {
+        "id": "black",
+        "label": "Black",
+        "hex": "#888888",
+        "image": "/images/feraligatr-gildan-64000-t-shirt-large-back-print-pokemon-design/feraligatr-gildan-64000-t-shirt-large-back-pr-black-01.jpg"
+      }
+    ],
+    "gelatoCdnImages": [
+      "https://gelato-api-live.s3.eu-west-1.amazonaws.com/ecommerce/store_product_image/6a453065-7d83-48d0-a6f4-694be20e67ed/preview?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA3QM3COBP5QN4IUGA%2F20261217%2Feu-west-1%2Fs3%2Faws4_request&X-Amz-Date=20261217T122300Z&X-Amz-SignedHeaders=host&X-Amz-Expires=86400&X-Amz-Signature=a593c3254690408cce4ae046c5c3de9e6b8d5d6d86f47eee4b642ba3e65914e6",
+      "https://gelato-api-live.s3.eu-west-1.amazonaws.com/ecommerce/store_product_image/8d42fd65-3ab5-42d1-bd71-6f0b8e33c1c3/preview?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA3QM3COBP5QN4IUGA%2F20261217%2Feu-west-1%2Fs3%2Faws4_request&X-Amz-Date=20261217T122300Z&X-Amz-SignedHeaders=host&X-Amz-Expires=86400&X-Amz-Signature=f6b06355a93944e97dce4870cb49b0aba900016b0bef685903c1992539205298",
+      "https://gelato-api-live.s3.eu-west-1.amazonaws.com/ecommerce/store_product_image/3130d198-4440-4aff-991a-634eb6f15463/preview?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA3QM3COBP5QN4IUGA%2F20261217%2Feu-west-1%2Fs3%2Faws4_request&X-Amz-Date=20261217T122300Z&X-Amz-SignedHeaders=host&X-Amz-Expires=86400&X-Amz-Signature=514b26a851d312be76aa26c128e1ccbd4eb800030caafcdb7a2fe56013b89742",
+      "https://gelato-api-live.s3.eu-west-1.amazonaws.com/ecommerce/store_product_image/b42085cf-362b-471a-9586-c0bdc405d1a4/preview?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA3QM3COBP5QN4IUGA%2F20261217%2Feu-west-1%2Fs3%2Faws4_request&X-Amz-Date=20261217T122300Z&X-Amz-SignedHeaders=host&X-Amz-Expires=86400&X-Amz-Signature=bd05db85592470c77a939639a1e2e5904b3130bcebd9733bb646771fb5c8214c",
+      "https://gelato-api-live.s3.eu-west-1.amazonaws.com/ecommerce/store_product_image/19693095-5c32-4564-84a0-38488c22d06d/preview?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA3QM3COBP5QN4IUGA%2F20261217%2Feu-west-1%2Fs3%2Faws4_request&X-Amz-Date=20261217T122300Z&X-Amz-SignedHeaders=host&X-Amz-Expires=86400&X-Amz-Signature=cfc71a63f9d385777f439c78dfed8369986e48c089ea4ede77071384da9b9a74",
+      "https://gelato-api-live.s3.eu-west-1.amazonaws.com/ecommerce/store_product_image/ac06c519-c43a-455a-9b5b-f01ced1eb32c/preview?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA3QM3COBP5QN4IUGA%2F20261217%2Feu-west-1%2Fs3%2Faws4_request&X-Amz-Date=20261217T122300Z&X-Amz-SignedHeaders=host&X-Amz-Expires=86400&X-Amz-Signature=656a7a49cadcd4b82dba402e8a8a5e95622948847e10159bb610169242da8b2a",
+      "https://gelato-api-live.s3.eu-west-1.amazonaws.com/ecommerce/store_product_image/a447de0c-2756-412b-b278-de062f16391d/preview?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA3QM3COBP5QN4IUGA%2F20261217%2Feu-west-1%2Fs3%2Faws4_request&X-Amz-Date=20261217T122300Z&X-Amz-SignedHeaders=host&X-Amz-Expires=86400&X-Amz-Signature=dd0a1ee196343d3cb041bc03465e9746d072a075f1120179c62b6d1bbbdc6c96"
+    ],
+    "printFileUrl": "https://raw.githubusercontent.com/pellegrinottijoshua-hash/jayl-store/main/public/designs/feraligatr-gildan-64000-t-shirt-large-back-print-pokemon-design/hf_20260824_141119_ddfc0d91-36f3-45f6-bb34-03d0f36af53f-zack.png",
+    "altPrintFileUrl": "https://raw.githubusercontent.com/pellegrinottijoshua-hash/jayl-store/main/public/designs/feraligatr-gildan-64000-t-shirt-large-back-print-pokemon-design/design-front.png",
+    "neckLabelUrl": "https://raw.githubusercontent.com/pellegrinottijoshua-hash/jayl-store/main/public/designs/jayl-neck-label.png",
+    "createdAt": "2026-12-17T12:25:25.856Z",
+    "updatedAt": "2026-12-17T12:25:25.856Z"
   }
 ]
