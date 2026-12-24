@@ -28628,5 +28628,234 @@ export const adminProducts = [
     "neckLabelUrl": "https://raw.githubusercontent.com/pellegrinottijoshua-hash/jayl-store/main/public/designs/jayl-neck-label.png",
     "createdAt": "2026-12-24T22:42:32.189Z",
     "updatedAt": "2026-12-24T22:42:32.189Z"
+  },
+  {
+    "id": "wartortle-back-print-t-shirt",
+    "section": "objects",
+    "collection": "cool pokemon back",
+    "name": "Wartortle Back Print T-Shirt",
+    "subtitle": "cool pokemon back",
+    "price": 2500,
+    "currency": "eur",
+    "description": "Plain from the front, loud from behind: a blue turtle with feathery ears and blue sunglasses, printed large across the upper back. Soft ring-spun cotton, unisex fit, in white, black and navy, sizes S to XL. Made for conventions, game nights and anyone walking behind you. Independent fan art designed by JAYL, printed to order.",
+    "altText": "Wartortle t-shirt with a large back print of a blue turtle with feathery ears in blue sunglasses",
+    "details": [
+      "Gildan 64000 Softstyle — premium ring-spun cotton tee",
+      "Fabrication: Solid colors 100% ring-spun cotton; Sport Grey 90% cotton / 10% polyester; Heather colors 35% cotton / 65% polyester; Graphite Heather 65% cotton / 35% polyester",
+      "Lightweight 4.5 oz/yd² (153 g/m²) with a soft, modern semi-fitted cut",
+      "Side-seamed construction, twin-needle stitching, tear-away label",
+      "DTG print — made to order, fulfilled via Gelato",
+      "Machine wash cold inside-out, tumble dry low"
+    ],
+    "sizes": [
+      {
+        "id": "M",
+        "label": "M",
+        "price": 2500
+      },
+      {
+        "id": "L",
+        "label": "L",
+        "price": 2500
+      },
+      {
+        "id": "XL",
+        "label": "XL",
+        "price": 2500
+      },
+      {
+        "id": "S",
+        "label": "S",
+        "price": 2500
+      }
+    ],
+    "image": "/images/wartortle-back-print-t-shirt/wartortle-back-print-t-shirt-01.jpg",
+    "heroShots": [
+      "/images/wartortle-back-print-t-shirt/wartortle-back-print-t-shirt-01.jpg",
+      "/images/wartortle-back-print-t-shirt/wartortle-back-print-t-shirt-03.jpg"
+    ],
+    "heroImage": "/images/wartortle-back-print-t-shirt/wartortle-back-print-t-shirt-02.jpg",
+    "detailImage": "/images/wartortle-back-print-t-shirt/wartortle-back-print-t-shirt-05.jpg",
+    "images": [
+      "/images/wartortle-back-print-t-shirt/wartortle-back-print-t-shirt-02.jpg",
+      "/images/wartortle-back-print-t-shirt/wartortle-back-print-t-shirt-04.jpg",
+      "/images/wartortle-back-print-t-shirt/wartortle-back-print-t-shirt-05.jpg",
+      "/images/wartortle-back-print-t-shirt/wartortle-back-print-t-shirt-06.jpg",
+      "/images/wartortle-back-print-t-shirt/wartortle-back-print-t-shirt-07.jpg",
+      "/images/wartortle-back-print-t-shirt/wartortle-back-print-t-shirt-08.jpg",
+      "/images/wartortle-back-print-t-shirt/wartortle-back-print-t-shirt-white-01.jpg",
+      "/images/wartortle-back-print-t-shirt/wartortle-back-print-t-shirt-black-01.jpg",
+      "/images/wartortle-back-print-t-shirt/wartortle-back-print-t-shirt-navy-01.jpg"
+    ],
+    "imageAlts": {
+      "/images/wartortle-back-print-t-shirt/wartortle-back-print-t-shirt-mockup-01.jpg": "Wartortle t-shirt with a large back print of a blue turtle with feathery ears in blue sunglasses",
+      "/images/wartortle-back-print-t-shirt/wartortle-back-print-t-shirt-mockup-02.jpg": "Wartortle t-shirt with a large back print of a blue turtle with feathery ears in blue sunglasses",
+      "/images/wartortle-back-print-t-shirt/wartortle-back-print-t-shirt-white-01.jpg": "Wartortle t-shirt with a large back print of a blue turtle with feathery ears in blue sunglasses",
+      "/images/wartortle-back-print-t-shirt/wartortle-back-print-t-shirt-black-01.jpg": "Wartortle t-shirt with a large back print of a blue turtle with feathery ears in blue sunglasses",
+      "/images/wartortle-back-print-t-shirt/wartortle-back-print-t-shirt-navy-01.jpg": "Wartortle t-shirt with a large back print of a blue turtle with feathery ears in blue sunglasses",
+      "/images/wartortle-back-print-t-shirt/wartortle-back-print-t-shirt-mockup-03.jpg": "Wartortle t-shirt with a large back print of a blue turtle with feathery ears in blue sunglasses"
+    },
+    "tags": [
+      "wartortle back print",
+      "wartortle shirt",
+      "wartortle gift",
+      "back print shirt",
+      "large back design",
+      "pokemon shirt",
+      "90s anime shirt",
+      "water type tee",
+      "oversized graphic",
+      "anime gift for him",
+      "retro anime tee",
+      "streetwear anime",
+      "gamer t-shirt"
+    ],
+    "featured": false,
+    "gelatoProductId": "e3ebf116-720e-46dd-9a12-03fd306cbdc2",
+    "movement": "cool pokemon back",
+    "adminManaged": true,
+    "primaryKeywords": [
+      "wartortle back print shirt",
+      "wartortle t-shirt",
+      "pokemon back print tee",
+      "90s anime shirt"
+    ],
+    "longTailKeywords": [
+      "large back print wartortle t-shirt",
+      "retro 90s pokemon shirt for adults",
+      "anime back design streetwear tee",
+      "wartortle gift for him"
+    ],
+    "seoTitle": "Wartortle Back Print T-Shirt | Retro 90s Anime Graphic Tee",
+    "variants": [
+      {
+        "uid": "4255478c-99a1-4f24-b832-9cf513dcd472",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_m_gco_navy_gpr_0-4_inlbl_gildan_64000",
+        "color": "Navy",
+        "size": "M",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "4edc29b6-5e74-4a0f-a81d-7cacac4025c5",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_l_gco_navy_gpr_0-4_inlbl_gildan_64000",
+        "color": "Navy",
+        "size": "L",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "58fb03d8-0c76-4ea8-a4e6-09366153bbe0",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_xl_gco_black_gpr_0-4_inlbl_gildan_64000",
+        "color": "Black",
+        "size": "XL",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "5bf3b62e-2ca2-49f2-b774-53b0c2424ab2",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_m_gco_white_gpr_0-4_inlbl_gildan_64000",
+        "color": "White",
+        "size": "M",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "ea992d1d-5afc-4609-9521-985770e7d64b",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_l_gco_white_gpr_0-4_inlbl_gildan_64000",
+        "color": "White",
+        "size": "L",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "b43fd48e-7317-4415-beff-358861a22b5f",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_xl_gco_white_gpr_0-4_inlbl_gildan_64000",
+        "color": "White",
+        "size": "XL",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "a9a21399-48d5-44e8-ba42-e92770b8145e",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_s_gco_white_gpr_0-4_inlbl_gildan_64000",
+        "color": "White",
+        "size": "S",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "51046bfe-7bf7-402f-80ea-0d427c9d3d54",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_s_gco_navy_gpr_0-4_inlbl_gildan_64000",
+        "color": "Navy",
+        "size": "S",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "7f77f4a6-a50d-4764-a198-d26b13d87b08",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_s_gco_black_gpr_0-4_inlbl_gildan_64000",
+        "color": "Black",
+        "size": "S",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "d5ec6402-20e2-4e59-be37-637a61578b52",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_m_gco_black_gpr_0-4_inlbl_gildan_64000",
+        "color": "Black",
+        "size": "M",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "8bbdbafb-3d2d-4204-b726-406d4bb251e3",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_l_gco_black_gpr_0-4_inlbl_gildan_64000",
+        "color": "Black",
+        "size": "L",
+        "price": null,
+        "currency": null
+      },
+      {
+        "uid": "017b00f0-d1c4-4639-8e57-e3feb74513ca",
+        "gelatoVariantId": "apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_classic_gsi_xl_gco_navy_gpr_0-4_inlbl_gildan_64000",
+        "color": "Navy",
+        "size": "XL",
+        "price": null,
+        "currency": null
+      }
+    ],
+    "colors": [
+      {
+        "id": "navy",
+        "label": "Navy",
+        "hex": "#888888",
+        "image": "/images/wartortle-back-print-t-shirt/wartortle-back-print-t-shirt-navy-01.jpg"
+      },
+      {
+        "id": "black",
+        "label": "Black",
+        "hex": "#888888",
+        "image": "/images/wartortle-back-print-t-shirt/wartortle-back-print-t-shirt-black-01.jpg"
+      },
+      {
+        "id": "white",
+        "label": "White",
+        "hex": "#888888",
+        "image": "/images/wartortle-back-print-t-shirt/wartortle-back-print-t-shirt-white-01.jpg"
+      }
+    ],
+    "gelatoCdnImages": [
+      "https://gelato-api-live.s3.eu-west-1.amazonaws.com/ecommerce/store_product_image/65f91042-e410-471a-841b-cdbcdc755027/preview?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA3QM3COBP5QN4IUGA%2F20261224%2Feu-west-1%2Fs3%2Faws4_request&X-Amz-Date=20261224T224305Z&X-Amz-SignedHeaders=host&X-Amz-Expires=86400&X-Amz-Signature=38c662efa315c01245b9cd790ad88267a277e3bf539028f396d65dc2402fc17d",
+      "https://gelato-api-live.s3.eu-west-1.amazonaws.com/ecommerce/store_product_image/31d907ed-b4c6-4804-9cac-33e4634ed8e0/preview?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA3QM3COBP5QN4IUGA%2F20261224%2Feu-west-1%2Fs3%2Faws4_request&X-Amz-Date=20261224T224305Z&X-Amz-SignedHeaders=host&X-Amz-Expires=86400&X-Amz-Signature=d64d7da392f2ba5b876e2799454534f0ace969f212368009f4ff6ebd467154b7",
+      "https://gelato-api-live.s3.eu-west-1.amazonaws.com/ecommerce/store_product_image/5be4fdc1-2c4d-4d31-803c-678402f39c30/preview?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA3QM3COBP5QN4IUGA%2F20261224%2Feu-west-1%2Fs3%2Faws4_request&X-Amz-Date=20261224T224305Z&X-Amz-SignedHeaders=host&X-Amz-Expires=86400&X-Amz-Signature=90da2948b3496e99cd7c56d5f7a8b6be10ac8f85d753e851fa84bceadda38b15",
+      "https://gelato-api-live.s3.eu-west-1.amazonaws.com/ecommerce/store_product_image/46ba2bbf-084f-495d-937f-6b4de51726c9/preview?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA3QM3COBP5QN4IUGA%2F20261224%2Feu-west-1%2Fs3%2Faws4_request&X-Amz-Date=20261224T224305Z&X-Amz-SignedHeaders=host&X-Amz-Expires=86400&X-Amz-Signature=5fc1654e2194abb8db9e08fd1b2aa3f3fb2191bafdbb679e93db0118633b53f3",
+      "https://gelato-api-live.s3.eu-west-1.amazonaws.com/ecommerce/store_product_image/c1142995-a663-47c0-85e3-27b1cfe86f58/preview?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA3QM3COBP5QN4IUGA%2F20261224%2Feu-west-1%2Fs3%2Faws4_request&X-Amz-Date=20261224T224305Z&X-Amz-SignedHeaders=host&X-Amz-Expires=86400&X-Amz-Signature=eae2e6f70836fe8e067262ad59c88a39ef9df4feb21716d78df03bf7c80a702e",
+      "https://gelato-api-live.s3.eu-west-1.amazonaws.com/ecommerce/store_product_image/5968108c-32b6-440a-a500-ea76f65fc289/preview?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA3QM3COBP5QN4IUGA%2F20261224%2Feu-west-1%2Fs3%2Faws4_request&X-Amz-Date=20261224T224305Z&X-Amz-SignedHeaders=host&X-Amz-Expires=86400&X-Amz-Signature=d887b8ee5cc6f5d448814fa75ca416b18cc08e4ed504259dc2ba51b37a109221"
+    ],
+    "printFileUrl": "https://raw.githubusercontent.com/pellegrinottijoshua-hash/jayl-store/main/public/designs/wartortle-back-print-t-shirt/back.png",
+    "neckLabelUrl": "https://raw.githubusercontent.com/pellegrinottijoshua-hash/jayl-store/main/public/designs/jayl-neck-label.png",
+    "createdAt": "2026-12-24T22:45:03.711Z",
+    "updatedAt": "2026-12-24T22:45:03.711Z"
   }
 ]
