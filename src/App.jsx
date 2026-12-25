@@ -6,6 +6,8 @@ import CartDrawer from '@/components/cart/CartDrawer'
 import ZackNavbar from '@/components/zack/ZackNavbar'
 import ZackFooter from '@/components/zack/ZackFooter'
 import ZackHomePage from '@/pages/ZackHomePage'
+import ZackWorldPage from '@/pages/ZackWorldPage'
+import { useZackWorld } from '@/lib/zackWorld'
 import { getProductById } from '@/data/products'
 import { worldFor, ZACK, SITE, crossSiteUrl } from '@/lib/world'
 // Eager: the pages on the browse-to-buy path. Anything a first-time visitor is
@@ -120,6 +122,11 @@ export default function App() {
   // Zack e' la facciata ("/"); il negozio JAYL sta su /jayl. Vedi src/lib/world.js.
   const isZack = !isAdmin && worldFor(pathname, getProductById) === ZACK
 
+  // La home 3D di Zack: a tutto schermo, header suo e niente footer (i link
+  // stanno nel menu). Senza WebGL torna la home classica. Vedi lib/zackWorld.js.
+  const worldOn = useZackWorld((s) => s.on)
+  const isWorld = isZack && pathname === '/' && worldOn
+
   useGA4PageTracking()
   useSiteThemeAttribute(isAdmin || isZack)
   const mainRef = useRef(null)
@@ -134,7 +141,7 @@ export default function App() {
   return (
     <>
       <ScrollToTop />
-      {!isAdmin && (isZack ? <ZackNavbar /> : <Navbar />)}
+      {!isAdmin && (isZack ? <ZackNavbar world={isWorld} /> : <Navbar />)}
       {!isAdmin && <CartDrawer withMotion={!isZack} />}
       {/* Popup email spento (23/11, scelta di Joshua). Il componente resta. */}
 
@@ -148,7 +155,7 @@ export default function App() {
         <Route path="*" element={
           <main ref={mainRef}>
             {away ? null : <Routes>
-              <Route path="/"                               element={SITE === 'jayl' ? <HomePage /> : <ZackHomePage />} />
+              <Route path="/"                               element={SITE === 'jayl' ? <HomePage /> : worldOn ? <ZackWorldPage /> : <ZackHomePage />} />
               <Route path="/jayl"                           element={SITE === 'jayl' ? <Navigate to="/" replace /> : <HomePage />} />
               <Route path="/zack"                           element={<Navigate to="/" replace />} />
               <Route path="/art"                            element={<ArtPage />} />
@@ -176,8 +183,8 @@ export default function App() {
       </Routes>
       </Suspense>
 
-      {!isAdmin && (isZack ? <ZackFooter /> : <Footer />)}
-      {!isAdmin && <CookieBanner zack={isZack} waitForMove={!isZack && (pathname === '/' || pathname === '/jayl')} />}
+      {!isAdmin && !isWorld && (isZack ? <ZackFooter /> : <Footer />)}
+      {!isAdmin && <CookieBanner zack={isZack} waitForMove={isWorld || (!isZack && (pathname === '/' || pathname === '/jayl'))} />}
     </>
   )
 }

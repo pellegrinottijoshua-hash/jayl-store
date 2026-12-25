@@ -1,0 +1,25 @@
+// Lo stato della home 3D di Zack, condiviso tra pagina (ZackWorldPage),
+// header (ZackNavbar) e App (footer si'/no). `on` diventa false se il browser
+// non ha WebGL 2 o se il mondo non si carica: allora torna la home classica.
+import { create } from 'zustand'
+
+function hasWebGL2() {
+  try {
+    const gl = document.createElement('canvas').getContext('webgl2')
+    gl?.getExtension('WEBGL_lose_context')?.loseContext()
+    return !!gl
+  } catch { return false }
+}
+
+export const useZackWorld = create((set) => ({
+  on: typeof document !== 'undefined' && hasWebGL2(),
+  zone: 'zack',
+  goTo: null, // (zona) => void, la mette la pagina quando il mondo e' pronto
+  setZone: (zone) => set({ zone }),
+  setGoTo: (goTo) => set({ goTo }),
+  turnOff: () => set({ on: false, goTo: null }),
+}))
+
+export const ZACK_ZONES = [
+  ['shop', 'Shop'], ['others', 'Others'], ['critic', 'Critic'], ['films', 'Films'],
+]

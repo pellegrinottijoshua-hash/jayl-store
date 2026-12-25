@@ -1,0 +1,67 @@
+/* La home 3D di Zack (ZackWorldPage.jsx). Tutto sotto .zv: niente esce sul resto del sito. */
+html.zv-html { background: #FDEDD6; scroll-snap-type: y proximity; scrollbar-width: none; }
+html.zv-html body { background: #FDEDD6; }
+html.zv-html::-webkit-scrollbar { display: none; }
+
+.zv { --panna: #FDEDD6; --panna2: #F3DDB4; --nero: #111111; --oro: #C4A35A; min-height: 100vh; color: var(--nero); font-family: Montserrat, sans-serif; cursor: crosshair; -webkit-tap-highlight-color: transparent; }
+.zv.gioca { touch-action: none; }
+#zv-scena { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100lvh; pointer-events: none; z-index: 2; }
+.zv #passi div { height: 100vh; height: 100svh; scroll-snap-align: start; }
+
+.zv .z { position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; height: 100svh; z-index: 1; pointer-events: none; will-change: transform; }
+.zv .z.su { z-index: 3; }
+.zv .z a, .zv .z button { pointer-events: auto; }
+/* Finche' il mondo si carica si vede solo la prima tappa. */
+.zv:not(.pronto) .z:not([data-z="zack"]) { visibility: hidden; }
+
+.zv h1 { font-weight: 900; font-size: min(11.4vw, 25vh); letter-spacing: -.045em; line-height: .86; text-transform: uppercase; text-align: center; white-space: nowrap; margin-top: clamp(64px, 11vh, 110px); }
+.zv h2 { font-weight: 900; font-size: clamp(40px, 6.6vw, 112px); letter-spacing: -.04em; line-height: .9; }
+.zv #negozio h2, .zv [data-z="films"] h2 { font-size: clamp(38px, 5.7vw, 98px); }
+.zv .testo { position: absolute; left: clamp(20px, 4vw, 64px); top: clamp(74px, 13vh, 128px); }
+.zv .testo p { font-weight: 500; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.4; margin-top: .8em; max-width: 26ch; }
+.zv-etsy { margin-top: 18px; display: flex; }
+.zv-etsy a { box-shadow: none; border-radius: 6px; }
+.zv .basso { position: absolute; left: 16px; right: 16px; bottom: calc(2.6vh + env(safe-area-inset-bottom)); text-align: center; font-weight: 600; font-size: 16px; line-height: 1.35; }
+.zv .fila { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.zv #dice { margin-bottom: 12px; }
+
+.zv .b { display: inline-block; border: 2px solid var(--nero); background: var(--panna); color: var(--nero); font: 700 15px Montserrat, sans-serif; border-radius: 999px; padding: 11px 18px; min-height: 44px; text-decoration: none; cursor: pointer; transition: background .15s, color .15s, transform .12s; touch-action: manipulation; }
+.zv .b:hover { background: var(--panna2); }
+.zv .b:active { transform: scale(.96); }
+.zv .b.pieno, .zv .b[aria-pressed="true"] { background: var(--nero); color: var(--panna); }
+.zv .b.pieno:hover { background: var(--oro); color: var(--nero); border-color: var(--oro); }
+.zv a:focus-visible, .zv button:focus-visible { outline: 3px solid var(--oro); outline-offset: 3px; }
+
+.zv .capo { position: absolute; left: 0; top: 0; transform: translate(-50%, 0); text-align: center; color: var(--nero); text-decoration: none; white-space: nowrap; padding: 6px 10px; }
+.zv .capo b { display: block; font-weight: 800; font-size: clamp(17px, 1.6vw, 23px); line-height: 1.3; letter-spacing: -.01em; }
+.zv .capo > span { display: block; font-weight: 600; font-size: 16px; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.zv .capo .line-through { opacity: .62; margin-left: 4px; }
+.zv .capo::after { content: "Take it"; display: block; width: max-content; margin: 8px auto 0; background: var(--nero); color: var(--panna); font-weight: 700; font-size: 15px; line-height: 1.3; padding: 11px 18px; border-radius: 999px; transition: background .15s, color .15s; }
+.zv .capo:hover::after { background: var(--oro); color: var(--nero); }
+
+.zv #carta { position: absolute; left: clamp(20px, 4vw, 64px); top: clamp(74px, 13vh, 128px); display: flex; align-items: center; gap: 18px; }
+.zv #carta svg { width: clamp(84px, 11vw, 150px); height: auto; display: block; }
+.zv #carta div:last-child { font-weight: 700; font-size: 17px; line-height: 1.35; }
+.zv #voto { position: absolute; left: 0; right: 0; top: 15vh; text-align: center; font-weight: 900; font-size: min(34vw, 46vh); letter-spacing: -.06em; line-height: .8; font-variant-numeric: tabular-nums; opacity: 0; transform: scale(1.25); transition: opacity .12s, transform .28s cubic-bezier(.2, 1.4, .4, 1); }
+.zv #voto.si { opacity: 1; transform: none; }
+
+.zv .film { position: absolute; left: 41vw; top: 15vh; height: 68vh; aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden; background: var(--nero); }
+.zv .film video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.zv .film button { position: absolute; right: 10px; bottom: 10px; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(17, 17, 17, .7); color: var(--panna); }
+.zv [hidden] { display: none !important; }
+
+@media (max-width: 720px) {
+  .zv h1 { white-space: normal; font-size: 22vw; margin-top: 11vh; }
+  .zv h2, .zv #negozio h2, .zv [data-z="films"] h2 { font-size: 14.5vw; }
+  .zv .testo { top: 10vh; right: 20px; }
+  .zv .testo p { margin-top: .5em; }
+  .zv #carta { top: 10vh; }
+  /* Sul telefono i capi occupano l'alto: titolo e riga solo per chi ascolta, il badge Etsy in basso. */
+  .zv #negozio .testo { position: static; }
+  .zv #negozio .testo h2, .zv #negozio .testo p { position: absolute; clip-path: inset(50%); }
+  .zv-etsy { position: absolute; left: 0; right: 0; bottom: calc(3vh + env(safe-area-inset-bottom)); justify-content: center; margin: 0; }
+  .zv .b { padding: 11px 15px; }
+  .zv #voto { top: 20vh; font-size: 42vw; }
+  .zv .film { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .zv #voto { transition: none; transform: none; } }
