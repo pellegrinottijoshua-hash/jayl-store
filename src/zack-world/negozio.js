@@ -19,7 +19,7 @@ export class Negozio {
   misura(c, t, zitto) { c.taglia = t; c.a.querySelectorAll('.taglie button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.t === t)); if (!zitto) { c.vk += (TAGLIE[t] || 1) > c.k ? 2.6 : -2.6; c.va += .8; c.spalanca = .5; } }
   scegli(c) { if (this.sel === c.i) return; this.sel = c.i; this.mostra(); if (!this.stretto) this.servi(c); }
   mostra() { this.capi.forEach((c) => { const q = c.i === this.sel; c.a.classList.toggle('scelto', q); if (this.stretto) c.a.inert = !q; else c.a.inert = false; }); }
-  pianta(t, W, stretto) { this.t = t; this.W = W; this.stretto = stretto; this.g.position.x = t.x; this.h = stretto ? Math.min(1.10, t.m * 1.5) : Math.min(1.06, t.m * .43); this.y = stretto ? 1.36 : 1.78; const da = stretto ? -t.m - 1.5 : this.posto(0) - this.h * .42, a = t.m + 1.5; this.asta.scale.y = a - da; this.asta.position.set((a + da) / 2, this.y, 0); this.pomo.position.set(da, this.y, 0); this.mostra(); }
+  pianta(t, W, stretto) { this.t = t; this.W = W; this.stretto = stretto; this.g.position.x = t.x; const basso = stretto && innerHeight < 720; this.h = stretto ? Math.min(basso ? 1 : 1.10, t.m * 1.5) : Math.min(1.06, t.m * .43); this.y = stretto ? (basso ? 1.18 : 1.36) : 1.78; const da = stretto ? -t.m - 1.5 : this.posto(0) - this.h * .42, a = t.m + 1.5; this.asta.scale.y = a - da; this.asta.position.set((a + da) / 2, this.y, 0); this.pomo.position.set(da, this.y, 0); this.mostra(); }
   posto(i) { return this.stretto ? (i - this.pos) * 1.18 : this.t.m * (-.12 + i * .405); }
   get visto() { return this.t?.vede; }
   // ---- le dita: P = punto a z 0, gia' tolto lo scostamento della sezione

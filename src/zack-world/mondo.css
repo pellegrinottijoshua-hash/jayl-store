@@ -124,3 +124,4 @@ html.zv-html body { background: #FDEDD6; }
   .zv .film { left: 50%; transform: translateX(-50%); top: 25.5vh; height: 30vh; }
 }
 
+@media (max-width: 359px) { .zv #negozio .testo p { font-size: 13px; white-space: nowrap; } }
