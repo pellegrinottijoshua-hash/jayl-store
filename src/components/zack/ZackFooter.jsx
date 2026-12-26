@@ -9,7 +9,7 @@ export default function ZackFooter() {
   const year = new Date().getFullYear()
   const link = 'transition-opacity opacity-60 hover:opacity-100'
   return (
-    <footer style={{ background: Z.black, color: Z.cream }} className="px-6 sm:px-10 pt-20 pb-10">
+    <footer style={{ background: Z.black, color: Z.cream }} className="relative z-[4] px-6 sm:px-10 pt-20 pb-10">
       <div className="max-w-5xl mx-auto">
         <div className="flex flex-col items-center text-center gap-6">
           <img src="/zack/zack-simbolo.svg" alt="" className="w-24 opacity-90" draggable={false} />

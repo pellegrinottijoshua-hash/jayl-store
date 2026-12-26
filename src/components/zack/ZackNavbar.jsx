@@ -123,19 +123,21 @@ function WorldHeader({ count, song, onMenu, onCart }) {
   const zone = useZackWorld((s) => s.zone)
   const goTo = useZackWorld((s) => s.goTo)
   const link = 'font-bold text-[14px] sm:text-[15px] py-2.5 px-0.5 border-b-[3px] transition-colors'
-  const to = (z, label, cls) => (
-    <button key={z} type="button" onClick={() => goTo?.(z)} aria-current={zone === z || undefined}
-      className={cn(link, zone === z ? 'border-current' : 'border-transparent', cls)}>{label}</button>
+  const to = (z, label, cls, at = [z]) => (
+    <button key={z} type="button" onClick={() => goTo?.(z)} aria-current={at.includes(zone) || undefined}
+      className={cn(link, at.includes(zone) ? 'border-current' : 'border-transparent', cls)}>{label}</button>
   )
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 pointer-events-none font-sans" style={{ color: Z.black }}>
-      <div className="flex items-center justify-between px-3 sm:px-8 pt-2 sm:pt-3 [&>*]:pointer-events-auto">
+    <header className="fixed top-0 left-0 right-0 z-50 font-sans" style={{ color: Z.black, background: '#FDEDD6' }}>
+      <div className="flex items-center justify-between px-3 sm:px-8 h-14">
         <div className="flex items-center gap-2 sm:gap-5">
           <button onClick={onMenu} aria-label="Open menu" className="p-2.5 transition-opacity hover:opacity-60"><Menu size={21} strokeWidth={2.2} /></button>
-          {to('zack', 'Zack', 'hidden sm:block font-black')}
+          {to('zack', 'Zack', 'font-black')}
         </div>
         <nav aria-label="Main" className="flex items-center gap-3 sm:gap-7">
-          {ZACK_ZONES.map(([z, label]) => to(z, label))}
+          {ZACK_ZONES.map(([z, label, wide, at]) => to(z, label, wide && 'hidden sm:block', at))}
+          <button type="button" onClick={() => goTo?.('shop')} aria-current={zone === 'shop' || undefined}
+            className="font-bold text-[14px] sm:text-[15px] rounded-full px-5 h-10 transition-colors text-[#FDEDD6] bg-[#111111] hover:bg-[#C4A35A] hover:text-[#111111]">Shop</button>
           <button type="button" onClick={toggleSong} aria-pressed={song} className="hidden sm:block p-2.5 transition-opacity hover:opacity-60"
             aria-label={song ? 'Stop the Zack the Duck theme song' : 'Play the Zack the Duck theme song'}>
             {song ? <X size={18} strokeWidth={2.2} /> : <Music2 size={18} strokeWidth={2.2} />}
@@ -268,7 +270,6 @@ export default function ZackNavbar({ world = false }) {
             <Link to="/track" onClick={close}>Track order</Link>
             <Link to="/shipping" onClick={close}>Shipping</Link>
             <Link to="/contact" onClick={close}>Contact</Link>
-            {/* La home 3D non ha footer: questi link vivono qui. */}
             <Link to="/returns" onClick={close}>Returns</Link>
             <Link to="/terms" onClick={close}>Terms</Link>
             <Link to="/privacy" onClick={close}>Privacy</Link>

@@ -20,6 +20,9 @@ export const useZackWorld = create((set) => ({
   turnOff: () => set({ on: false, goTo: null }),
 }))
 
+// Le voci dell'header, nell'ordine della pagina: [dove va, nome, solo da schermi larghi].
+// «Characters» resta accesa su tutti e sei.
 export const ZACK_ZONES = [
-  ['shop', 'Shop'], ['others', 'Others'], ['critic', 'Critic'], ['films', 'Films'],
+  ['tartaruga', 'Characters', false, ['tartaruga', 'piccione', 'gabbiano', 'gatto', 'formica', 'falena']],
+  ['together', 'Gags', true, ['together']], ['critic', 'Game', true, ['critic']], ['films', 'Films', true, ['films']],
 ]

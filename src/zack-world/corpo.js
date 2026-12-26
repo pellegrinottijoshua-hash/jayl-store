@@ -7,22 +7,36 @@ export const ss = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a)))
 const luci = { uChiave: { value: V() }, uControD: { value: V() }, uControS: { value: V() } };
 export function luceCorpi(cam, ch, cd, cs) { const m = cam.matrixWorldInverse; for (const [k, v] of [['uChiave', ch], ['uControD', cd], ['uControS', cs]]) luci[k].value.copy(v).transformDirection(m); }
 
+// la pelle vera: quattro viste (fronte, 45°, fianco, dietro) ridipinte sul modello guardando lo sheet, proiettate a riposo; ali e braccia hanno una riga loro (fronte, dentro, dietro, fuori). Il colore a schermo è quello del foglio; la luce aggiunge solo la differenza quando si gira o si piega
+const PELLE_V = `
+  attribute vec3 posa; varying vec3 vPr, vNr;`, PELLE_F = `
+  varying vec3 vPr, vNr; uniform sampler2D uPelle; uniform vec4 uQuadro, uRiga, uArto; uniform float uLuce; uniform vec3 uChiaro;
+  vec3 zInv(vec3 c) { float p = max(c.r, max(c.g, c.b)), s = .76, d = .24; if (p > s) { float q = min(p, .985), n = d * d / (1. - q) - d + s, g = 1. - 1. / (.15 * (n - q) + 1.); c = max(vec3(0.), (c * (q / p) - q * g) / (1. - g)) * (n / q); } float m = min(c.r, min(c.g, c.b)); return c + (m >= .04 ? .04 : sqrt(max(m, 0.) / 6.25) - m); }
+  vec3 zVista(float w, float x, float prof, float col, float cx) { if (w < .02) return vec3(0.); vec2 p = vec2(x, vPr.z - uQuadro.z) / (1. - prof / (uQuadro.y * 11.45)), u = uArto.w > 0. ? vec2(p.x - cx, p.y + uQuadro.z - uArto.z) / uArto.w + .5 : p / uQuadro.xy + .5; u = clamp(u, vec2(.004), vec2(.996)); return textureLod(uPelle, vec2((col + u.x) / 4., 1. - (uRiga.x + 1. - u.y) / uRiga.y), 0.).rgb; }
+  vec3 zPelle(vec3 K, vec3 N, float bianco) { vec3 n = normalize(vNr), p = vPr, c; vec4 w, d; float r = .70711;
+    if (uArto.w > 0.) { float s = p.x < 0. ? -1. : 1.; p.x *= s; n.x *= s; w = vec4(-n.y, -n.x, n.y, n.x); }
+    else { float s = clamp(p.x / (uQuadro.y * .012), -1., 1.); p.x = abs(p.x); n.x *= s; w = vec4(-n.y, (n.x - n.y) * r, n.x, n.y); d.x = s; }
+    w = pow(max(w, 0.) + .02, vec4(uRiga.w)); w = max(w / dot(w, vec4(1.)) - .02, 0.); w /= dot(w, vec4(1.)); w *= step(.02, w); w /= dot(w, vec4(1.));
+    if (uArto.w > 0.) { c = zVista(w.x, p.x, -p.y, 0., uArto.x) * w.x + zVista(w.y, -p.y, -p.x, 1., -uArto.y) * w.y + zVista(w.z, -p.x, p.y, 2., -uArto.x) * w.z + zVista(w.w, p.y, p.x, 3., uArto.y) * w.w; d = vec4(dot(K, vec3(n.x, n.z, -n.y)), dot(K, vec3(-n.y, n.z, -n.x)), dot(K, vec3(-n.x, n.z, n.y)), dot(K, vec3(n.y, n.z, n.x))); }
+    else { c = zVista(w.x, vPr.x, -p.y, 0., 0.) * w.x + zVista(w.y, (-p.x - p.y) * r + uQuadro.w * r, (p.x - p.y) * r, 1., 0.) * w.y + zVista(w.z, -p.y + uQuadro.w, p.x, 2., 0.) * w.z + zVista(w.w, -vPr.x, p.y, 3., 0.) * w.w; float x = normalize(vNr).x; d = vec4(dot(K, vec3(x, n.z, -n.y)), dot(K, vec3((-n.x - n.y) * r, n.z, (n.x - n.y) * r)), dot(K, vec3(-n.y, n.z, n.x)), dot(K, vec3(-x, n.z, n.y))); }
+    c = mix(c, uChiaro * (.62 + .45 * smoothstep(-.8, .8, dot(K, N))), bianco); return c * clamp(1. + uLuce * (dot(K, N) - dot(d, w)), .45, 1.3); }`;
+
 // pelo e piume a strati, tinti dalla pelle sotto. lucido = quanto riflette in controluce (nero: molto, panna: poco)
 function pelo(o) {
   const m = new THREE.MeshStandardMaterial({ roughness: 1, vertexColors: true });
   m.onBeforeCompile = (sh) => {
-    Object.assign(sh.uniforms, luci, { uCella: { value: o.cella }, uLungo: { value: o.lungo }, uRadice: { value: o.radice }, uLucido: { value: o.lucido }, uFolto: { value: o.folto }, uCaldo: o.caldo, uTinta: o.tinta, uForma: o.forma });
+    Object.assign(sh.uniforms, luci, { uCella: { value: o.cella }, uLungo: { value: o.lungo }, uRadice: { value: o.radice }, uLucido: { value: o.lucido }, uFolto: { value: o.folto }, uCaldo: o.caldo, uTinta: o.tinta, uForma: o.forma }); if (o.pelle) Object.assign(sh.uniforms, o.pelle); sh.uniforms.uOrlo = { value: V(...(o.orlo || [1, 1, 1])) };
     sh.vertexShader = sh.vertexShader.replace('#include <common>', `#include <common>
-      attribute float guscio, ombra, caldo; attribute vec4 verso; attribute vec2 peloA; uniform float uLungo; varying vec3 vP, vTan; varying float vH, vL, vT, vO, vC;`)
+      attribute float guscio, ombra, caldo; attribute vec4 verso; attribute vec2 peloA; uniform float uLungo; varying vec3 vP, vTan; varying float vH, vL, vT, vO, vC;${o.pelle ? PELLE_V : ''}`)
       .replace('#include <begin_vertex>', `#include <begin_vertex>
-      vH = guscio; vL = peloA.x; vT = peloA.y; vP = position; vO = ombra; vC = caldo; float zc = min(.97, length(verso.xyz)), zn = sqrt(1. - zc * zc), zl = vL * uLungo;
+      ${o.pelle ? 'vPr = posa; vNr = normal;' : ''} vH = guscio; vL = peloA.x; vT = peloA.y; vP = position; vO = ombra; vC = caldo; float zc = min(.97, length(verso.xyz)), zn = sqrt(1. - zc * zc), zl = vL * uLungo;
       transformed += normal * zl * guscio * zn + verso.xyz * zl * pow(guscio, 1.3); vec3 zt = verso.xyz * (.4 + guscio) + normal * zn * .8;
       #ifdef USE_SKINNING
         zt = (skinMatrix * vec4(zt, 0.)).xyz;
       #endif
       vTan = normalMatrix * zt;`);
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
-      uniform vec3 uChiave, uControD, uControS; uniform vec3 uTinta; uniform vec4 uForma; uniform float uCella, uRadice, uLucido, uFolto, uCaldo; varying vec3 vP, vTan; varying float vH, vL, vT, vO, vC; float zCiocca;
+      uniform vec3 uChiave, uControD, uControS; uniform vec3 uTinta, uOrlo; uniform vec4 uForma; uniform float uCella, uRadice, uLucido, uFolto, uCaldo; varying vec3 vP, vTan; varying float vH, vL, vT, vO, vC; float zCiocca;${o.pelle ? PELLE_F : ''}
       float zh(vec3 p) { p = fract(p * .3183099 + .1); p *= 17.; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
       float filo(vec3 T, vec3 L, vec3 V, float e) { float d = dot(T, normalize(L + V)); return pow(max(0., 1. - d * d), e); }`)
       .replace('#include <color_fragment>', `#include <color_fragment>
@@ -34,17 +48,18 @@ function pelo(o) {
         reflectedLight.directSpecular += p * vO * (vec3(.054, .053, .057) * filo(T, uChiave, W, 7.) * smoothstep(-.35, .95, dot(N, uChiave)) + mix(vec3(.52, .27, .145), vec3(.20, .17, .15), uForma.z) * filo(T, uControD, W, 5.) * smoothstep(-.30, .75, dot(N, uControD)) * orlo + mix(vec3(.36, .195, .11), vec3(.15, .13, .115), uForma.z) * filo(T, uControS, W, 5.) * smoothstep(-.30, .75, dot(N, uControS)) * orlo); }
       reflectedLight.directDiffuse *= mix(1., vO, .75); reflectedLight.indirectDiffuse *= vO; float zf = max(0., 1. - abs(dot(normalize(vNormal), normalize(vViewPosition)))), zb = smoothstep(.25, -1., normalize(vNormal).y); vec3 zS = mix(vec3(1.), uTinta, uForma.w < 0. ? 1. - smoothstep(.05, .28, dot(diffuseColor.rgb, vec3(.333))) : 1.) * (1. - uForma.x * pow(zf, 1.6)) * (1. - uForma.y * zb);
       reflectedLight.directDiffuse *= zS; reflectedLight.indirectDiffuse *= zS; reflectedLight.directSpecular *= mix(vec3(1.), uTinta, .5); totalEmissiveRadiance += vec3(1., .50, .07) * uCaldo * vC * mix(.35, .95, vH);`);
+    if (o.pelle) sh.fragmentShader = sh.fragmentShader.replace('#include <opaque_fragment>', `{ vec3 zn = normalize(vNormal); if (!gl_FrontFacing) zn = -zn; float zr = pow(1. - max(0., dot(zn, normalize(vViewPosition))), 3.); float zb0 = uChiaro.r > 0. ? smoothstep(.10, .30, dot(vColor.rgb, vec3(.333))) : 0.; outgoingLight = zInv(zPelle(normalize(vec3(-.38, .52, .76)), zn, zb0) * mix(.93, 1.03, sqrt(vH)) * (1. + (zCiocca - .5) * uForma.w * .16) * mix(vec3(1.), uOrlo, zr)) + totalEmissiveRadiance; }\n#include <opaque_fragment>`);
   };
-  m.customProgramCacheKey = () => 'corpo-pelo'; return m;
+  m.customProgramCacheKey = () => 'corpo-pelo' + (o.pelle ? 1 : 0); return m;
 }
 function strati(geo, n) {
   const g = new THREE.InstancedBufferGeometry(); g.index = geo.index; for (const k in geo.attributes) g.setAttribute(k, geo.attributes[k]); g.morphAttributes = geo.morphAttributes; g.morphTargetsRelative = true; g.instanceCount = n + 1;
   g.setAttribute('guscio', new THREE.InstancedBufferAttribute(Float32Array.from({ length: n + 1 }, (_, i) => i / n), 1)); return g;
 }
-const conOmbra = (m, o) => { m.onBeforeCompile = (sh) => { sh.uniforms.uTinta = o.tintaL; sh.uniforms.uForma = o.forma;
-  sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float ombra; varying float vO;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvO = ombra;');
-  sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vO; uniform vec3 uTinta; uniform vec4 uForma;').replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\nreflectedLight.indirectDiffuse *= vO; reflectedLight.indirectSpecular *= vO; reflectedLight.directDiffuse *= mix(vO, 1., .45); vec3 zt = mix(vec3(1.), uTinta, 1. - smoothstep(.05, .28, dot(diffuseColor.rgb, vec3(.333)))); reflectedLight.directDiffuse *= zt; reflectedLight.indirectDiffuse *= zt;');
-}; m.customProgramCacheKey = () => 'corpo-liscio'; return m; };
+const conOmbra = (m, o) => { m.onBeforeCompile = (sh) => { sh.uniforms.uTinta = o.tintaL; sh.uniforms.uForma = o.forma; if (o.pelle) Object.assign(sh.uniforms, o.pelle);
+  sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float ombra; varying float vO;' + (o.pelle ? PELLE_V : '')).replace('#include <begin_vertex>', '#include <begin_vertex>\nvO = ombra;' + (o.pelle ? ' vPr = posa; vNr = normal;' : ''));
+  sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vO; uniform vec3 uTinta; uniform vec4 uForma;' + (o.pelle ? PELLE_F : '')).replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\nreflectedLight.indirectDiffuse *= vO; reflectedLight.indirectSpecular *= vO; reflectedLight.directDiffuse *= mix(vO, 1., .45); vec3 zt = mix(vec3(1.), uTinta, 1. - smoothstep(.05, .28, dot(diffuseColor.rgb, vec3(.333)))); reflectedLight.directDiffuse *= zt; reflectedLight.indirectDiffuse *= zt;'); if (o.pelle) sh.fragmentShader = sh.fragmentShader.replace('#include <opaque_fragment>', `{ vec3 zn = normalize(vNormal); outgoingLight = zInv(zPelle(normalize(vec3(-.38, .52, .76)), zn, 0.) * ${(o.scuro || 1).toFixed(3)}); }\n#include <opaque_fragment>`);
+}; m.customProgramCacheKey = () => 'corpo-liscio' + (o.pelle ? o.scuro || 1 : 0); return m; };
 // occhio: la pupilla è disegnata nel materiale e segue uDir; tipo 0 = pupilla piena, 1 = iride bruna della tartaruga, 2 = tutto nero
 function matOcchio(o) {
   const m = new THREE.MeshPhysicalMaterial({ roughness: o.tipo === 2 ? .16 : .24, clearcoat: 1, clearcoatRoughness: .08, envMap: o.env, envMapIntensity: .55 }); m.color.setRGB(...o.colore);
@@ -62,20 +77,26 @@ let _env, _di; export function ambiente(R) {          // un piccolo studio panna
   s.background = new THREE.Color(0xe8d3b8).multiplyScalar(.42); b(0xfff6ea, 9, -4, 5, 4, 4, 3); b(0xffc08a, 4, 5, 2, -4, 2, 5); b(0xfff0dc, 2.4, 5, 3, 4, 2, 4); b(0x3a2a1c, 1, 0, -5, 0, 14, 14); const p = new THREE.PMREMGenerator(R); _env = p.fromScene(s, .03).texture; p.dispose(); return _env;
 }
 // come rendere ogni personaggio: strati di pelo, grana, radice scura, riflesso; tinta e tintaL = correzione di colore di pelo e parti lisce, forma = [ombra ai bordi, ombra sotto, controluce neutro, macchiolina del pelo]: tarati sui colori misurati negli sheet
-const RESA = { tartaruga: {}, piccione: { n: 9, cella: .0034, radice: .93, lucido: .10, folto: .55, tinta: [.99, 1.05, 1.17], tintaL: [1.25, 1.35, 1.9], forma: [.32, -.45, 1, .4] }, gabbiano: { n: 11, cella: .0056, radice: .88, lucido: .08, folto: .50, tinta: [.93, .97, 1.08], tintaL: [1.0, 1.15, 1.35], forma: [.62, .50, 1, .5] }, gatto: { n: 13, cella: .0030, radice: .80, lucido: .35, folto: .45, tinta: [1.16, 1.32, 1.38], tintaL: [1, 1, 1], forma: [.34, .40, .8, -.3] }, formica: {}, falena: { n: 18, cella: .0013, radice: .70, lucido: .16, folto: .40 } };
+const RESA = { tartaruga: {}, piccione: { n: 9, cella: .0034, radice: .93, lucido: .10, folto: .55, tinta: [.99, 1.05, 1.17], tintaL: [.85, 1.0, 1.5], forma: [.32, -.45, 1, .4] }, gabbiano: { n: 11, cella: .0056, radice: .88, lucido: .08, folto: .50, tinta: [.93, .97, 1.08], tintaL: [.6, .78, 1.1], forma: [.62, .50, 1, .5] }, gatto: { n: 13, corto: .45, cella: .0030, radice: .80, lucido: .35, folto: .45, tinta: [1.32, 1.46, 1.50], tintaL: [1, 1, 1], forma: [.34, .40, .8, -.3] }, formica: {}, falena: { n: 18, cella: .0013, radice: .70, lucido: .16, folto: .40 } };
+// quali pezzi prendono la pelle dal foglio e da quale riga; largo = quanto è largo il riquadro, sposta = dove sta il fianco, fianco = peso della vista di lato
+const PELLI = {
+  piccione: { righe: [/^(Corpo|Palp|Bordo|Cera|Coda)/, /^Ala/], arto: [.27347, .12805, .39166, .65247] }, gabbiano: { righe: [/^(Corpo|Palp|Bordo|Coda)/, /^Ala/], arto: [.51951, .27696, .99102, .80675] }, gatto: { righe: [/^(Corpo|Testa|Palp)/], largo: 2, sposta: .55, chiaro: [.75, .59, .42], luce: .5 },
+  tartaruga: { luce: .3, netto: 12, righe: [/^(Testa|Tronco|Palp|Gamba)/, /^Guscio/, /^Braccio/], arto: [.21723, -.07048, .99356, .87051] },
+};
 export class Corpo {
-  constructor(H, arr, env, qualita) {
+  constructor(H, arr, env, qualita, foglio) {
+    const PE = foglio && PELLI[H.chi], pelleDi = (n) => { const i = PE ? PE.righe.findIndex((r) => r.test(n)) : -1; return i < 0 ? null : { uPelle: { value: foglio }, uQuadro: { value: new THREE.Vector4(H.alto * 1.12 * (PE.largo || 1), H.alto * 1.12, H.alto * .5, PE.sposta || 0) }, uRiga: { value: new THREE.Vector4(i, PE.righe.length, 0, PE.netto ?? 6) }, uArto: { value: new THREE.Vector4(...(PE.arto && i === PE.righe.length - 1 ? PE.arto : [0, 0, 0, 0])) }, uLuce: { value: /^(Palp|Cera)/.test(n) ? .5 : PE.luce ?? .05 }, uChiaro: { value: V(...(PE.chiaro || [0, 0, 0])) } }; };
     this.H = H; this.chi = H.chi; this.alto = H.alto; this.G = new THREE.Group(); const g = this.g = new THREE.Group(); g.rotation.x = -Math.PI / 2; this.G.add(g); this.ossa = {}; this.info = {}; this.pezzi = {}; this.caldo = { value: 0 }; const lista = [], res = RESA[H.chi]; this.look = { tinta: { value: V(...(res.tinta || [1, 1, 1])) }, tintaL: { value: V(...(res.tintaL || [1, 1, 1])) }, forma: { value: new THREE.Vector4(...(res.forma || [0, 0, 0, 1])) } };
     for (const o of H.ossa) { this.info[o.nome] = { padre: o.padre, t: V(...o.testa), c: V(...o.coda) }; const b = new THREE.Bone(); b.name = o.nome; b.userData.riposo = V(...o.testa).sub(o.padre ? this.info[o.padre].t : V()); b.position.copy(b.userData.riposo); this.ossa[o.nome] = b; lista.push(b); (o.padre ? this.ossa[o.padre] : g).add(b); }
     g.updateMatrixWorld(true); const sk = new THREE.Skeleton(lista); this.occhi = { L: { dir: { value: V(0, -1, 0) }, pup: { value: 15 } }, R: { dir: { value: V(0, -1, 0) }, pup: { value: 15 } } };
     for (const n in H.pezzi) {
       const p = H.pezzi[n], ge = new THREE.BufferGeometry(), c = arr(p.col), m = p.punti, col = new Float32Array(m * 3), om = new Float32Array(m), nn = arr(p.nor), nf = new Float32Array(m * 3); for (let i = 0; i < m; i++) { for (let k = 0; k < 3; k++) { col[i * 3 + k] = (c[i * 4 + k] / 255) ** 2; nf[i * 3 + k] = nn[i * 4 + k] / 127; } om[i] = n === 'Piuma' || n.startsWith('Lente') ? 1 : c[i * 4 + 3] / 255; }
-      const at = (k, a, d, nz) => ge.setAttribute(k, new THREE.BufferAttribute(a, d, nz)); at('position', arr(p.pos), 3); at('normal', nf, 3); at('color', col, 3); at('ombra', om, 1); at('skinIndex', arr(p.osso), 4); at('skinWeight', arr(p.peso), 4, true); ge.setIndex(new THREE.BufferAttribute(arr(p.tri), 1));
+      const at = (k, a, d, nz) => ge.setAttribute(k, new THREE.BufferAttribute(a, d, nz)); at('position', arr(p.pos), 3); at('normal', nf, 3); if (PE) at('posa', arr(p.pel || p.pos), 3); at('color', col, 3); at('ombra', om, 1); at('skinIndex', arr(p.osso), 4); at('skinWeight', arr(p.peso), 4, true); ge.setIndex(new THREE.BufferAttribute(arr(p.tri), 1));
       if (p.forme && Object.keys(p.forme).length) { ge.morphTargetsRelative = true; ge.morphAttributes.position = Object.entries(p.forme).map(([k, [r, sc]]) => { const a = new THREE.BufferAttribute(Float32Array.from(arr(r), (x) => x / 32767 * sc), 3); a.name = k; return a; }); }
       let mat, geo = ge; const q = p.mat, lato = n.slice(-1);
       if (n.startsWith('Occhio') && H.chi !== 'formica') { const nero = H.chi === 'gabbiano' || H.chi === 'falena'; mat = matOcchio({ tipo: nero ? 2 : H.chi === 'tartaruga' ? 1 : 0, colore: nero ? [.0022, .0016, .0015] : q.c, centro: H.occhi[n].centro, env, ...this.occhi[lato] }); }
-      else if (p.verso) { at('verso', arr(p.verso), 4, true); at('peloA', arr(p.pelo), 2, true); at('caldo', p.caldo ? Float32Array.from(arr(p.caldo), (x) => x / 255) : new Float32Array(m), 1); mat = pelo({ ...res, ...this.look, lungo: p.lungo, caldo: this.caldo }); if (n.startsWith('Ala')) mat.side = THREE.DoubleSide; geo = strati(ge, Math.max(4, Math.round((n.startsWith('Palp') ? 4 : res.n) * (qualita < 1 ? .6 : 1)))); }
-      else { const lente = n.startsWith('Lente'), lucido = lente || n.startsWith('Montatura') || n === 'Collare' || n.startsWith('Occhio'); mat = conOmbra(new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: q.r, metalness: n === 'Collare' ? 0 : q.m, clearcoat: q.coat, clearcoatRoughness: .1, envMap: env, envMapIntensity: lucido ? 1 : .35, side: n.startsWith('Antenna') || n.startsWith('Ala') || n === 'Piuma' ? THREE.DoubleSide : THREE.FrontSide }), this.look); if (n === 'Collare') mat.color.setRGB(2.1, 1.95, 2.3); if (lente) { mat.transparent = true; mat.opacity = q.alfa; mat.side = THREE.DoubleSide; mat.depthWrite = false; } }
+      else if (p.verso) { at('verso', arr(p.verso), 4, true); at('peloA', arr(p.pelo), 2, true); at('caldo', p.caldo ? Float32Array.from(arr(p.caldo), (x) => x / 255) : new Float32Array(m), 1); mat = pelo({ ...res, ...this.look, lungo: p.lungo * (PE ? res.corto ?? 1 : 1), caldo: this.caldo, pelle: pelleDi(n) }); if (n.startsWith('Ala')) mat.side = THREE.DoubleSide; geo = strati(ge, Math.max(4, Math.round((n.startsWith('Palp') ? 4 : res.n) * (qualita < 1 ? .6 : 1)))); }
+      else { const lente = n.startsWith('Lente'), lucido = lente || n.startsWith('Montatura') || n === 'Collare' || n.startsWith('Occhio'); mat = conOmbra(new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: q.r, metalness: n === 'Collare' ? 0 : q.m, clearcoat: q.coat, clearcoatRoughness: .1, envMap: env, envMapIntensity: lucido ? 1 : .35, side: n.startsWith('Antenna') || n.startsWith('Ala') || n === 'Piuma' ? THREE.DoubleSide : THREE.FrontSide }), { ...this.look, pelle: pelleDi(n), scuro: n.startsWith('Palp') ? .93 : 1 }); if (n === 'Collare') { mat.color.setRGB(2.5, 2.75, 3.6); mat.roughness = .55; mat.envMapIntensity = .5; } if (n === 'Montatura neri') mat.color.setRGB(.55, .7, .95); if (lente) { mat.transparent = true; mat.opacity = n.includes('neri') ? .97 : q.alfa; if (n.includes('neri')) { mat.color.setRGB(.12, .15, .2); mat.envMapIntensity = .7; } mat.side = THREE.DoubleSide; mat.depthWrite = false; } }
       const me = new THREE.SkinnedMesh(geo, mat); if (ge.morphAttributes.position) { me.forme = {}; Object.keys(p.forme).forEach((k, i) => { me.forme[k] = i; }); me.updateMorphTargets(); me.morphTargetInfluences = Object.keys(p.forme).map(() => 0); }
       g.add(me); me.updateMatrixWorld(true); me.bind(sk, me.matrixWorld); me.frustumCulled = false; this.pezzi[n] = me;
     }
@@ -107,5 +128,6 @@ export class Corpo {
 }
 const _q = new THREE.Quaternion(), _e = new THREE.Euler(), _v = V(), _rot = (M) => { const q = new THREE.Quaternion(); M.decompose(V(), q, V()); return q; };
 export async function creaCorpo(chi, R, qualita = 1) {
-  const buf = await (await fetch(`/zack/vivo/corpi/${chi}.bin`)).arrayBuffer(), nh = new DataView(buf).getUint32(0, true), H = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, nh))); return new Corpo(H, ([o, n, t]) => new TIPI[t](buf, 4 + nh + o, n), ambiente(R), qualita);
+  const [buf, foglio] = await Promise.all([fetch(`/zack/vivo/corpi/${chi}.bin`).then((r) => r.arrayBuffer()), PELLI[chi] ? new THREE.TextureLoader().loadAsync(`/zack/vivo/corpi/${chi}.webp`) : null]); if (foglio) { foglio.colorSpace = THREE.SRGBColorSpace; foglio.anisotropy = 4; foglio.generateMipmaps = false; foglio.minFilter = THREE.LinearFilter; }
+  const nh = new DataView(buf).getUint32(0, true), H = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, nh))); return new Corpo(H, ([o, n, t]) => new TIPI[t](buf, 4 + nh + o, n), ambiente(R), qualita, foglio);
 }

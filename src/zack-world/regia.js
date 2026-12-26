@@ -2,7 +2,7 @@
 // Intanto ognuno continua a vivere col suo carattere: il copione dice solo dove andare, cosa fare e chi guardare.
 import * as THREE from 'three';
 import { V } from './corpo.js';
-const st = (x, a, b) => Math.min(b, Math.max(a, x)), caso = (a, b) => a + Math.random() * (b - a);
+const caso = (a, b) => a + Math.random() * (b - a);
 const OMBRA = { gatto: [.95, 2.3, .55], tartaruga: [.95, .7, 0], piccione: [1.15, .8, 0], gabbiano: [1.5, 1, 0], formica: [.5, .36, 0], falena: [.42, .28, 0] };
 export class Palco {
   constructor({ ospiti, vita, disegni, cam }) { Object.assign(this, { ospiti, vita, disegni, cam }); this.g = new THREE.Group(); ospiti.scena.add(this.g); this.A = {}; this.mx = 2.5; this.vero = 2.5; this.copione = null; this.nome = null; this.acceso = false; this.pausa = 2.5; this.segue = []; this.ultime = []; }

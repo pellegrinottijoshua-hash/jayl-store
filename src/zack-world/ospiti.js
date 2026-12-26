@@ -12,7 +12,7 @@ export class Ospiti {
     this.om = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { a: { value: 1 } }, vertexShader: 'varying vec2 u; void main(){ u = uv * 2. - 1.; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: 'varying vec2 u; uniform float a; void main(){ float d = length(u), s = .50 * exp(-pow(d / .30, 2.)) + .22 * exp(-pow(d / .60, 2.)); gl_FragColor = vec4(.36, .235, .135, s * smoothstep(1., .72, d) * a); }' })); this.om.rotation.x = -Math.PI / 2; this.om.visible = false; s.add(this.om);
   }
   get stretto() { return this.mx < 1.15; }
-  async prepara(k) { if (!this.pronti[k]) this.pronti[k] = creaCorpo(k, this.R, this.qualita).then((c) => { const v = new ATTORI[k](c, { calmo: this.calmo }); v.ospite = true; this.scena.add(c.G); c.G.visible = false; return v; }); return this.pronti[k]; }
+  async prepara(k) { if (!this.pronti[k]) this.pronti[k] = creaCorpo(k, this.R, this.qualita).then((c) => { const v = new ATTORI[k](c, { calmo: this.calmo }); v.ospite = true; v.base0 = v.base; this.scena.add(c.G); c.G.visible = false; return v; }); return this.pronti[k]; }
   // il disegno che Zack sta facendo o ha appena fatto, e che cos'è
   opera() { return this.disegni.lista.filter((d) => d.stato !== 'via').at(-1) || null; }
   scegli() {

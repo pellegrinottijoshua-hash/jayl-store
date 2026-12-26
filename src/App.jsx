@@ -122,8 +122,7 @@ export default function App() {
   // Zack e' la facciata ("/"); il negozio JAYL sta su /jayl. Vedi src/lib/world.js.
   const isZack = !isAdmin && worldFor(pathname, getProductById) === ZACK
 
-  // La home 3D di Zack: a tutto schermo, header suo e niente footer (i link
-  // stanno nel menu). Senza WebGL torna la home classica. Vedi lib/zackWorld.js.
+  // La home 3D di Zack: a tutto schermo, con l'header suo. Senza WebGL torna la home classica. Vedi lib/zackWorld.js.
   const worldOn = useZackWorld((s) => s.on)
   const isWorld = isZack && pathname === '/' && worldOn
 
@@ -183,7 +182,7 @@ export default function App() {
       </Routes>
       </Suspense>
 
-      {!isAdmin && !isWorld && (isZack ? <ZackFooter /> : <Footer />)}
+      {!isAdmin && (isZack ? <ZackFooter /> : <Footer />)}
       {!isAdmin && <CookieBanner zack={isZack} waitForMove={isWorld || (!isZack && (pathname === '/' || pathname === '/jayl'))} />}
     </>
   )

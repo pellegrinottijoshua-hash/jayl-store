@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 const TIPI = { float32: Float32Array, int8: Int8Array, uint8: Uint8Array, uint16: Uint16Array, int16: Int16Array };
 const V = (x, y, z) => new THREE.Vector3(x, y, z), GR = Math.PI / 180;
+export const ALLUNGA = 1.42;          // il braccio non si allunga mai più di così: il resto della strada la fa il corpo
 export const ss = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
 
 // ---------------------------------------------------------------- pelo a strati: ogni strato è una copia un po' più in fuori, pettinata come il pelo vero
@@ -14,7 +15,7 @@ function pelo(m, cella, chiaro = 1, misto = 1, alza = { value: new THREE.Vector2
       attribute float guscio; attribute vec4 verso; attribute vec2 peloA; attribute float ombra, ombra2; uniform vec2 uAlza;
       varying vec3 vP, vTan; varying float vH, vL, vT, vO;`)
       .replace('#include <begin_vertex>', `#include <begin_vertex>
-      vH = guscio; vL = peloA.x * .03; vT = peloA.y; vP = position; vO = mix(ombra, ombra2, position.x > 0. ? uAlza.x : uAlza.y);          // alzando il braccio, l'ombra dell'ascella se ne va con lui
+      float zAl = position.x > 0. ? uAlza.x : uAlza.y; vH = guscio; vL = peloA.x * .03 * mix(1., .55, zAl * smoothstep(.04, .30, ombra2 - ombra)); vT = peloA.y; vP = position; vO = mix(ombra, ombra2, zAl);          // alzando il braccio, l'ombra dell'ascella se ne va con lui
 
       float zc = min(.97, length(verso.xyz)), zn = sqrt(1. - zc * zc);
       transformed += normal * vL * guscio * zn + verso.xyz * vL * pow(guscio, 1.3);
@@ -77,7 +78,7 @@ class Palpebra {
   quota(q) {
     if (Math.abs(q - this.q) < 1e-5) return; this.q = q; const { P, N, su, g } = this, v = su ? 1 : -1, R = P[0][1], c = Math.min(.995, Math.max(-.995, q * v / R)), A = g.attributes; let k = 0;
     for (const [s, r, dt, fuori] of P) { const th = Math.max(0, s * Math.acos(c) + dt), sn = Math.sin(th), cz = Math.cos(th) * v;
-      for (let j = 0; j < N; j++, k++) { const a = j / N * 2 * Math.PI, x = Math.cos(a), y = Math.sin(a), w = fuori ? 1 : -.2; A.position.setXYZ(k, r * sn * x, r * sn * y, r * cz); A.normal.setXYZ(k, sn * x * (fuori || .5), sn * y * (fuori || .5), fuori ? cz : -v);
+      for (let j = 0; j < N; j++, k++) { const a = j / N * 2 * Math.PI, x = Math.cos(a), y = Math.sin(a); A.position.setXYZ(k, r * sn * x, r * sn * y, r * cz); A.normal.setXYZ(k, sn * x * (fuori || .5), sn * y * (fuori || .5), fuori ? cz : -v);
         A.verso.setXYZW(k, .8 * Math.cos(th) * x, .8 * Math.cos(th) * y, -.8 * sn * v, 0); A.peloA.setXY(k, fuori ? .13 * (1 - .75 * ss(.85, 1, s)) : 0, .38); A.ombra.setX(k, su ? .75 + .25 * ss(-.35, .55, -y * sn + .4 * Math.abs(x)) : .5); } }
     for (const n of ['position', 'normal', 'verso', 'peloA', 'ombra']) A[n].needsUpdate = true;
   }
@@ -136,25 +137,29 @@ export async function creaZack(url, qualita = 1) {
   // lo stelo che spunta sotto il pugno: si vede solo quando la piuma è in mano, il tratto nasce dalla sua punta
   const dS = V(...info.presa_testa.coda).sub(V(...info.presa_testa.testa)).normalize(), stelo = new THREE.Mesh(new THREE.CylinderGeometry(.0058, .0012, .072, 12), new THREE.MeshPhysicalMaterial({ color: 0xb08d45, roughness: .42, sheen: .4, sheenColor: 0xc4a35a })); stelo.quaternion.setFromUnitVectors(V(0, 1, 0), dS); stelo.position.copy(dS).multiplyScalar(-.031); ossa.piuma0.add(stelo); stelo.visible = false;
   const mano = { dove: 0, stelo: V(-.3, 1, -.05) };
-  function mettiPiuma() {
-    const t = ss(0, 1, mano.dove), p = V(), q = new THREE.Quaternion(), s = V(); ossa.presa_testa.matrixWorld.decompose(p, q, s); const inv = g.matrixWorld.clone().invert(), gq = g.quaternion.clone().invert(); p.applyMatrix4(inv); q.premultiply(gq);
-    if (t > 0) { const pm = ossa['presa_mano.R'].getWorldPosition(V()).applyMatrix4(inv), qm = new THREE.Quaternion().setFromRotationMatrix(base(inG(mano.stelo), V(-.12, -1, .12)).multiply(A)); p.lerp(pm, t); p.z += (mano.arco ?? .13) * Math.sin(Math.PI * t); q.slerp(qm, t); }
+  function mettiPiuma() {          // in volo fra testa e mano fa un arco e un giro su se stessa
+    const t = mano.dove, p = V(), q = new THREE.Quaternion(), s = V(); ossa.presa_testa.matrixWorld.decompose(p, q, s); const inv = g.matrixWorld.clone().invert(), gq = g.quaternion.clone().invert(); p.applyMatrix4(inv); q.premultiply(gq);
+    if (t > 0) { const pm = ossa['presa_mano.R'].getWorldPosition(V()).applyMatrix4(inv), qm = new THREE.Quaternion().setFromRotationMatrix(base(inG(mano.stelo), V(-.12, -1, .12)).multiply(A)); p.lerp(pm, t); p.z += (mano.arco ?? .13) * Math.sin(Math.PI * mano.dove); p.y -= .10 * Math.sin(Math.PI * mano.dove); q.slerp(qm, t); if (mano.gira && t < 1) q.premultiply(new THREE.Quaternion().setFromAxisAngle(V(0, 1, 0), mano.gira * 2 * Math.PI * t)); }
     stelo.visible = t > .5; ossa.piuma0.position.copy(p); ossa.piuma0.quaternion.copy(q); ossa.piuma0.scale.setScalar(1 + .18 * t); ossa.piuma0.updateMatrixWorld(true);
   }
   // ---- braccio destro che raggiunge un punto (la stessa mano_a di regia.py): si allunga un po', il gomito resta in fuori
-  const catena = ['braccio.R', 'avambraccio.R', 'mano.R'], rp = (n) => ossa[n].userData.riposo;
-  function braccioA(Pw, w, pugno) {
-    for (const n of catena) ossa[n].position.copy(rp(n)); if (w < .002) return 0; const pe = ossa.petto; pe.updateWorldMatrix(true, false); const qi = pe.getWorldQuaternion(new THREE.Quaternion()).invert(), s = mano.stelo.clone().normalize().applyQuaternion(qi), P = pe.worldToLocal(Pw.clone()), S = rp('braccio.R'), u1 = rp('avambraccio.R'), u2 = rp('mano.R'), u3 = rp('presa_mano.R'), L1 = u1.length(), L2 = u2.clone().add(u3).length(), ga = 30 * GR, r1 = u1.clone().normalize(), r2 = u2.clone().add(u3).normalize(), T = P.clone(); let k, Q;
+  const CAT = { R: ['braccio.R', 'avambraccio.R', 'mano.R'], L: ['braccio.L', 'avambraccio.L', 'mano.L'] }, rp = (n) => ossa[n].userData.riposo;
+  function braccioA(Pw, w, pugno, l = 'R', asse = mano.stelo) {
+    const catena = CAT[l];
+    for (const n of catena) ossa[n].position.copy(rp(n)); if (w < .002) return 0; const pe = ossa.petto; pe.updateWorldMatrix(true, false); const qi = pe.getWorldQuaternion(new THREE.Quaternion()).invert(), s = asse.clone().normalize().applyQuaternion(qi), P = pe.worldToLocal(Pw.clone()), S = rp('braccio.' + l), u1 = rp('avambraccio.' + l), u2 = rp('mano.' + l), u3 = rp('presa_mano.' + l), L1 = u1.length(), L2 = u2.clone().add(u3).length(), ga = 30 * GR, r1 = u1.clone().normalize(), r2 = u2.clone().add(u3).normalize(), T = P.clone(); let k, Q;
     for (let giro = 0; giro < 3; giro++) {
-      const D = T.clone().sub(S), dist = Math.max(.05, D.length()), d = D.divideScalar(D.length() || 1); k = dist / Math.sqrt(L1 * L1 + L2 * L2 + 2 * L1 * L2 * Math.cos(ga)); const a = Math.asin(Math.min(1, L2 * Math.sin(ga) * k / dist)), po = V(-.6, .25, -1).applyQuaternion(new THREE.Quaternion()); po.addScaledVector(d, -po.dot(d)).normalize();
+      const D = T.clone().sub(S), lp = Math.sqrt(L1 * L1 + L2 * L2 + 2 * L1 * L2 * Math.cos(ga)), dist = Math.min(lp * ALLUNGA, Math.max(.05, D.length())), d = D.divideScalar(D.length() || 1); if (T.distanceTo(S) > dist) T.copy(S).addScaledVector(d, dist); k = dist / lp; const a = Math.asin(Math.min(1, L2 * Math.sin(ga) * k / dist)), po = V(l === 'R' ? -.6 : .6, .25, -1).applyQuaternion(new THREE.Quaternion()); po.addScaledVector(d, -po.dot(d)).normalize();
       const d1 = d.clone().multiplyScalar(Math.cos(a)).addScaledVector(po, Math.sin(a)).normalize(), G = S.clone().addScaledVector(d1, L1 * k), d2 = T.clone().sub(G).normalize();
       Q = [[r1, d1, .30], [r2, d2, .75], [r2, d2, 1]].map(([r, dr, quanto]) => { const q = new THREE.Quaternion().setFromUnitVectors(r, dr), v = V(0, -1, 0).applyQuaternion(q), u = s.clone(); v.addScaledVector(dr, -v.dot(dr)); u.addScaledVector(dr, -u.dot(dr)); if (v.length() > 1e-3 && u.length() > 1e-3) { v.normalize(); u.normalize(); q.premultiply(new THREE.Quaternion().setFromAxisAngle(dr, Math.atan2(v.clone().cross(u).dot(dr), v.dot(u)) * quanto)); } return q; });
-      const f = S.clone().add(u1.clone().multiplyScalar(k).applyQuaternion(Q[0])).add(u2.clone().multiplyScalar(k).applyQuaternion(Q[1])).add(u3.clone().applyQuaternion(Q[2])); T.add(P).sub(f);
+      const f = S.clone().add(u1.clone().multiplyScalar(k).applyQuaternion(Q[0])).add(u2.clone().multiplyScalar(k).applyQuaternion(Q[1])).add(u3.clone().applyQuaternion(Q[2])); if (k < ALLUNGA - .001) T.add(P).sub(f);
     }
-    const loc = [Q[0], Q[0].clone().invert().multiply(Q[1]), Q[1].clone().invert().multiply(Q[2])], e = ss(0, 1, w); catena.forEach((n, i) => { ossa[n].quaternion.slerp(loc[i], e); }); const kk = 1 + (k - 1) * e; ossa['avambraccio.R'].position.multiplyScalar(kk); ossa['mano.R'].position.multiplyScalar(kk);
-    const z = pezzi.Zack, m = z.morphTargetInfluences, f = z.forme, an = Math.acos(Math.min(1, r1.dot(r1.clone().applyQuaternion(ossa['braccio.R'].quaternion)))) / GR; m[f['Tondo.R']] = Math.max(m[f['Tondo.R']], e); m[f['Pugno.R']] = pugno * e; m[f['Spalla.R']] = Math.max(m[f['Spalla.R']], ss(14, 48, an)); return k;
+    const loc = [Q[0], Q[0].clone().invert().multiply(Q[1]), Q[1].clone().invert().multiply(Q[2])], e = ss(0, 1, w); catena.forEach((n, i) => { ossa[n].quaternion.slerp(loc[i], e); }); const kk = 1 + (k - 1) * e; ossa['avambraccio.' + l].position.multiplyScalar(kk); ossa['mano.' + l].position.multiplyScalar(kk);
+    const z = pezzi.Zack, m = z.morphTargetInfluences, f = z.forme, an = Math.acos(Math.min(1, r1.dot(r1.clone().applyQuaternion(ossa['braccio.' + l].quaternion)))) / GR; m[f['Tondo.' + l]] = Math.max(m[f['Tondo.' + l]], e); m[f['Pugno.' + l]] = pugno * e; m[f['Spalla.' + l]] = Math.max(m[f['Spalla.' + l]], ss(14, 48, an)); return k;
   }
+  // fin dove arriva la mano, dalla spalla, e dov'è la spalla
+  const portata = (rp('avambraccio.R').length() ** 2 + rp('mano.R').clone().add(rp('presa_mano.R')).length() ** 2 + 2 * rp('avambraccio.R').length() * rp('mano.R').clone().add(rp('presa_mano.R')).length() * Math.cos(30 * GR)) ** .5 * ALLUNGA;
   return {
+    portata, spalla: () => ossa['braccio.R'].getWorldPosition(V()),
     g, ossa, info, pezzi, piuma, mano, braccioA,
     rot, sposta(n, x = 0, y = 0, z = 0) { ossa[n].position.copy(ossa[n].userData.riposo).add(V(x, y, z)); },
     schiaccia(n, s) { ossa[n].scale.set(1 / Math.sqrt(1 - s), 1 / Math.sqrt(1 - s), 1 - s); },
@@ -169,7 +174,7 @@ export async function creaZack(url, qualita = 1) {
       g.updateMatrixWorld(true); for (const l of gambe) { const d = ossa.corpo.worldToLocal(l.p.getWorldPosition(V())).sub(l.g.position); l.g.quaternion.setFromUnitVectors(l.r.clone().normalize(), d.clone().normalize()); l.g.scale.set(1, 1, d.length() / l.r.length()); }
       { const z = pezzi.Zack, m = z.morphTargetInfluences, f = z.forme; alza.value.set(Math.min(1, Math.max(0, m[f['Spalla.L']])), Math.min(1, Math.max(0, m[f['Spalla.R']]))); }
       mettiPiuma();
-      const n = Math.min(12, Math.max(1, Math.ceil(dt * 300))); for (let i = 0; i < n; i++) piuma.passo(Math.min(dt, .04) / n);
+      const n = Math.min(12, Math.max(1, Math.ceil(dt * 300))); if (mano.dove > 0 && mano.dove < 1) { piuma.P = null; piuma.b.forEach((b) => b.quaternion.identity()); } else for (let i = 0; i < n; i++) piuma.passo(Math.min(dt, .04) / n);
     },
     luce(cam, ch, cd, cs) { const m = cam.matrixWorldInverse; for (const [k, v] of [['uChiave', ch], ['uControD', cd], ['uControS', cs]]) luci[k].value.copy(v).transformDirection(m); },
   };

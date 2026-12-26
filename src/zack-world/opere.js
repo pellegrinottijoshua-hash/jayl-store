@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { mat, luci } from './frutti.js';
 const V2 = (x, y) => new THREE.Vector2(x, y), PI = Math.PI;
-const forma = (P) => { const s = new THREE.Shape(); P.forEach(([x, y], i) => i ? s.lineTo(x, y) : s.moveTo(x, y)); s.closePath(); return s; }, cerchio = (cx, cy, r) => { const s = new THREE.Shape(); s.absarc(cx, cy, r, 0, 2 * PI); return s; };
+const forma = (P) => { const s = new THREE.Shape(); P.forEach(([x, y], i) => i ? s.lineTo(x, y) : s.moveTo(x, y)); s.closePath(); return s; };
 const lastra = (s, sp, bordo = .05, z = 0) => { const g = new THREE.ExtrudeGeometry(s, { depth: Math.max(.001, sp - 2 * bordo), bevelEnabled: true, bevelThickness: bordo, bevelSize: bordo * .8, bevelOffset: -bordo * .8, bevelSegments: 5, curveSegments: 40 }); g.translate(0, 0, z - sp / 2 + bordo); return g; };
 const morbida = (P, chiusa = true, n = 10) => new THREE.CatmullRomCurve3(P.map(([x, y]) => new THREE.Vector3(x, y, 0)), chiusa, 'centripetal').getPoints(P.length * n).map((p) => [p.x, p.y]);
 const tubo = (P, r, n = 80, z = 0) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(P.map(([x, y, q = 0]) => new THREE.Vector3(x, y, q + z)), false, 'centripetal'), n, r, 14);
