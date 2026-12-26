@@ -15,47 +15,29 @@
 // scripts/test-drop-config.js.
 export const drop = {
   "current": {
-    "id": "drop-12",
+    "id": "drop-13",
+    "number": 13,
+    "title": "ORIGIN",
+    "productIds": [
+      "cool-mewtwo-back-t-shirt",
+      "cool-charizard-pok-mon-t-shirt-cool-anime-fan-art-gift-retro-90s-style-funny-pok-mon-lover-gift-gildan-64000",
+      "psyduck-pok-mon-t-shirt-cool-anime-fan-art-gift-retro-90s-style-funny-pok-mon-lover-gift-gildan-64000"
+    ],
+    "startsAt": "2026-12-26T19:54:00Z",
+    "endsAt": "2027-01-02T19:54:00Z",
+    "cap": 20,
+    "caps": {},
+    "dropPrice": 2000,
+    "bundlePrice": 4999,
+    "system": true
+  },
+  "previous": {
     "number": 12,
     "title": "CLASSIC",
     "productIds": [
       "sudowoodo-t-shirt-pok-mon-fan-art-tee-funny-pok-mon-gift",
       "chansey-t-shirt",
       "farfetch-d-t-shirt"
-    ],
-    "startsAt": "2026-11-23T00:15:00Z",
-    "endsAt": "2026-12-24T00:15:00Z",
-    "cap": 20,
-    "caps": {},
-    "dropPrice": 2000,
-    "bundlePrice": 4999,
-    "heroImages": {
-      "sudowoodo-t-shirt-pok-mon-fan-art-tee-funny-pok-mon-gift": "/images/sudowoodo-t-shirt-pok-mon-fan-art-tee-funny-pok-mon-gift/hf_20261102_145836_9a7b00e6-ed50-4de3-b8a4-6deb4b86ac92.png",
-      "chansey-t-shirt": "/images/chansey-t-shirt/hf_20261102_143031_32624d87-cb66-4da4-88de-e1813bfc4eeb.png",
-      "farfetch-d-t-shirt": "/images/farfetch-d-t-shirt/hf_20261102_133956_9d650c9f-0698-48b5-9ab4-e429c08eda5c.png"
-    },
-    "defaults": {
-      "farfetch-d-t-shirt": {
-        "color": "white"
-      },
-      "sudowoodo-t-shirt-pok-mon-fan-art-tee-funny-pok-mon-gift": {
-        "color": "military-green"
-      }
-    },
-    "defaultSide": "front",
-    "heroVideos": {
-      "sudowoodo-t-shirt-pok-mon-fan-art-tee-funny-pok-mon-gift": "/images/sudowoodo-t-shirt-pok-mon-fan-art-tee-funny-pok-mon-gift/home-1797509694137.mp4",
-      "chansey-t-shirt": "/images/chansey-t-shirt/home-1797509705325.mp4",
-      "farfetch-d-t-shirt": "/images/farfetch-d-t-shirt/home-1797509711477.mp4"
-    }
-  },
-  "previous": {
-    "number": 11,
-    "title": "LEGENDARY ",
-    "productIds": [
-      "cool-celebi-t-shirt",
-      "ho-oh-t-shirt-legendary-pok-mon-fan-art-tee-gamer-gift",
-      "cool-lugia-t-shirt"
     ]
   },
   "past": [
@@ -190,6 +172,18 @@ export const drop = {
       ],
       "startsAt": "2026-11-10T16:00:00Z",
       "endsAt": "2026-11-17T16:00:00Z"
+    },
+    {
+      "id": "drop-12",
+      "number": 12,
+      "title": "CLASSIC",
+      "productIds": [
+        "sudowoodo-t-shirt-pok-mon-fan-art-tee-funny-pok-mon-gift",
+        "chansey-t-shirt",
+        "farfetch-d-t-shirt"
+      ],
+      "startsAt": "2026-11-23T00:15:00Z",
+      "endsAt": "2026-12-24T00:15:00Z"
     }
   ],
   "scheduled": [],
@@ -230,7 +224,10 @@ export const drop = {
     "zack-the-duck-crewneck",
     "cool-celebi-t-shirt",
     "ho-oh-t-shirt-legendary-pok-mon-fan-art-tee-gamer-gift",
-    "cool-lugia-t-shirt"
+    "cool-lugia-t-shirt",
+    "sudowoodo-t-shirt-pok-mon-fan-art-tee-funny-pok-mon-gift",
+    "chansey-t-shirt",
+    "farfetch-d-t-shirt"
   ],
   "archivePrice": 2499
 }

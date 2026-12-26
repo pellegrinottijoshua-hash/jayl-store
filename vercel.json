@@ -291,12 +291,6 @@
           "value": "(?:www\\.)?jayl\\.store"
         }
       ],
-      "missing": [
-        {
-          "type": "query",
-          "key": "classic"
-        }
-      ],
       "destination": "/tees/index.html"
     },
     {

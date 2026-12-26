@@ -33,7 +33,7 @@ export async function creaScena({ primo, film:clip = null, aggancio = null }) {
   /* rettangolo del video a schermo: 9:16, pieno sul telefono, colonna sul computer */
   const quadro = () => { const W = innerWidth, H = innerHeight, vw = vid.videoWidth || 720, vh = vid.videoHeight || 1292, r = vw / vh; let w, h; if (W / H < r * 1.35) { const k = Math.max(W / vw, H / vh); w = vw * k; h = vh * k; } else { h = H; w = h * r; } return { x:(W - w) / 2, y:(H - h) / 2, w, h }; };
   /* alone: segue sempre il dato in S.alone (px) */
-  const posaAlone = () => { const a = S.alone, d = Math.max(a.d * a.k, 0); alone.style.width = alone.style.height = a.d + 'px'; alone.style.transform = `translate(${a.x - a.d / 2}px, ${a.y - a.d / 2}px) scale(${a.k})`; alone.style.opacity = a.o; alone.style.visibility = d > 1 ? 'visible' : 'hidden'; };
+  let dA = -1, kA = ''; const posaAlone = () => { const a = S.alone, d = Math.max(a.d * a.k, 0), t = `translate3d(${(a.x - a.d / 2).toFixed(1)}px, ${(a.y - a.d / 2).toFixed(1)}px, 0) scale(${a.k.toFixed(4)})`; if (a.d !== dA) { dA = a.d; alone.style.width = alone.style.height = a.d + 'px'; } if (t === kA) return; kA = t; alone.style.transform = t; alone.style.opacity = a.o; alone.style.visibility = d > 1 ? 'visible' : 'hidden'; };
   E.ogni(posaAlone);
   S.colora = (hex) => { E.aura(hex); alone.style.setProperty('--aura', hex); document.documentElement.style.setProperty('--aura', hex); };
   S.colora(primo.aura);
@@ -98,27 +98,14 @@ export async function creaScena({ primo, film:clip = null, aggancio = null }) {
   /* inquadrature */
   S.inq = (o) => ({ x:0, y:-.42, z:0, dist:2.6, yaw:0, pit:0, ox:0, oy:0, ...o });
   S.mescola = (a, b, t) => { if (t <= 0) return a; if (t >= 1) return b; const o = {}; for (const k in a) o[k] = lerp(a[k], b[k], t); o.dist = Math.exp(lerp(Math.log(a.dist), Math.log(b.dist), t)); return o; };
-  S.avanza = (sez) => { const r = sez.getBoundingClientRect(), c = r.height - innerHeight; return { p:clamp(-r.top / Math.max(c, 1)), entra:clamp(1 - r.top / innerHeight), esce:clamp(1 - r.bottom / innerHeight) }; };
 
-  /* ── guardala da vicino ── : stampa che si stacca, orlo, logo nel collo. Restituisce inquadratura, giro e alzata */
-  S.daVicino = (m, lato) => {
-    const V = verticale(), st = S.stampa(m.p, lato), sg = lato === 'back' ? -1 : 1, pi = S.angolo(lato), hem = E.punto(sg * -7, 69.6, lato === 'back' ? 1 : 0), col = E.punto(0, 5.2, 1), k = V ? 1 : .62;
-    const Y = (v, a) => ({ x:v.x * Math.cos(a) + v.z * Math.sin(a), z:-v.x * Math.sin(a) + v.z * Math.cos(a) });
-    const a1 = pi + .82, a2 = pi + .5, a3 = 0, q1 = Y(st.v, a1), q2 = Y(hem, a2), q3 = Y(col, a3), ox = V ? 0 : .13, oy = V ? -.09 : 0;
-    return [ { t:.24, yaw:a1, cam:S.inq({ x:q1.x, y:st.v.y, z:q1.z, dist:E.distanza(st.w * 1.38, .88 * k, st.h * 1.4, V ? .56 : .82), ox, oy, pit:.05 }) }, { t:.56, yaw:a2, cam:S.inq({ x:q2.x, y:hem.y + .022, z:q2.z, dist:E.distanza(.105, .95 * k, .105, .7), ox, oy, pit:.14, yaw:.1 }) }, { t:.88, yaw:a3, cam:S.inq({ x:q3.x, y:col.y - .012, z:q3.z, dist:E.distanza(.19, .86 * k, .16, .5), ox, oy, pit:.34 }) } ];
-  };
-  S.lungo = (tappe, p, da, dopo) => {                                   // p 0..1 lungo la sezione, con una sosta su ogni tappa
-    const T = [{ t:-.02, ...da }, ...tappe, { t:1.12, ...dopo }]; let i = 0; while (i < T.length - 2 && p > T[i + 1].t) i++; const a = T[i], b = T[i + 1], u = smooth(.2, .8, (p - a.t) / (b.t - a.t)); return { cam:S.mescola(a.cam, b.cam, u), yaw:lerp(a.yaw, b.yaw, u) };
-  };
-  S.alzata = (p) => .034 * smooth(.13, .24, p) * (1 - smooth(.33, .4, p));
-  S.tappa = (p) => p < .06 ? -1 : p < .4 ? 0 : p < .72 ? 1 : p < 1.02 ? 2 : -1;
   return S;
 }
 
 /* ── quadri: le creature incorniciate. Il tocco le fa uscire dalla cornice e porta alla maglia ── */
-const disegno = (p) => { const l = p.lati.includes('back') ? 'back' : 'front', b = p.bbox[l], k = .84 / Math.max(b[2] - b[0], (b[3] - b[1])); return `<img src="/tees/prints/${p.n}-${l}.webp" alt="" loading="lazy" style="transform:translate(${(.5 - (b[0] + b[2]) / 2) * k * 100}%, ${(.5 - (b[1] + b[3]) / 2) * k * 100}%) scale(${k})">`; };
+export const disegno = (p) => { if (p.img) return `<img src="${p.img}" alt="" loading="lazy" style="padding:9%">`; const l = p.lati.includes('back') ? 'back' : 'front', b = p.bbox[l], k = .84 / Math.max(b[2] - b[0], (b[3] - b[1])); return `<img src="/tees/prints/${p.n}-${l}.webp" alt="" loading="lazy" style="transform:translate(${(.5 - (b[0] + b[2]) / 2) * k * 100}%, ${(.5 - (b[1] + b[3]) / 2) * k * 100}%) scale(${k})">`; };
 /** la scheda vera dello store, gia' sul lato e sul colore giusti */
-export const scheda = (p, l = p.lato) => `/product/${encodeURIComponent(p.id)}?side=${l}&color=${encodeURIComponent(p.colore)}`;
+export const scheda = (p, l = p.lato) => p.url || `/product/${encodeURIComponent(p.id)}?side=${l}&color=${encodeURIComponent(p.colore)}`;
 export function quadri(box, lista) {
   box._io?.disconnect();
   box.innerHTML = lista.map((p) => `<a class="quadro" href="${scheda(p)}" data-n="${p.n}" style="--aura:${p.aura}"><span class="tela${p.clip ? '' : ' piatta'}">${p.clip ? `<video src="/tees/video/${p.n}-loop.mp4" muted loop playsinline preload="none"></video>` : disegno(p)}</span><span class="targa"><b>${p.nome}</b><i>${prezzo(p.prezzo)}</i></span></a>`).join('');

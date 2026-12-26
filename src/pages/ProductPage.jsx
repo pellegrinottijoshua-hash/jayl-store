@@ -25,7 +25,6 @@ import WasPrice from '@/components/WasPrice'
 import { isOnSale } from '@/lib/sale'
 import HeroVideo from '@/components/HeroVideo'
 import { galleryBaseFor } from '@/lib/productMedia'
-import { finishedColorFor, lowStockFor } from '@/lib/scarcity'
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
@@ -318,12 +317,10 @@ function ColorLook({ look, className = '' }) {
       {tile(look.main, mainLabel, 'row-span-2', { overlay: look.overlay })}
       {tile(look.side, sideLabel, '')}
       {tile(look.collar, 'Collar', '', { crop: COLLAR_CROP })}
-      {look.finished && <FinishedStamp />}
     </div>
   )
 }
 
-// Il cartello sul colore finito questa settimana (src/lib/scarcity.js).
 // Etichetta accanto al prezzo barrato (prezzi di Natale, fino al 25/12).
 const SALE_LABEL = 'Christmas price'
 
@@ -337,26 +334,6 @@ function OfferBadge({ text }) {
   )
 }
 
-function SwatchCross() {
-  return (
-    <svg viewBox="0 0 32 32" className="absolute inset-0 w-full h-full" aria-hidden>
-      <line x1="5" y1="5" x2="27" y2="27" stroke="#E5484D" strokeWidth="3" strokeLinecap="round" />
-      <line x1="27" y1="5" x2="5" y2="27" stroke="#E5484D" strokeWidth="3" strokeLinecap="round" />
-    </svg>
-  )
-}
-
-function FinishedStamp({ small = false }) {
-  return (
-    <span aria-label="Finished" className="absolute inset-0 flex items-center justify-center pointer-events-none bg-white/35">
-      <span className={cn('border-2 border-ink text-ink bg-paper/90 uppercase font-semibold -rotate-12',
-        small ? 'text-[8px] tracking-[0.2em] px-1 py-0.5' : 'text-xl tracking-[0.4em] pl-[0.4em] px-6 py-2')}>
-        Finished
-      </span>
-    </span>
-  )
-}
-
 // Miniatura della galleria: col lato Front, il fronte liscio col disegno sul petto.
 function GalleryThumb({ src, look }) {
   if (!look) return <img src={src} alt="" className="w-full h-full object-cover" onError={e => { e.currentTarget.style.display = 'none' }} />
@@ -366,7 +343,6 @@ function GalleryThumb({ src, look }) {
       {look.overlay && (
         <img src={look.overlay.src} alt="" aria-hidden className="absolute" style={areaStyle(look.overlay.area)} />
       )}
-      {look.finished && <FinishedStamp small />}
     </span>
   )
 }
@@ -594,13 +570,10 @@ export default function ProductPage() {
   // compilare per prodotto, un capo nuovo sullo stesso blank la riceve da solo.
   const sizeGuide    = guideFor(product)
   const videoInfo    = parseVideoUrl(product?.videoUrl)
-  // Il colore finito questa settimana (src/lib/scarcity.js), mai nel drop.
   const inDropNow     = productState(product?.id, dropCfg) === DROP
-  const finishedColor = finishedColorFor(product, colors, { inDrop: inDropNow })
-  const lowStock      = lowStockFor(product, colors, { inDrop: inDropNow, finished: finishedColor })
 
   const [selectedSize,  setSelectedSize]  = useState(defaultSize)
-  const [selectedColor, setSelectedColor] = useState(defaultColor === finishedColor ? colors?.[0]?.id : defaultColor)
+  const [selectedColor, setSelectedColor] = useState(defaultColor)
   // Lato di stampa (null = quello principale). Si torna al principale se il
   // colore scelto non offre l'altro lato.
   // Aperta da un vecchio link di una maglia front (formerIds): parte da Front.
@@ -644,7 +617,7 @@ export default function ProductPage() {
     // Disegni leggeri generati alla build (scripts/web-prints.js): public/designs
     // non va nel deploy.
     const print = (side) => `/prints/${product.id}/${side}.webp`
-    const base = { finished: color === finishedColor, collar: plainFront }
+    const base = { collar: plainFront }
     if (shownSide === 'front') {
       return { ...base, frontMode: true, main: plainFront, side: plainBack,
         overlay: { src: print('front'), area: FRONT_PRINT_AREA } }
@@ -941,7 +914,7 @@ export default function ProductPage() {
     ? `Opens ${new Date(dropCfg.current.startsAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}`
     : 'Coming soon'
 
-  const canAddToCart = (!!selectedSize || !product?.sizes?.length) && !dropWindowBlocked && selectedColor !== finishedColor
+  const canAddToCart = (!!selectedSize || !product?.sizes?.length) && !dropWindowBlocked
 
   // ── Event handlers ───────────────────────────────────────────────────────────
 
@@ -1256,11 +1229,6 @@ export default function ProductPage() {
                   </span>
                 )}
               </p>
-              {lowStock && (
-                <p className="-mt-1 mb-3 text-[11px] tracking-[0.12em] uppercase" style={{ color: '#E5484D' }}>
-                  {colors.find(c => c.id === lowStock.colorId)?.label} · only {lowStock.left} left
-                </p>
-              )}
               {/* In hero mode: square image thumbnails; otherwise: pill buttons */}
               {heroImages ? (
                 <div className="-mx-4 px-4 overflow-x-auto scrollbar-hide">
@@ -1301,12 +1269,10 @@ export default function ProductPage() {
                     {colors.map(c => (
                       <button
                         key={c.id}
-                        onClick={() => c.id !== finishedColor && setSelectedColor(c.id)}
-                        disabled={c.id === finishedColor}
+                        onClick={() => setSelectedColor(c.id)}
                         className={cn(
                           'flex items-center gap-1.5 pl-2 pr-3 py-1.5 border text-xs font-medium rounded-full whitespace-nowrap transition-all duration-150',
-                          selectedColor === c.id ? t.pillActive : t.pillInactive,
-                          c.id === finishedColor && 'opacity-45 line-through cursor-not-allowed'
+                          selectedColor === c.id ? t.pillActive : t.pillInactive
                         )}
                       >
                         <span
@@ -1733,11 +1699,6 @@ export default function ProductPage() {
                         </p>
                       )}
                     </div>
-                    {lowStock && (
-                      <p className="-mt-1 mb-3 text-[11px] tracking-[0.12em] uppercase" style={{ color: '#E5484D' }}>
-                        {colors.find(c => c.id === lowStock.colorId)?.label} · only {lowStock.left} left
-                      </p>
-                    )}
                     {/* In hero mode: show Gelato variant thumbnails; otherwise: color circles */}
                     {heroImages ? (
                       <div className="flex gap-2 flex-wrap">
@@ -1776,20 +1737,18 @@ export default function ProductPage() {
                         {colors.map(c => (
                           <button
                             key={c.id}
-                            onClick={() => c.id !== finishedColor && setSelectedColor(c.id)}
-                            disabled={c.id === finishedColor}
-                            title={c.id === finishedColor ? `${c.label} — finished` : c.label}
+                            onClick={() => setSelectedColor(c.id)}
+                            title={c.label}
                             className={cn(
                               'relative w-8 h-8 rounded-full border-2 transition-all duration-200 overflow-hidden',
-                              selectedColor === c.id ? t.colorActive : t.colorInactive,
-                              c.id === finishedColor && 'opacity-45 cursor-not-allowed'
+                              selectedColor === c.id ? t.colorActive : t.colorInactive
                             )}
                             style={{
                               background: resolveSwatchHex(c)
                                 ?? 'conic-gradient(red, yellow, lime, cyan, blue, magenta, red)',
                             }}
                           >
-                            {c.id === finishedColor && <SwatchCross />}
+                            
                           </button>
                         ))}
                       </div>

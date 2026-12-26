@@ -39,3 +39,4 @@ ads/**/*.mp4
 
 # scritto a ogni build da scripts/tees-catalog.js
 public/tees/catalogo.json
+public/tees/capo3d.js

@@ -8,13 +8,13 @@
 <link rel="canonical" href="https://jayl.store/"><link rel="icon" type="image/png" href="/favicon.png">
 <meta property="og:site_name" content="JAYL"><meta property="og:type" content="website"><meta property="og:title" content="JAYL — Cool Pokémon tees"><meta property="og:description" content="Printed for you when you order. Free worldwide shipping."><meta property="og:image" content="https://jayl.store/api/og">
 <script>
-/* Senza WebGL 2, o se il 3D non parte: la home classica, con gli stessi parametri. */
+/* Senza WebGL 2, o se il 3D non parte: il catalogo, con gli stessi parametri. */
 (function () {
-  function classica() { var q = new URLSearchParams(location.search); q.set('classic', '1'); location.replace('/?' + q); }
+  function catalogo() { location.replace('/objects' + location.search); }
   var gl = null; try { gl = document.createElement('canvas').getContext('webgl2'); } catch (e) {}
-  if (!gl) return classica();
+  if (!gl) return catalogo();
   var x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext();
-  function rotta() { if (!document.body || !document.body.classList.contains('aperta')) classica(); }
+  function rotta() { if (!document.body || !document.body.classList.contains('aperta')) catalogo(); }
   addEventListener('unhandledrejection', rotta);
   addEventListener('error', function (e) { if (e.error || (e.target && e.target.tagName === 'SCRIPT' && /\/tees\//.test(e.target.src))) rotta(); }, true);
 })();
@@ -81,11 +81,7 @@
     <div class="dischi cresce" id="dischi" role="group" aria-label="Choose a tee"></div>
     <div class="compra cresce"><div class="lati" id="lati"><button data-l="front">Front print</button><button data-l="back">Back print</button></div><a class="vai" id="vai" href="#">Choose your size</a></div>
   </div></div></section>
-  <section class="atto" id="guarda"><div class="fermo">
-    <div class="nota"><h2>Printed for you.</h2><p>The ink goes straight into the cotton, only when you order.</p></div>
-    <div class="nota"><h2>Soft cotton.</h2><p>Light, with a double stitch on the hem and sleeves.</p></div>
-    <div class="nota"><h2>JAYL inside.</h2><p>Our logo, printed in the collar.</p></div>
-  </div></section>
+  <section class="atto" id="guarda"><div class="fermo"><div class="film" id="film2"></div><div class="didascalia"><h2 id="filmNome"></h2><a class="vai" id="filmVai" href="#">Choose your size</a></div></div></section>
   <section class="atto" id="fila"><div class="fermo"><div class="banco"><div class="collezioni" id="collezioni" role="group" aria-label="Collections" hidden></div><div class="nome"><span id="fPrezzo"></span></div><a class="vai" id="fVai" href="#">See this tee</a></div></div></section>
   <section class="muro"><h2>Choose yours.</h2><div class="galleria" id="galleria"></div>
     <div class="fatti"><div><b>4.9 on Etsy</b><p>20 reviews, 90+ tees sold.</p></div><div><b>Free shipping</b><p>Worldwide.</p></div><div><b>Printed near you</b><p>Made to order at the print shop nearest you. Ready in 2–4 business days.</p></div></div>

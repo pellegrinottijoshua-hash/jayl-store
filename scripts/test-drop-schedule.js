@@ -13,7 +13,7 @@
 // un test che leggeva l'orologio reale avrebbe fatto fallire ogni deploy per
 // le 72 ore di un drop. Run: node scripts/test-drop-schedule.js
 
-import { pickDueDrop, promoteDrop, archiveDrop, nextDropStartsAt, PROMOTION_LEAD_MS } from '../api/_lib/drop-schedule.js'
+import { pickDueDrop, promoteDrop, archiveDrop, nextDropStartsAt, systemDrop, SYSTEM_DROP_MS, PROMOTION_LEAD_MS } from '../api/_lib/drop-schedule.js'
 import { validateDropConfig } from '../api/_lib/drop-config.js'
 
 let passed = 0
@@ -237,6 +237,39 @@ const at = (iso) => new Date(iso)
   check('auto: mantiene la durata scelta (72h)', out.current.endsAt === '2026-02-07T16:07:00Z')
   check('auto: il flag non resta nel drop corrente', !('auto' in out.current))
   check('auto: la config risultante è valida', validateDropConfig({ ...out, archivePrice: 2500 }).ok)
+}
+
+// ── systemDrop — la rotazione quando nessuno ne mette uno a mano ─────────────
+{
+  const past = [
+    { id: 'p1', number: 1, title: 'UNO ', productIds: ['a', 'b'], startsAt: '2026-01-01T16:00:00Z' },
+    { id: 'p2', number: 2, title: 'DUE', productIds: ['c'], startsAt: '2026-01-08T16:00:00Z' },
+    { id: 'p3', number: 3, title: 'ZACK', productIds: ['zack-tee'], startsAt: '2025-12-01T16:00:00Z' },
+    { id: 'p4', number: 4, title: 'TOLTO', productIds: ['via'], startsAt: '2025-11-01T16:00:00Z' },
+  ]
+  const now = at('2026-02-05T16:00:30Z')
+  const base = cfg({ past, released: ['a', 'b', 'c', 'zack-tee'], current: entry({ id: 'drop-5', number: 5, productIds: ['aaa'], startsAt: '2026-02-01T16:00:00Z', endsAt: '2026-02-04T16:00:00Z' }) })
+  const s = systemDrop(base, now)
+  check('rotazione: parte il trio fermo da piu\' tempo', s?.productIds.join() === 'a,b' && s.title === 'UNO')
+  check('rotazione: id e numero nuovi', s?.id === 'drop-6' && s.number === 6)
+  check('rotazione: dura una settimana da adesso', s?.startsAt === '2026-02-05T16:00:00Z' && Date.parse(s.endsAt) - Date.parse(s.startsAt) === SYSTEM_DROP_MS)
+  check('rotazione: prezzi e pezzi dell\'ultimo drop', s?.dropPrice === 2200 && s.bundlePrice === 5700 && s.cap === 20)
+  check('rotazione: ferma mentre un drop e\' aperto', systemDrop(base, at('2026-02-03T16:00:00Z')) === null)
+  const out = promoteDrop({ ...base, scheduled: [s] }, 0, now)
+  check('rotazione: config valida', validateDropConfig(out).ok)
+  check('rotazione: poi tocca al secondo trio', systemDrop(out, at('2026-02-13T16:00:00Z'))?.productIds.join() === 'c')
+  // giro completo: aaa, a+b, c e poi di nuovo il piu' vecchio
+  let c = base, t = now.getTime(); const giro = []
+  for (let i = 0; i < 6; i++) { const e = systemDrop(c, new Date(t)); giro.push(e?.productIds.join('+')); c = promoteDrop({ ...c, scheduled: [e] }, 0, new Date(t)); t += SYSTEM_DROP_MS + 86400000 }
+  check('rotazione: gira su tutti e ricomincia: ' + giro.join(' '), giro.join(' ') === 'a+b c aaa a+b c aaa')
+  check('rotazione: pezzo sparito dal catalogo → si salta', systemDrop(base, now, { exists: (id) => id !== 'a' })?.productIds.join() === 'c')
+  // manuali
+  const man = entry({ id: 'manuale', number: 9, productIds: ['nuovo'], startsAt: '2026-02-09T16:00:00Z', endsAt: '2026-02-12T16:00:00Z' })
+  check('rotazione: chiude un giorno prima del drop a mano', systemDrop({ ...base, scheduled: [man] }, now)?.endsAt === '2026-02-08T16:00:00Z')
+  check('rotazione: niente se il drop a mano e\' vicino', systemDrop({ ...base, scheduled: [{ ...man, startsAt: '2026-02-07T10:00:00Z' }] }, now) === null)
+  check('rotazione: niente con un drop auto in coda', systemDrop({ ...base, scheduled: [{ ...man, auto: true }] }, now) === null)
+  check('a mano vince sulla rotazione in corso', pickDueDrop({ ...out, scheduled: [man] }, at('2026-02-08T17:00:00Z')).entry?.id === 'manuale')
+  check('auto a mano vince subito', pickDueDrop({ ...out, scheduled: [{ ...man, auto: true }] }, at('2026-02-06T16:00:00Z')).entry?.id === 'manuale')
 }
 
 // ── Report ──────────────────────────────────────────────────────────────────

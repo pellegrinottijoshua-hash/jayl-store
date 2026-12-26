@@ -79,9 +79,12 @@ export function pickDueDrop(cfg, now = new Date()) {
   // aspetta e riprova al giro dopo — un drop che parte in ritardo è un
   // inconveniente, un drop chiuso a metà è una vendita persa e un cliente
   // confuso.
+  // Eccezione: il drop a rotazione del sistema (`system: true`, vedi
+  // systemDrop) cede sempre il posto a uno messo a mano.
   const currentIds = cfg?.current?.productIds || []
   const currentEndsAt = Date.parse(cfg?.current?.endsAt)
-  if (currentIds.length > 0 && Number.isFinite(currentEndsAt) && t < currentEndsAt) {
+  const yields = cfg?.current?.system === true
+  if (!yields && currentIds.length > 0 && Number.isFinite(currentEndsAt) && t < currentEndsAt) {
     return {
       entry: null,
       index: -1,
@@ -94,7 +97,7 @@ export function pickDueDrop(cfg, now = new Date()) {
   // in coda e basta. Appena il corrente è chiuso (scaduto, o chiuso a mano)
   // subentra la prima voce auto, senza guardare finestre di anticipo né le
   // date segnaposto che porta con sé — promoteDrop le ricalcola da adesso.
-  if (isDropClosed(cfg, t)) {
+  if (yields || isDropClosed(cfg, t)) {
     const autos = scheduled
       .map((entry, index) => ({ entry, index, startsAt: Date.parse(entry?.startsAt) }))
       .filter((c) => c.entry?.auto === true)
@@ -210,6 +213,57 @@ export function promoteDrop(cfg, index, now = new Date()) {
     released: [...new Set([...(cfg.released || []), ...outgoingIds])],
     current: incoming,
     scheduled: scheduled.filter((_, i) => i !== index),
+  }
+}
+
+/** Durata di un drop a rotazione. */
+export const SYSTEM_DROP_MS = 7 * 24 * 60 * 60 * 1000
+
+/**
+ * Il drop a rotazione: quando il corrente e' chiuso e nessuno ne ha messo uno a
+ * mano, il sistema rimette in vetrina il trio di un drop passato, quello fermo
+ * da piu' tempo (Joshua, 26/12). Titolo e pezzi sono quelli di allora; prezzo,
+ * bundle e pezzi disponibili sono quelli dell'ultimo drop. Finito il giro si
+ * ricomincia. I pezzi di Zack (`skip`) restano fuori.
+ *
+ * Se c'e' un drop programmato a mano entro la settimana, questo chiude 24 ore
+ * prima: cosi' il giro di cron del giorno prima lo trova chiuso.
+ *
+ * @returns {object|null} la voce da mettere in `current`, o null
+ */
+export function systemDrop(cfg, now = new Date(), { exists = () => true, skip = (id) => id.startsWith('zack-') } = {}) {
+  const t = Math.floor(now.getTime() / 60000) * 60000
+  if (!isDropClosed(cfg, t)) return null
+  const scheduled = Array.isArray(cfg?.scheduled) ? cfg.scheduled : []
+  if (scheduled.some((e) => e?.auto === true)) return null
+  const nextManual = Math.min(...scheduled.map((e) => Date.parse(e?.startsAt)).filter((x) => x > t), Infinity)
+  const endsAt = Math.min(t + SYSTEM_DROP_MS, nextManual - PROMOTION_LEAD_MS)
+  if (endsAt - t < PROMOTION_LEAD_MS) return null
+
+  // Ultima volta di ogni trio, compreso il drop appena finito.
+  // Solo pezzi in vendita: uno tolto dal listino a mano non torna da solo.
+  const past = archiveDrop(cfg, cfg.current)
+  const onSale = new Set([...(cfg.released || []), ...(cfg.current?.productIds || [])])
+  const last = new Map()
+  for (const d of past) {
+    const ids = d?.productIds || []
+    if (!ids.length || ids.some((id) => skip(id) || !exists(id) || !onSale.has(id))) continue
+    const key = [...ids].sort().join('|'), at = Date.parse(d.startsAt) || 0
+    if (!last.has(key) || at >= last.get(key).at) last.set(key, { at, d })
+  }
+  const justOut = [...(cfg.current?.productIds?.length ? cfg.current.productIds : cfg.previous?.productIds || [])].sort().join('|')
+  const pick = [...last].filter(([key]) => key !== justOut).sort((a, b) => a[1].at - b[1].at)[0]?.[1].d
+  if (!pick || !cfg.current?.dropPrice) return null
+
+  const used = new Set([cfg.current?.id, ...past.map((d) => d.id), ...scheduled.map((e) => e.id)])
+  let number = Math.max(0, ...[cfg.current, ...past, ...scheduled].map((d) => d?.number || 0)) + 1
+  while (used.has(`drop-${number}`)) number++
+  const iso = (ms) => new Date(ms).toISOString().replace(/\.\d{3}Z$/, 'Z')
+  return {
+    id: `drop-${number}`, number, title: pick.title.trim(), productIds: [...pick.productIds],
+    startsAt: iso(t), endsAt: iso(endsAt),
+    cap: cfg.current.cap, caps: {}, dropPrice: cfg.current.dropPrice, bundlePrice: cfg.current.bundlePrice,
+    system: true,
   }
 }
 

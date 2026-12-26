@@ -13,7 +13,6 @@ import { getProductById } from '@/data/products'
 import { worldFor, ZACK, SITE, crossSiteUrl, isZackProduct } from '@/lib/world'
 // Eager: the pages on the browse-to-buy path. Anything a first-time visitor is
 // likely to hit before deciding, so no chunk waterfall where it hurts.
-import HomePage from '@/pages/HomePage'
 import ArtPage from '@/pages/ArtPage'
 import ObjectsPage from '@/pages/ObjectsPage'
 import ProductPage from '@/pages/ProductPage'
@@ -89,14 +88,19 @@ function useSiteThemeAttribute(skip) {
 }
 
 // La home di jayl.store e' la pagina 3D statica public/tees (rewrite su "/" in
-// vercel.json). Tornandoci da dentro l'app serve un caricamento vero. Se invece
-// l'app e' partita proprio da "/" vuol dire che qui la 3D non c'e' (?classic,
-// browser senza WebGL 2): resta la home classica, e non si ricarica all'infinito.
+// vercel.json): tornandoci da dentro l'app serve un caricamento vero. Se l'app
+// e' partita proprio da "/" la 3D qui non c'e' (sviluppo): si va al catalogo.
+// La home di prima e' in congelatore: etichetta git congelatore/home-classica-2026-12.
 const BOOT_PATH = typeof window !== 'undefined' ? window.location.pathname : '/'
 function JaylHome() {
   const to3d = BOOT_PATH !== '/'
   useEffect(() => { if (to3d) window.location.reload() }, [to3d])
-  return to3d ? null : <HomePage />
+  return to3d ? null : <Navigate to="/objects" replace />
+}
+// Dove i due mondi stanno insieme (locale, anteprime) la 3D si apre da /jayl.
+function JaylPreview() {
+  useEffect(() => { window.location.replace('/tees/index.html') }, [])
+  return null
 }
 
 // Una scheda nuova per ogni prodotto: senza key, passando da una maglia
@@ -181,7 +185,7 @@ export default function App() {
           <main ref={mainRef}>
             {away ? null : <Routes>
               <Route path="/"                               element={SITE === 'jayl' ? <JaylHome /> : worldOn ? <ZackWorldPage /> : <ZackHomePage />} />
-              <Route path="/jayl"                           element={SITE === 'jayl' ? <Navigate to="/" replace /> : <HomePage />} />
+              <Route path="/jayl"                           element={SITE === 'jayl' ? <Navigate to="/" replace /> : <JaylPreview />} />
               <Route path="/zack"                           element={<Navigate to="/" replace />} />
               <Route path="/art"                            element={<ArtPage />} />
               <Route path="/objects"                        element={<ObjectsPage />} />

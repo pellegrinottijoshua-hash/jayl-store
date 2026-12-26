@@ -5,7 +5,8 @@ import { decodeItemsFromMetadata } from './_lib/catalog.js'
 import { sendEmail, buildAbandonedCartEmail } from './_lib/email.js'
 import { ghGet, ghPut } from './_lib/github.js'
 import { DROP_CONFIG_PATH, serializeDropConfig, parseDropConfig, validateDropConfig } from './_lib/drop-config.js'
-import { pickDueDrop, promoteDrop, archiveDrop } from './_lib/drop-schedule.js'
+import { pickDueDrop, promoteDrop, archiveDrop, systemDrop } from './_lib/drop-schedule.js'
+import { adminProducts as catalogo } from '../src/data/admin-products.js'
 import { SOCIAL_LINKS_PATH, sanitizeSocialLinks, serializeSocialLinks } from './_lib/social-links.js'
 
 const GITHUB_OWNER       = 'pellegrinottijoshua-hash'
@@ -445,11 +446,23 @@ export default async function handler(req, res) {
       const dropRaw  = Buffer.from(dropFile.content, 'base64').toString('utf-8')
       const dropCfg  = parseDropConfig(dropRaw)
 
-      const { entry, index, reason } = pickDueDrop(dropCfg, now)
+      let { entry, index, reason } = pickDueDrop(dropCfg, now)
+      let baseCfg = dropCfg
+      // Nessun drop messo a mano da far partire e il corrente e' chiuso: tocca
+      // alla rotazione (systemDrop). Passa dalla stessa promozione degli altri.
+      if (!entry) {
+        const auto = systemDrop(dropCfg, now, { exists: (id) => catalogo.some((p) => p.id === id) })
+        if (auto) {
+          baseCfg = { ...dropCfg, scheduled: [...(dropCfg.scheduled || []), auto] }
+          entry = auto
+          index = baseCfg.scheduled.length - 1
+          reason = `rotazione: ${auto.title}`
+        }
+      }
       promotionReason = reason
 
       if (entry) {
-        const nextCfg = promoteDrop(dropCfg, index, now)
+        const nextCfg = promoteDrop(baseCfg, index, now)
 
         // Ultimo cancello prima di scrivere. save-drop valida già ogni voce
         // programmata al salvataggio, ma questo commit lo fa una macchina di

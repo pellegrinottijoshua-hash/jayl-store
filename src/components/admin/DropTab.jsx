@@ -485,7 +485,7 @@ export default function DropTab() {
       <section>
         <div className="flex items-center justify-between gap-3 mb-3 flex-wrap">
           <h3 className="text-sm uppercase tracking-widest text-gray-400">
-            Drop corrente — {String(cfg.current?.number ?? '?').padStart(2, '0')} · {cfg.current?.title || 'senza titolo'}
+            {cfg.current?.system ? 'A rotazione (automatico)' : 'Drop corrente'} — {String(cfg.current?.number ?? '?').padStart(2, '0')} · {cfg.current?.title || 'senza titolo'}
           </h3>
           <span className={`text-[11px] tracking-widest uppercase px-2 py-1 rounded ${currentState.tone}`}>
             {currentState.label}

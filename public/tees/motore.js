@@ -1,5 +1,5 @@
 // JAYL — motore della maglia 3D. Una sola forma (maglia.bin, cucita e simulata in Blender), tante maglie leggere.
-// Il tessuto risponde dal vivo: 24 forme base mosse da un modello ricavato dalla simulazione (q' = A q + B dq + C u).
+// Il tessuto risponde dal vivo: 24 forme base (a schermo le prime 8-12, che fanno quasi tutto il movimento) mosse da un modello ricavato dalla simulazione (q' = A q + B dq + C u).
 import * as THREE from './vendor/three.module.min.js';
 export { THREE };
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, t) => a + (b - a) * t;
@@ -13,7 +13,7 @@ export const fabricFor = (id) => FABRIC[id] || '#8E8C88';
 const HZ = 30, DT = 1 / HZ, TIPI = { int16:Int16Array, int8:Int8Array, uint8:Uint8Array, uint16:Uint16Array };
 
 /* ── forma ── */
-async function caricaForma(base) {
+async function caricaForma(base, KG) {
   const [info, buf] = await Promise.all([fetch(base + 'maglia.json').then((r) => r.json()), fetch(base + 'maglia.bin').then((r) => r.arrayBuffer())]);
   const leggi = (n) => { const s = info.schema[n]; return [new TIPI[s.t](buf, s.off, s.n), s]; };
   const f = (n, max) => { const [a, s] = leggi(n), o = new Float32Array(a.length), k = (s.s ?? 1) / max; for (let i = 0; i < o.length; i++) o[i] = a[i] * k; return o; };
@@ -22,11 +22,11 @@ async function caricaForma(base) {
   g.setAttribute('cm', A(f('uv', 32767), 2)); g.setAttribute('bordo', A(f('bordo', 32767), 4)); g.setAttribute('ombra', A(f('ao', 255), 2));
   g.setAttribute('pezzo', A(Float32Array.from(leggi('pezzo')[0]), 1)); g.setIndex(A(leggi('idx')[0], 1));
   const dp = [], dn = [];
-  for (let k = 0; k < K; k++) { dp.push(f('dp' + k, info.schema['dp' + k].t === 'int16' ? 32767 : 127)); dn.push(f('dn' + k, 127)); }
-  g.morphAttributes.position = dp.map((a) => A(a, 3)); g.morphAttributes.normal = dn.map((a) => A(a, 3)); g.morphTargetsRelative = true;
+  KG = Math.min(KG, K); for (let k = 0; k < K; k++) { dp.push(f('dp' + k, info.schema['dp' + k].t === 'int16' ? 32767 : 127)); if (k < KG) dn.push(f('dn' + k, 127)); }
+  g.morphAttributes.position = dp.slice(0, KG).map((a) => A(a, 3)); g.morphAttributes.normal = dn.map((a) => A(a, 3)); g.morphTargetsRelative = true;
   g.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, -.35, 0), .75); g.boundingBox = new THREE.Box3(new THREE.Vector3(-.45, -.8, -.4), new THREE.Vector3(.45, .1, .4));
   const gg = new THREE.BufferGeometry(); gg.setAttribute('position', A(f('gpos', 32767), 3)); gg.setIndex(A(leggi('gidx')[0], 1)); gg.computeVertexNormals();
-  return { info, K, geo:g, dp, gruccia:gg, M:Float32Array.from(info.din.flat()), NC:info.din[0].length, umax:info.umax, sigma2:info.sigma.map((s) => s * s) };
+  return { info, K, KG, geo:g, dp, gruccia:gg, M:Float32Array.from(info.din.flat()), NC:info.din[0].length, umax:info.umax, sigma2:info.sigma.map((s) => s * s) };
 }
 
 /* ── maglia di cotone vista da vicino: colonne di V (jersey). RG = pendenza, B = altezza ── */
@@ -44,8 +44,7 @@ function trama() {
   cx.putImageData(im, 0, 0); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.NoColorSpace; return t;
 }
 
-const VERT = `attribute vec2 cm; attribute vec4 bordo; attribute vec2 ombra; attribute float pezzo; uniform float uAlza;
-varying vec2 vCm; varying vec4 vBd; varying vec2 vOm; varying float vPz;\n`;
+const VERT = `attribute vec2 cm; attribute vec4 bordo; attribute vec2 ombra; attribute float pezzo; varying vec2 vCm; varying vec4 vBd; varying vec2 vOm; varying float vPz;\n`;
 const FRAG = `varying vec2 vCm; varying vec4 vBd; varying vec2 vOm; varying float vPz;
 uniform sampler2D uTrama, uDav, uDie, uEti; uniform vec2 uHa; uniform vec4 uArea; uniform vec3 uCol2, uEtiCol; uniform vec4 uEtiR; uniform float uTinta, uStampa, uHaEti;
 float rumore(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); vec4 h=fract(sin(vec4(dot(i,vec2(12.9,78.2)),dot(i+vec2(1,0),vec2(12.9,78.2)),dot(i+vec2(0,1),vec2(12.9,78.2)),dot(i+vec2(1,1),vec2(12.9,78.2))))*43758.5); return mix(mix(h.x,h.y,f.x),mix(h.z,h.w,f.x),f.y); }
@@ -57,9 +56,9 @@ vec4 stampaA(vec2 vCm){
   c.a *= in_*corpo*mix(uHa.x,uHa.y,die); return c; }\nvec4 stampa(){ return stampaA(vCm); }\n`;
 
 export async function creaMotore(canvas, { base = '/tees/maglia/', etichetta = '/tees/neck-label.png' } = {}) {
-  const F = await caricaForma(base), { K, NC } = F, tocco = matchMedia('(pointer: coarse)').matches;
+  const tocco = matchMedia('(pointer: coarse)').matches, F = await caricaForma(base, tocco ? 8 : 12), { K, KG, NC } = F;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:true, powerPreference:'high-performance' });
-  renderer.setClearColor(0, 0); renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.setClearColor(0, 0); renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
   const ANI = Math.min(8, renderer.capabilities.getMaxAnisotropy()), scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(26, 1, .05, 20);
 
   /* luci: chiaroscuro. Chiave alta a sinistra, poco riempimento, controluce del colore dell'aura */
@@ -68,7 +67,7 @@ export async function creaMotore(canvas, { base = '/tees/maglia/', etichetta = '
     box(-4, 4, 4, 4, 4, '#fff1dc', 9); box(5, 1, 1.5, 1.2, 6, '#fffaf2', 7); box(0, 6, -2, 6, 2, '#ffffff', 3); box(0, -5, 3, 6, 3, '#c4a35a', .8);
     const p = new THREE.PMREMGenerator(renderer); scene.environment = p.fromScene(s, .03).texture; p.dispose(); }
   const chiave = new THREE.DirectionalLight(0xfffdf9, 2.35); chiave.position.set(-1.9, 1.3, 1.35); chiave.castShadow = true;
-  chiave.shadow.mapSize.setScalar(tocco ? 1024 : 2048); chiave.shadow.bias = -.0004; chiave.shadow.normalBias = .006; chiave.shadow.radius = 4; chiave.target.position.set(0, -.35, 0);
+  chiave.shadow.mapSize.setScalar(1024); chiave.shadow.bias = -.0004; chiave.shadow.normalBias = .006; chiave.shadow.radius = 4; chiave.target.position.set(0, -.35, 0);
   const luceOmbra = (w) => { const c = chiave.shadow.camera; if (c.right === w) return; c.left = -w; c.right = w; c.top = .75; c.bottom = -.75; c.near = .5; c.far = 5.5; c.updateProjectionMatrix(); }; luceOmbra(.62);
   const aura1 = new THREE.DirectionalLight(0xC4A35A, 5.5); aura1.position.set(1.6, .5, -1.5); const aura2 = new THREE.DirectionalLight(0xC4A35A, 4); aura2.position.set(-1.7, -.1, -1.3);
   const riemp = new THREE.DirectionalLight(0xF1F2F5, .32); riemp.position.set(.5, .1, 2.4); scene.add(chiave, chiave.target, aura1, aura2, riemp);
@@ -78,21 +77,16 @@ export async function creaMotore(canvas, { base = '/tees/maglia/', etichetta = '
   const TR = trama(); TR.anisotropy = ANI; const vuota = new THREE.DataTexture(new Uint8Array(4), 1, 1); vuota.needsUpdate = true;
   const st = F.info.stampa, comuni = { uTrama:{ value:TR }, uArea:{ value:new THREE.Vector4(st.w, st.h, st.front, st.back) }, uEti:{ value:vuota }, uHaEti:{ value:0 }, uEtiR:{ value:new THREE.Vector4(5, 1, 4.75, 0) } };
   new THREE.TextureLoader().load(etichetta, (t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = ANI; comuni.uEti.value = t; comuni.uHaEti.value = 1; comuni.uEtiR.value.y = 5 * t.image.height / t.image.width; });
-  const cotone = (T, pellicola, dentro) => {
-    const m = new THREE.MeshPhysicalMaterial(pellicola !== false ? { color:0xffffff, roughness:.6, clearcoat:.25, clearcoatRoughness:.4, transparent:true, depthWrite:false, side:THREE.FrontSide, envMapIntensity:.7 }
-      : { color:0xffffff, roughness:.94, sheen:.6, sheenRoughness:.5, sheenColor:new THREE.Color(0x6b655c), side:dentro ? THREE.BackSide : THREE.FrontSide, envMapIntensity:.5 });
-    m.customProgramCacheKey = () => pellicola !== false ? 'pellicola' : dentro ? 'dentro' : 'fuori'; m.shadowSide = THREE.DoubleSide;
+  const cotone = (T, dentro) => {
+    const m = new THREE.MeshPhysicalMaterial({ color:0xffffff, roughness:.94, sheen:.6, sheenRoughness:.5, sheenColor:new THREE.Color(0x6b655c), side:dentro ? THREE.BackSide : THREE.FrontSide, envMapIntensity:.5 });
+    m.customProgramCacheKey = () => dentro ? 'dentro' : 'fuori'; m.shadowSide = THREE.DoubleSide;
     m.onBeforeCompile = (s) => {
       Object.assign(s.uniforms, comuni, T.U);
-      if (pellicola !== false) s.uniforms.uPiano = { value:pellicola };
-      s.vertexShader = VERT + (pellicola !== false ? 'uniform float uPiano;\n' : '') + s.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>\nvCm=cm; vBd=bordo*vec4(8.,128.,2.,8.); vOm=ombra; vPz=pezzo;`)
-        .replace('#include <project_vertex>', pellicola !== false ? `transformed.z += (pezzo<.5?1.:-1.)*uAlza*(1.+uPiano); transformed += objectNormal*.0012;\n#include <project_vertex>` : dentro ? `#include <project_vertex>
+      s.vertexShader = VERT + s.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>\nvCm=cm; vBd=bordo*vec4(8.,128.,2.,8.); vOm=ombra; vPz=pezzo;`)
+        .replace('#include <project_vertex>', dentro ? `#include <project_vertex>
 { vec4 z4 = projectionMatrix*(mvPosition-vec4(0.,0.,.06,0.)); gl_Position.z = z4.z/z4.w*gl_Position.w; }` : '#include <project_vertex>');   // l'interno sta sempre 6 cm più in là: nei movimenti forti un lato non buca l'altro
-      let f = FRAG + (dentro ? '#define FUORI false\n' : '#define FUORI true\n') + (pellicola !== false ? 'uniform float uPiano;\n' : 'uniform float uAlza;\n') + s.fragmentShader;
-      if (pellicola !== false) f = f.replace('#include <map_fragment>', `vec4 pc=stampa(); vec3 k=1.-pc.rgb; vec3 t=vec3(.95); float ink=1.;                       // quattro lastre: bianco, giallo, magenta, ciano
-        if (uPiano>.5 && uPiano<1.5) { t=vec3(1.,.80,.02); ink=smoothstep(.08,.85,k.b); } else if (uPiano>1.5 && uPiano<2.5) { t=vec3(.93,.05,.42); ink=smoothstep(.08,.85,k.g); } else if (uPiano>2.5) { t=vec3(.02,.55,.86); ink=smoothstep(.08,.85,k.r); }
-        if (pc.a*ink<.02) discard; diffuseColor=vec4(t, pc.a*ink*(uPiano<.5?.92:.86));`);
-      else f = f.replace('#include <map_fragment>', `
+      let f = FRAG + (dentro ? '#define FUORI false\n' : '#define FUORI true\n') + s.fragmentShader;
+      f = f.replace('#include <map_fragment>', `
         float fuori = FUORI?1.:0.; vec4 tr = texture2D(uTrama, vCm*1.45); float macro = 1.-smoothstep(.012,.06,fwidth(vCm.x)+fwidth(vCm.y));
         float onda = (rumore(vCm*.55+vPz*9.)-.5)*3.2+(rumore(vCm*2.1)-.5)*.9; vec3 stoffa = mix(diffuse, uCol2, smoothstep(uTinta+.9,uTinta-.9, (vPz>1.5?vCm.y*1.6+4.:vCm.y)+onda));
         stoffa *= mix(1., mix(.66,1.12,tr.b), .16+.84*macro) * (.985+.03*rumore(vCm*vec2(7.,3.)));
@@ -104,7 +98,6 @@ export async function creaMotore(canvas, { base = '/tees/maglia/', etichetta = '
         float filo = (riga(d,1.95,.035)+riga(d,2.35,.035))*orl + (riga(d,2.28,.035))*col; stoffa *= 1.-.34*riga(d,2.04,.05)*col - .30*(riga(d,2.15,.26))*orl*.35; stoffa = mix(stoffa, stoffa*1.32+.02, clamp(filo*punto,0.,1.)*.75);
         stoffa *= 1.-.42*riga(vBd.w,0.,.07);
         vec4 pc = stampa(); pc.a *= fuori*uStampa; float grana = mix(1., mix(.86,1.05,tr.b), .2+.8*macro); stoffa = mix(stoffa, pc.rgb*grana, pc.a);
-        { vec2 v0=vCm; vec4 om_=stampaA(vCm+vec2(vPz<.5?-1.:1.,-.75)*uAlza*62.); stoffa *= 1.-.5*om_.a*fuori*(1.-uStampa); }   // ombra delle lastre sul cotone
         // logo JAYL stampato dentro il collo, dietro
         vec2 e = vec2(vCm.x/uEtiR.x+.5, 1.-(vCm.y-uEtiR.z)/uEtiR.y); vec4 lc = texture2D(uEti, clamp(e,0.,1.)); float ink = (1.-max(max(lc.r,lc.g),lc.b))*lc.a*step(0.,e.x)*step(e.x,1.)*step(0.,e.y)*step(e.y,1.)*(1.-fuori)*uHaEti*step(.5,vPz)*step(vPz,1.5);
         stoffa = mix(stoffa, uEtiCol, ink*.95); diffuseColor.rgb = stoffa;`)
@@ -125,8 +118,8 @@ export async function creaMotore(canvas, { base = '/tees/maglia/', etichetta = '
   const maglie = [], v1 = new THREE.Vector3(), v2 = new THREE.Vector3(), qz = new THREE.Quaternion(), qx = new THREE.Quaternion(), qy = new THREE.Quaternion(), qi = new THREE.Quaternion(), AX = [new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1)];
   class Maglia {
     constructor() {
-      this.U = { uDav:{ value:vuota }, uDie:{ value:vuota }, uHa:{ value:new THREE.Vector2() }, uCol2:{ value:new THREE.Color() }, uTinta:{ value:-20 }, uStampa:{ value:1 }, uAlza:{ value:0 }, uEtiCol:{ value:new THREE.Color(0x161616) } };
-      this.g = new THREE.Group(); this.corpo = new THREE.Mesh(F.geo, this.mat = cotone(this, false)); this.int = new THREE.Mesh(F.geo, this.matI = cotone(this, false, true)); this.int.morphTargetInfluences = this.corpo.morphTargetInfluences; this.int.receiveShadow = true; this.matI.color = this.mat.color; this.film = [];
+      this.U = { uDav:{ value:vuota }, uDie:{ value:vuota }, uHa:{ value:new THREE.Vector2() }, uCol2:{ value:new THREE.Color() }, uTinta:{ value:-20 }, uStampa:{ value:1 }, uEtiCol:{ value:new THREE.Color(0x161616) } };
+      this.g = new THREE.Group(); this.corpo = new THREE.Mesh(F.geo, this.mat = cotone(this)); this.int = new THREE.Mesh(F.geo, this.matI = cotone(this, true)); this.int.morphTargetInfluences = this.corpo.morphTargetInfluences; this.int.receiveShadow = true; this.matI.color = this.mat.color;
       this.gr = new THREE.Mesh(F.gruccia, lacca); this.ga = new THREE.Mesh(gancio, oro);
       for (const m of [this.corpo, this.gr]) { m.castShadow = m.receiveShadow = true; } for (const m of [this.corpo, this.int, this.gr, this.ga]) { m.position.y = -PY; m.frustumCulled = false; this.g.add(m); }
       this.pos = new THREE.Vector3(); this.yaw = 0; this.vento = 1; this.fase = Math.random() * 50; this.azzera(); scene.add(this.g); maglie.push(this);
@@ -141,7 +134,6 @@ export async function creaMotore(canvas, { base = '/tees/maglia/', etichetta = '
     /** una maglia ha una stampa sola: davanti o dietro. L'altro lato è liscio */
     stampa(l, tex) { this._l = l; this.stampe(l === 'front' ? tex : null, l === 'back' ? tex : null); }
     lato(l) { this._l = l; this.U.uHa.value.set(l === 'front' && this.U.uDav.value !== vuota ? 1 : 0, l === 'back' && this.U.uDie.value !== vuota ? 1 : 0); }   // o davanti o dietro, mai tutti e due
-    alza(m) { this.U.uAlza.value = m; if (m > .0004 && !this.film.length) for (let i = 0; i < 4; i++) { const f = new THREE.Mesh(F.geo, cotone(this, i)); f.morphTargetInfluences = this.corpo.morphTargetInfluences; f.position.y = -PY; f.frustumCulled = false; f.renderOrder = i + 1; this.g.add(f); this.film.push(f); } for (const f of this.film) f.visible = m > .0004; this.U.uStampa.value = 1 - smooth(.0004, .012, m); }
     passo(t) {                                                           // 1/30 s: pendolo della gruccia + tessuto
       const s = this.st || (this.st = { p:this.pos.clone(), v:new THREE.Vector3(), y:this.yaw, w:0, vr:0 }), lim = (x, m) => clamp(x, -m, m);
       v1.copy(this.pos).sub(s.p); if (v1.length() > .7) { s.p.copy(this.pos); s.v.set(0, 0, 0); v1.set(0, 0, 0); }
@@ -159,7 +151,7 @@ export async function creaMotore(canvas, { base = '/tees/maglia/', etichetta = '
     }
     orienta(a) { qz.setFromAxisAngle(AX[2], lerp(this.rol0, this.rol, a)); qx.setFromAxisAngle(AX[0], lerp(this.pit0, this.pit, a)); qy.setFromAxisAngle(AX[1], this.yaw); this.g.quaternion.copy(qz).multiply(qx).multiply(qy); }
     mostra(a, dt) {
-      this.g.position.copy(this.pos); this.orienta(a); const m = this.corpo.morphTargetInfluences; for (let k = 0; k < K; k++) m[k] = lerp(this.q0[k], this.q[k], a);
+      this.g.position.copy(this.pos); this.orienta(a); const m = this.corpo.morphTargetInfluences; for (let k = 0; k < KG; k++) m[k] = lerp(this.q0[k], this.q[k], a);
       if (this.tin) { this.tin.t += dt / this.tin.dur; this.U.uTinta.value = lerp(-6, 80, this.tin.t * this.tin.t * (3 - 2 * this.tin.t)); if (this.tin.t >= 1) { this.mat.color.copy(this.U.uCol2.value); this.U.uTinta.value = -20; this.tin = null; } }
     }
     /** spinge il tessuto nel punto (spazio della gruccia) di `amp` metri lungo dir */
@@ -179,7 +171,7 @@ export async function creaMotore(canvas, { base = '/tees/maglia/', etichetta = '
   const CM = F.geo.attributes.cm.array, punto = (x, y, pz) => { let b = 0, bd = 1e9; for (let i = 0; i < PZ.length; i++) { if (PZ[i] !== pz) continue; const e = (CM[i * 2] - x) ** 2 + (CM[i * 2 + 1] - y) ** 2; if (e < bd) { bd = e; b = i; } } return new THREE.Vector3(P0[b * 3], P0[b * 3 + 1] - PY, P0[b * 3 + 2]); };
 
   /* ── camera e ciclo ── */
-  const cam = { x:0, y:-.42, z:0, dist:2.6, yaw:0, pit:0, ox:0, oy:0 }; let W = 1, H = 1, dpr = Math.min(devicePixelRatio || 1, 2), sporco = true;
+  const cam = { x:0, y:-.42, z:0, dist:2.6, yaw:0, pit:0, ox:0, oy:0 }; let W = 1, H = 1, dpr = Math.min(devicePixelRatio || 1, tocco ? 1.75 : 1.8), sporco = true;
   const ridimensiona = () => { W = canvas.clientWidth || innerWidth; H = canvas.clientHeight || innerHeight; renderer.setPixelRatio(dpr); renderer.setSize(W, H, false); camera.aspect = W / H; sporco = true; };
   new ResizeObserver(ridimensiona).observe(canvas); ridimensiona();
   const tan = Math.tan(camera.fov * Math.PI / 360);
@@ -193,7 +185,7 @@ export async function creaMotore(canvas, { base = '/tees/maglia/', etichetta = '
   }
   function giro(ms) {
     requestAnimationFrame(giro); const vero = ms - ult; ult = ms; if (!attivo || document.hidden || fermo) return; quadro(clamp(vero / 1000 || .016, .001, .05));
-    if (vero < 90) media += (vero - media) * .05; if (++conta > 90 && media > 27 && dpr > 1.05) { dpr = Math.max(1, dpr * .8); conta = 0; ridimensiona(); }     // telefoni lenti: meno pixel, stesso movimento
+    if (t > 2.5 && vero < 60) media += (vero - media) * .08; if (++conta > 45 && media > 20 && dpr > 1.05) { dpr = Math.max(1, dpr * .82); conta = 0; media = 16; ridimensiona(); }     // telefoni lenti: meno pixel, stesso movimento
   }
   let fermo = false, pari = false;
   function quadro(dt) {
@@ -205,7 +197,8 @@ export async function creaMotore(canvas, { base = '/tees/maglia/', etichetta = '
   const BI = new THREE.Color(0xfff3e0); requestAnimationFrame(giro);
 
   /* stampe: si caricano una volta sola */
-  const cache = new Map(), carica = (url) => { if (!url) return Promise.resolve(null); if (!cache.has(url)) cache.set(url, new Promise((ok, ko) => { const i = new Image(); i.onload = async () => { try { await Promise.race([i.decode(), new Promise((r) => setTimeout(r, 500))]); } catch { /* ok */ } const x = new THREE.Texture(i); x.colorSpace = THREE.SRGBColorSpace; x.anisotropy = ANI; x.generateMipmaps = true; x.minFilter = THREE.LinearMipmapLinearFilter; x.needsUpdate = true; renderer.initTexture(x); ok(x); }; i.onerror = ko; i.src = url; })); return cache.get(url); };
+  let coda = Promise.resolve(); const turno = () => coda = coda.then(() => new Promise((r) => { const t = setTimeout(r, 60); requestAnimationFrame(() => { clearTimeout(t); setTimeout(r); }); }));     // mai due stampe nello stesso fotogramma: erano gli scatti
+  const cache = new Map(), carica = (url) => { if (!url) return Promise.resolve(null); if (!cache.has(url)) cache.set(url, new Promise((ok, ko) => { const i = new Image(); i.onload = async () => { try { await Promise.race([i.decode(), new Promise((r) => setTimeout(r, 500))]); } catch { /* ok */ } const x = new THREE.Texture(i); x.colorSpace = THREE.SRGBColorSpace; x.anisotropy = ANI; x.generateMipmaps = true; x.minFilter = THREE.LinearMipmapLinearFilter; x.needsUpdate = true; await turno(); renderer.initTexture(x); ok(x); }; i.onerror = ko; i.src = url; })); return cache.get(url); };
   const scarica = (url) => { const p = cache.get(url); if (!p) return; cache.delete(url); p.then((x) => x.dispose()).catch(() => {}); };
   const proietta = (x, y, z) => { v1.set(x, y, z).project(camera); return { x:(v1.x + 1) / 2 * W, y:(1 - v1.y) / 2 * H }; };
   return { THREE, scene, camera, renderer, cam, oro, Maglia:() => new Maglia(), maglie, carica, scarica, tocca, punto, distanza, mPerPx, proietta, luceOmbra, PY, area:st, forzaAura:(k) => { aura1.intensity = 5.5 * k; aura2.intensity = 4 * k; }, ogni:(f) => ogni.push(f), aura:(h, subito) => { aura.set(h); if (subito) auraV.set(h); }, attivo:(v) => { attivo = v; }, get W() { return W; }, get H() { return H; }, /** solo per le prove: avanza di `s` secondi a passo fisso, anche se la scheda è in secondo piano */ avanti:(s, dopo) => { fermo = true; for (let i = 0; i < s * 60; i++) { dopo?.(1 / 60); quadro(1 / 60); } }, libera:() => { fermo = false; }, stato:() => ({ ms:+media.toFixed(1), dpr:+dpr.toFixed(2) }) };
