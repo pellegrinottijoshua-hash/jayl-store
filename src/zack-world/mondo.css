@@ -45,21 +45,37 @@ html.zv-html body { background: #FDEDD6; }
 .zv #gag .b:hover { color: var(--nero); }
 .zv #gag .b[aria-pressed="true"] { color: var(--nero); font-weight: 800; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 
-/* I capi: su computer sono stesi al filo nel mondo 3D e qui c'e' solo il cartellino; su telefono sono foto nella pagina */
+/* I capi stanno nel mondo 3D (negozio.js), qui c'e' il cartellino. Taglie e bottone solo per quello scelto */
 .zv .capi { position: absolute; inset: 0; pointer-events: none; }
-.zv .capo { position: absolute; left: 0; top: 0; transform: translate(-50%, 0); text-align: center; color: var(--nero); text-decoration: none; white-space: nowrap; padding: 6px 10px; pointer-events: auto; }
-.zv .capo img { display: none; }
-.zv .capo b { display: block; font-weight: 800; font-size: clamp(17px, 1.6vw, 23px); line-height: 1.3; letter-spacing: -.01em; }
-.zv .capo > span { display: block; font-weight: 600; font-size: 16px; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.zv .capo { position: absolute; left: 0; top: 0; text-align: center; white-space: nowrap; padding: 4px 6px; pointer-events: auto; }
+.zv .capo a { display: block; color: var(--nero); text-decoration: none; font-weight: 800; font-size: clamp(18px, 1.6vw, 23px); line-height: 1.3; letter-spacing: -.01em; }
+.zv .capo a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.zv .capo .prezzo { display: block; font-weight: 600; font-size: 16px; line-height: 1.3; font-variant-numeric: tabular-nums; }
 .zv .capo .line-through { opacity: .62; margin-left: 4px; }
-.zv .capo::after { content: "Take it"; display: block; width: max-content; margin: 8px auto 0; background: var(--nero); color: var(--panna); font-weight: 700; font-size: 15px; line-height: 1.3; padding: 11px 18px; border-radius: 999px; transition: background .15s, color .15s; }
-.zv .capo:hover::after { background: var(--oro); color: var(--nero); }
+.zv .taglie { display: flex; justify-content: center; margin-top: 2px; }
+.zv .taglie button { position: relative; min-width: 30px; height: 44px; padding: 0 5px; border: 0; background: none; color: rgba(17, 17, 17, .66); font: 600 14px Montserrat, sans-serif; cursor: pointer; touch-action: manipulation; }
+.zv .taglie button:hover { color: var(--nero); }
+.zv .taglie button[aria-pressed="true"] { color: var(--nero); font-weight: 800; }
+.zv .taglie button[aria-pressed="true"]::after { content: ""; position: absolute; left: 6px; right: 6px; bottom: 9px; height: 2px; border-radius: 1px; background: var(--nero); }
+.zv .capo .taglie, .zv .capo .prendi { opacity: 0; transition: opacity .16s, background .15s, color .15s, transform .12s; }
+.zv .capo.scelto .taglie, .zv .capo.scelto .prendi, .zv .capo:focus-within .taglie, .zv .capo:focus-within .prendi { opacity: 1; }
 
 .zv #carta { position: absolute; left: clamp(20px, 4vw, 64px); top: clamp(84px, 14vh, 136px); display: flex; align-items: center; gap: 18px; }
 .zv #carta svg { width: clamp(84px, 11vw, 150px); height: auto; display: block; }
 .zv #carta div:last-child { font-weight: 700; font-size: 17px; line-height: 1.35; }
 .zv #voto { position: absolute; z-index: 1; left: 0; right: 0; top: 15vh; text-align: center; font-weight: 900; font-size: min(34vw, 46vh); letter-spacing: -.06em; line-height: .8; font-variant-numeric: tabular-nums; opacity: 0; transform: scale(1.25); transition: opacity .12s, transform .28s cubic-bezier(.2, 1.4, .4, 1); }
 .zv #voto.si { opacity: 1; transform: none; }
+
+/* I giochi: il numero sta dietro a tutto, enorme */
+.zv .conto { position: absolute; z-index: 1; left: 0; right: 0; top: 13vh; text-align: center; font-weight: 900; font-size: min(38vw, 50vh); letter-spacing: -.06em; line-height: .8; font-variant-numeric: tabular-nums; color: #F1D9B4; user-select: none; }
+.zv .conto.colpo { animation: zv-colpo .22s cubic-bezier(.2, 1.4, .4, 1); }
+@keyframes zv-colpo { from { transform: scale(1.09); } }
+.zv .gioco .testo { transition: opacity .15s; }
+.zv .gioco[data-stato="gioco"] .testo { opacity: 0; }
+.zv .gioco[data-stato="gioco"] .via { display: none; }
+.zv .gioco[data-stato="fine"] .testo { opacity: 0; }
+.zv .gioco[data-stato="fine"] .conto { color: var(--nero); }
+.zv .esito:not(:empty) { margin-bottom: 12px; }
 
 .zv .film { position: absolute; left: 44vw; top: 14vh; height: 70vh; aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden; background: var(--nero); }
 .zv .film video { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -88,12 +104,12 @@ html.zv-html body { background: #FDEDD6; }
   .zv #carta { top: 82px; }
   .zv .b { padding: 11px 15px; }
   .zv #voto { top: 20vh; font-size: 42vw; }
-  .zv #negozio { height: auto; min-height: 100svh; padding: 82px 20px 27vh; }
-  .zv #negozio .testo { position: relative; top: 0; right: 0; left: 0; }
-  .zv .capi { position: relative; inset: auto; margin-top: 26px; display: grid; gap: 30px; pointer-events: auto; }
-  .zv .capo { position: static; transform: none; padding: 0; }
-  .zv .capo img { display: block; width: 78%; margin: 0 auto 10px; }
-  .zv .capo b { font-size: 21px; }
+  .zv #negozio { touch-action: pan-y; }
+  .zv #negozio .testo { top: 78px; max-width: none; right: 20px; }
+  .zv #negozio .testo p { max-width: none; margin-top: .4em; font-size: 15px; }
+  .zv #negozio .zv-etsy { display: none; }
+  .zv .capo { will-change: transform; }
+  .zv .taglie button { min-width: 40px; font-size: 15px; }
   .zv .film { left: 50%; transform: translateX(-50%); top: 25.5vh; height: 30vh; }
 }
 @media (prefers-reduced-motion: reduce) { .zv #voto { transition: none; transform: none; } }

@@ -1,6 +1,7 @@
-// balli.js — i 10 balli della tartaruga. Ogni ballo è una funzione del tempo in battute (q): riempie una posa, il corpo la esegue.
+// balli.js — i primi 10 balli della tartaruga (gli altri 24 in balli2.js) e il motore che li esegue. Ogni ballo è una funzione del tempo in battute (q): riempie una posa, il corpo la esegue.
 // Mani: punti nel petto a riposo (x = destra di chi guarda, y negativo = avanti, z = alto), quindi seguono il busto. Piedi: spostamento da fermi { x, a = avanti, h = alto, p = tallone su, y = giro }.
 import { V, ss } from './corpo.js';
+import { BALLI2 } from './balli2.js';
 const PI = Math.PI, sin = Math.sin, cos = Math.cos, abs = Math.abs, mix = (a, b, k) => a + (b - a) * k, st = (x, a, b) => Math.min(b, Math.max(a, x)), fr = (x) => x - Math.floor(x);
 // valori a passi: uno per battuta, ci si arriva in fretta (e = quanta parte della battuta) e si tiene
 const S = (q, A, e = .45) => { const i = Math.floor(q), n = A.length; return mix(A[(i - 1 + n * 99) % n], A[(i + n * 99) % n], ss(0, e, q - i)); };
@@ -22,6 +23,7 @@ export const BALLI = [
   { nome: 'Kazachok', f(q, o) { const i = Math.floor(q) % 2, k = sin(PI * st(fr(q) / .8, 0, 1)), n = i ? 'L' : 'R', m = i ? 'R' : 'L', s = i ? 1 : -1; o.bz = -.27 + .05 * k; o.su = .05 * k; o.B = [-6, 0, 0]; o.C = [2, -4 * s * k, 0]; o.D = [3, 0, 7 * s * k]; o.t = [16 * s * k, 2 - 6 * k, 0]; o[n].a = .36 * k; o[n].h = .15 * k; o[n].p = -26 * k; o[n].x = s * .06 * k; o[m].a = .02; o[m].p = 10 * (1 - k); o.gin = V(0, -1, .1); o.apre = .6; o.hL = V(-.085, -.255, 1.135); o.hR = V(.085, -.292, 1.085); o.pL = V(1, .3, -.7); o.pR = V(-1, .3, -.7); } },
   { nome: 'Shell Shake', f(q, o) { o.yaw = 180; const l = sin(2 * PI * q), lento = sq(PI * q / 4), piu = .55 + .45 * giu(q / 4); o.bx = .055 * l * piu; o.bz = -.10 - .03 * abs(l); o.B = [16, 9 * l * piu, 9 * l * piu]; o.C = [8, -10 * l * piu, -6 * l]; o.D = [0, -3 * l, 0]; o.t = [78 * lento, -14, 0]; o.L.x = .09; o.R.x = -.09; o.gin = V(0, -1, 0); o.apre = .35; o.coda = 26 * l; o.hL = V(.42, -.26 + .02 * l, 1.12 + .06 * l); o.hR = V(-.42, -.26 - .02 * l, 1.12 - .06 * l); o.mL = [0, 55, 0]; o.mR = [0, -55, 0]; } },
   { nome: 'Shell Spin', dura: 12, f(q, o, v, dt) { v.trottola = (v.trottola || 0) + dt * 360 * mix(.35, 1.55, ss(.6, 3.5, q)) * (1 - .8 * ss(10.4, 11.8, q)); o.yaw = 0; o.root = 1; o.spin = v.trottola; const a = S(q, [0, 0, 0, 0, 1, 1, 0, 0], .5) * (v.campo[1] < .3 ? .35 : 1); for (const [n, k] of [['L', 1], ['R', -1]]) { o[n].a = mix(.30, .16, a); o[n].h = mix(.36, .04, a); o[n].x = k * mix(.02, .22, a); o['h' + n] = a > .5 || a > 0 ? V(k * mix(-.085, .50, a), mix(-.27 - (k < 0 ? .035 : 0), -.22, a), mix(1.12, 1.42, a)) : V(k * -.085, -.27 - (k < 0 ? .035 : 0), 1.12); o['p' + n] = V(k, .1, -.6); } o.t = [0, 34, 0]; o.C = [4, 0, 0]; o.D = [6, 0, 0]; o.apre = .5; o.bz = 0; } },
+  ...BALLI2,
 ];
 
 const LR = [['L', 1], ['R', -1]], piede = () => ({ x: 0, a: 0, h: 0, p: 0, y: 0 });

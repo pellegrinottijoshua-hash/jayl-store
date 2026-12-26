@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { Volume2, VolumeX } from 'lucide-react'
 import { products } from '@/data/products'
 import { isZackProduct, ZACK_SOCIAL } from '@/lib/world'
@@ -7,6 +7,8 @@ import { useZackWorld } from '@/lib/zackWorld'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { useThemeStore } from '@/store/themeStore'
 import { useCartStore } from '@/store/cartStore'
+import { bySize } from '@/data/sizeGuides'
+import { putInBag } from '@/lib/zackBag'
 import { stopSong } from '@/lib/zackSong'
 import Money from '@/components/Money'
 import WasPrice from '@/components/WasPrice'
@@ -33,8 +35,13 @@ const CAST = [
   ['formica', 'Ant', 'Here to take things away.'],
   ['falena', 'Moth', 'You are the lamp.'],
 ]
-const DOTS = [['zack', 'Zack'], ['shop', 'Shop'], ...CAST, ['together', 'Together'], ['critic', 'The critic'], ['films', 'Films']]
 const touch = typeof window !== 'undefined' && !!window.matchMedia?.('(pointer: coarse)').matches
+const GAMES = [
+  ['flap', 'Forgot to flap', touch ? 'Tap. He will not do it on his own.' : 'Click or press space. He will not do it on his own.', 'Wake him'],
+  ['run', 'Zack never runs', touch ? 'Things come to him. Swipe to go around. Swipe down to duck.' : 'Things come to him. Arrows to go around, up to hop, down to duck.', 'Go on'],
+  ['sling', 'Not dead', 'Pull him back. Aim at lunch. Let go.', 'Load him'],
+]
+const DOTS = [['zack', 'Zack'], ['shop', 'Shop'], ...CAST, ['together', 'Together'], ...GAMES, ['critic', 'The critic'], ['films', 'Films']]
 
 export default function ZackWorldPage() {
   const root = useRef(null)
@@ -70,6 +77,7 @@ export default function ZackWorldPage() {
         zona: setZone,
         // «Indietro» dalla scheda riporta al filo coi capi, non all'inizio.
         apri: (href) => { go.current('/#shop', { replace: true }); go.current(href) },
+        aggiungi: putInBag,
         occupato: () => useCartStore.getState().isOpen || document.body.style.overflow === 'hidden',
       })))
       .then((w) => {
@@ -125,18 +133,21 @@ export default function ZackWorldPage() {
       <section className="z" data-z="shop" id="negozio">
         <div className="testo su">
           <h2>The shop</h2>
-          <p>Wear the duck. Ships free, worldwide.</p>
+          <p>They all look at you. Ships free, worldwide.</p>
           <EtsyRating className="zv-etsy" />
         </div>
         <div className="capi su">
           {garments.map((p) => (
-            <a key={p.id} className="capo" data-id={p.id} href={`/product/${p.id}`}>
-              <img src={`/zack/vivo/capi/${p.id}.webp`} alt="" loading="lazy" />
-              <b>{NAME[p.id]}</b>
-              <span>
+            <div key={p.id} className="capo" data-id={p.id}>
+              <Link to={`/product/${p.id}`} title="Photos, details, size guide">{NAME[p.id]}</Link>
+              <span className="prezzo">
                 <Money cents={p.price} /> <WasPrice was={p.compareAtPrice} now={p.price} />
               </span>
-            </a>
+              <div className="taglie" role="group" aria-label={`${NAME[p.id]}, size`}>
+                {[...p.sizes].sort(bySize).map((x) => <button key={x.id} type="button" data-t={x.id}>{x.label}</button>)}
+              </div>
+              <button type="button" className="b pieno prendi" aria-label={`Take it: put the ${NAME[p.id]} in the bag`}>Take it</button>
+            </div>
           ))}
         </div>
       </section>
@@ -155,6 +166,14 @@ export default function ZackWorldPage() {
         <div className="testo"><h2>All together</h2><p>It does not go well.</p></div>
         <div className="basso fila su" id="gag" role="group" aria-label="Gags" />
       </section>
+
+      {GAMES.map(([k, name, line, cta]) => (
+        <section key={k} className="z gioco" data-z={k} data-stato="invito" aria-label={`${name}, a game`}>
+          <div className="testo"><h2>{name}</h2><p>{line}</p></div>
+          <div className="conto" aria-hidden="true" />
+          <div className="basso su"><p className="esito" role="status" /><button className="b pieno via" type="button">{cta}</button></div>
+        </section>
+      ))}
 
       <section className="z" data-z="critic">
         <div className="testo" id="invitoC">

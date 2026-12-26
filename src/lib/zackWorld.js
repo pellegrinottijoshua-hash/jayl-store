@@ -24,5 +24,5 @@ export const useZackWorld = create((set) => ({
 // «Characters» resta accesa su tutti e sei.
 export const ZACK_ZONES = [
   ['tartaruga', 'Characters', false, ['tartaruga', 'piccione', 'gabbiano', 'gatto', 'formica', 'falena']],
-  ['together', 'Gags', true, ['together']], ['critic', 'Game', true, ['critic']], ['films', 'Films', true, ['films']],
+  ['together', 'Gags', true, ['together']], ['flap', 'Games', true, ['flap', 'run', 'sling', 'critic']], ['films', 'Films', true, ['films']],
 ]

@@ -128,7 +128,7 @@ function WorldHeader({ count, song, onMenu, onCart }) {
       className={cn(link, at.includes(zone) ? 'border-current' : 'border-transparent', cls)}>{label}</button>
   )
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 font-sans" style={{ color: Z.black, background: '#FDEDD6' }}>
+    <header className="fixed top-0 left-0 right-0 z-50 font-sans pointer-events-none [&_a]:pointer-events-auto [&_button]:pointer-events-auto" style={{ color: Z.black, filter: 'drop-shadow(0 0 2px #FDEDD6) drop-shadow(0 0 3px #FDEDD6)' }}>
       <div className="flex items-center justify-between px-3 sm:px-8 h-14">
         <div className="flex items-center gap-2 sm:gap-5">
           <button onClick={onMenu} aria-label="Open menu" className="p-2.5 transition-opacity hover:opacity-60"><Menu size={21} strokeWidth={2.2} /></button>
