@@ -121,3 +121,4 @@
   .zs-bag header { padding-left: 20px; } .zs-bag .dentro { padding: 4px 20px 20px; } .zs-bag footer { padding-left: 20px; padding-right: 20px; }
 }
 @media (prefers-reduced-motion: reduce) { .zs *, .zs { animation: none !important; transition-duration: .01s !important; } }
+@media (max-width: 359px) { .zs-bag ul > li { grid-template-columns: 84px 1fr; column-gap: 12px; } .zs-bag .foto img { width: 84px; height: 96px; } .zs-bag li .riga { gap: 4px; } .zs-bag .quanti span { min-width: 18px; } .zs-bag .quanti button { width: 40px; } }

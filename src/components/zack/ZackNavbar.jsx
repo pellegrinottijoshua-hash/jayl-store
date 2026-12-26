@@ -133,15 +133,15 @@ function WorldHeader({ world, count, song, onMenu, onCart }) {
   )
   return (
     <header className="fixed top-0 left-0 right-0 z-50 font-sans pointer-events-none [&_a]:pointer-events-auto [&_button]:pointer-events-auto" style={world ? { color: Z.black, filter: 'drop-shadow(0 0 2px #FDEDD6) drop-shadow(0 0 3px #FDEDD6)' } : { color: Z.black, background: '#FDEDD6' }}>
-      <div className="flex items-center justify-between px-3 sm:px-8 h-14">
-        <div className="flex items-center gap-2 sm:gap-5">
+      <div className="flex items-center justify-between px-1.5 min-[360px]:px-3 sm:px-8 h-14">
+        <div className="flex items-center gap-0.5 min-[360px]:gap-2 sm:gap-5">
           <button onClick={onMenu} aria-label="Open menu" className="p-2.5 transition-opacity hover:opacity-60"><Menu size={21} strokeWidth={2.2} /></button>
           {to('zack', 'Zack', 'font-black')}
         </div>
-        <nav aria-label="Main" className="flex items-center gap-3 sm:gap-7">
+        <nav aria-label="Main" className="flex items-center gap-1.5 min-[360px]:gap-3 sm:gap-7">
           {ZACK_ZONES.map(([z, label, wide, at]) => to(z, label, wide && 'hidden sm:block', at))}
           <button type="button" onClick={() => goTo?.('shop')} aria-current={zone === 'shop' || undefined}
-            className="font-bold text-[14px] sm:text-[15px] rounded-full px-5 h-10 transition-colors text-[#FDEDD6] bg-[#111111] hover:bg-[#C4A35A] hover:text-[#111111]">Shop</button>
+            className="font-bold text-[14px] sm:text-[15px] rounded-full px-3.5 min-[360px]:px-5 h-10 transition-colors text-[#FDEDD6] bg-[#111111] hover:bg-[#C4A35A] hover:text-[#111111]">Shop</button>
           <button type="button" onClick={toggleSong} aria-pressed={song} className="hidden sm:block p-2.5 transition-opacity hover:opacity-60"
             aria-label={song ? 'Stop the Zack the Duck theme song' : 'Play the Zack the Duck theme song'}>
             {song ? <X size={18} strokeWidth={2.2} /> : <Music2 size={18} strokeWidth={2.2} />}

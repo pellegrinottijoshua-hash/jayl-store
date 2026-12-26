@@ -79,7 +79,7 @@ export class Tartaruga extends Attore {
     else this.fa0(dt);
     // la posa di prima si scioglie nella nuova
     const c = this.c, k = this.da ? ss(0, this.mossa === 9 && this.stato === 'balla' ? .75 : .42, this.T - this.mixT) : 1; if (k < 1) for (const n in c.ossa) { const a = this.da[n], o = c.ossa[n]; if (a) { o.quaternion.copy(a.q.clone().slerp(o.quaternion, k)); o.position.lerpVectors(a.p, o.position, k); } } else this.da = null;
-    const u = this.ultima = {}; for (const n in c.ossa) u[n] = { q: c.ossa[n].quaternion.clone(), p: c.ossa[n].position.clone() };
+    c.gomiti(); const u = this.ultima = {}; for (const n in c.ossa) u[n] = { q: c.ossa[n].quaternion.clone(), p: c.ossa[n].position.clone() };
   }
   fa0(dt) {
     const c = this.c, bpm = this.bpm, b = this.T * bpm / 60, s = this.s, P = this.stato === 'cammina'; this.cammina(dt, .62, 1.1, .30, 1.5);

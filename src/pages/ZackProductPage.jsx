@@ -57,17 +57,17 @@ export default function ZackProductPage({ product }) {
   const [alive, setAlive] = useState(false)
   useEffect(() => {
     let off = false
-    import('@/zack-world/capo.js').then(({ appendi }) => {
+    import('@/zack-world/capo.js').then(async ({ appendi, forma }) => {
+      const shape = await forma(kind)
       if (off) return
-      garment.current = appendi(stage.current, canvas.current, kind)
-      garment.current.taglia(size); garment.current.lato(side)
+      garment.current = appendi(stage.current, canvas.current, shape)
       if (import.meta.env.DEV) window.capo = garment.current
       setAlive(true)
     }).catch(() => {}) // senza WebGL resta la foto
-    return () => { off = true; garment.current?.butta(); garment.current = null }
-  }, [kind]) // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => { garment.current?.taglia(size) }, [size])
-  useEffect(() => { garment.current?.lato(side) }, [side])
+    return () => { off = true; garment.current?.butta(); garment.current = null; setAlive(false) }
+  }, [kind])
+  useEffect(() => { garment.current?.taglia(size) }, [size, alive])
+  useEffect(() => { garment.current?.lato(side) }, [side, alive])
 
   useEffect(() => { setPageTheme?.('light') }, [setPageTheme])
 
