@@ -10,7 +10,7 @@ import { originalImage } from '@/lib/optimizedImage'
 import { getDrop, basePriceFor, bundleDiscount } from '../../api/_lib/drop.js'
 import { useCurrencyStore, SYMBOL } from '@/store/currencyStore'
 import { amountOnly } from '@/lib/money'
-import { SITE, SHOP_HOME } from '@/lib/world'
+import { SITE, SHOP_HOME, ZACK, worldFor, isZackProduct } from '@/lib/world'
 
 const stripePromise = import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY
   ? loadStripe(import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY)
@@ -26,6 +26,14 @@ const CARD_ELEMENT_OPTIONS = {
       '::placeholder': { color: '#6b6560' },
     },
     invalid: { color: '#e05c5c', iconColor: '#e05c5c' },
+  },
+}
+
+// La cassa di Zack e' panna: testo nero, 16px cosi' iOS non ingrandisce.
+const CARD_ON_CREAM = {
+  style: {
+    base: { color: '#111111', fontFamily: 'Montserrat, system-ui, sans-serif', fontSize: '16px', fontWeight: '500', fontSmoothing: 'antialiased', '::placeholder': { color: '#625848' } },
+    invalid: { color: '#a3271a', iconColor: '#a3271a' },
   },
 }
 
@@ -716,7 +724,7 @@ function CheckoutForm() {
                     Card details
                   </label>
                   <div className="input-field py-3">
-                    <CardElement options={CARD_ELEMENT_OPTIONS} />
+                    <CardElement options={worldFor('/checkout') === ZACK ? CARD_ON_CREAM : CARD_ELEMENT_OPTIONS} />
                   </div>
                 </div>
               </div>
@@ -776,9 +784,9 @@ function CheckoutForm() {
                   <div className="relative">
                     <div className="w-14 h-14 bg-surface-2 overflow-hidden flex-shrink-0">
                       <img
-                        src={item.product.image}
+                        src={isZackProduct(item.product) ? (item.print === 'back' ? '/zack/vivo/capi/hoodie-dietro-stampa.webp' : `/zack/vivo/capi/${item.product.id}.webp`) : item.product.image}
                         alt={item.product.name}
-                        className="w-full h-full object-cover"
+                        className={cn('w-full h-full', isZackProduct(item.product) ? 'object-contain p-1' : 'object-cover')}
                       />
                     </div>
                     <span className="absolute -top-1.5 -right-1.5 w-4 h-4 bg-surface-3 text-text-primary text-2xs font-bold rounded-full flex items-center justify-center">
@@ -793,6 +801,7 @@ function CheckoutForm() {
                       {item.size && item.product.sizes?.find((s) => s.id === item.size)?.label}
                       {item.frame && item.frame !== 'none' && ` · ${item.frame} frame`}
                       {item.color && ` · ${item.color}`}
+                      {item.print && ` · ${item.print} print`}
                     </p>
                   </div>
                   <span className="text-sm font-semibold text-text-primary flex-shrink-0">

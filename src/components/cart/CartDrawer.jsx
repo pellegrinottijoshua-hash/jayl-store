@@ -5,35 +5,24 @@ import { X, Plus, Minus, ShoppingBag, ArrowRight } from 'lucide-react'
 import { useCartStore } from '@/store/cartStore'
 import { slugToTitle } from '@/lib/utils'
 import { cn } from '@/lib/utils'
-import { getDrop, basePriceFor, bundleDiscount } from '../../../api/_lib/drop.js'
+import { livePriceFor } from '@/lib/cartPrice'
+import { getDrop, bundleDiscount } from '../../../api/_lib/drop.js'
 import Money from '@/components/Money'
-
-// cartStore persists the whole product object at add-to-cart time, so a tee
-// added before a drop opens (or before the admin edits src/data/drop.js)
-// still carries whatever price was live back then. Re-resolve it against the
-// CURRENT drop config on every render instead of trusting item.unitPrice —
-// the persisted cart is a snapshot, not a price quote. Never write the result
-// back into the store.
-function livePriceFor(item, cfg) {
-  const sizeObj  = item.product.sizes?.find((s) => s.id === item.size)
-  const frameObj = item.product.frames?.find((f) => f.id === item.frame)
-  return basePriceFor(item.product.id, sizeObj, item.product, cfg) + (frameObj?.price ?? 0)
-}
 
 // Il pezzo appena aggiunto entra nel cassetto scorrendo da destra con un
 // lampo oro, e la quantita' fa un piccolo pop quando cambia: il cassetto si
 // apre sopra l'icona del carrello, quindi e' qui che si vede l'aggiunta.
 // `known`: i pezzi (e le quantita') gia' visti, cosi' al caricamento della
-// pagina il carrello salvato non si anima. Spento nel mondo Zack
-// (withMotion) e con "riduci movimento".
+// pagina il carrello salvato non si anima. Spento con "riduci movimento".
+// Il mondo Zack ha la sua borsa: components/zack/ZackBag.jsx.
 const GOLD_FLASH = 'rgba(196, 163, 90, 0.15)'
 const GOLD_NONE  = 'rgba(196, 163, 90, 0)'
 
-export default function CartDrawer({ withMotion = true }) {
+export default function CartDrawer() {
   const { items, isOpen, closeCart, removeItem, updateQuantity } = useCartStore()
   const drawerRef = useRef(null)
   const reduce = useReducedMotion()
-  const animateItems = withMotion && !reduce
+  const animateItems = !reduce
   const known = useRef(null)
   if (known.current === null) known.current = new Map(items.map((i) => [i.variantKey, i.quantity]))
   useEffect(() => {

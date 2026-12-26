@@ -16,9 +16,9 @@ import EtsyRating from '@/components/EtsyRating'
 import '@/zack-world/mondo.css'
 
 // La home di zacktheduck.com, dall'alto in basso (il 3D: src/zack-world/mondo.js).
-// Zack; il negozio; gli altri sei, uno per schermata e tutti da usare (tasti,
-// frecce, spazio, tocco); poi tutti insieme con le gag; il gatto critico, il
-// primo minigioco; i video; il footer vero (App). Una cosa per schermata.
+// Zack; il negozio; i tre giochi, in una schermata sola; gli altri sei, uno per
+// schermata e tutti da usare (la striscia delle mosse, frecce, spazio, tocco);
+// poi tutti insieme con le gag; i video; il footer vero (App).
 // Nomi, prezzi e link vengono dal catalogo; le foto scontornate dei capi
 // stanno in public/zack/vivo/capi/<id>.webp.
 // Senza WebGL 2, o se qualcosa non si carica, App mostra ZackHomePage.
@@ -41,7 +41,7 @@ const GAMES = [
   ['run', 'Zack never runs', touch ? 'Things come to him. Swipe to go around. Swipe down to duck.' : 'Things come to him. Arrows to go around, up to hop, down to duck.', 'Go on'],
   ['sling', 'Not dead', 'Pull him back. Aim at lunch. Let go.', 'Load him'],
 ]
-const DOTS = [['zack', 'Zack'], ['shop', 'Shop'], ...CAST, ['together', 'Together'], ...GAMES, ['critic', 'The critic'], ['films', 'Films']]
+const DOTS = [['zack', 'Zack'], ['shop', 'Shop'], ['play', 'Play'], ...CAST, ['together', 'Together'], ['films', 'Films']]
 
 export default function ZackWorldPage() {
   const root = useRef(null)
@@ -55,6 +55,8 @@ export default function ZackWorldPage() {
   const [sound, setSound] = useState(false)
   const zone = useZackWorld((s) => s.zone)
   const goTo = useZackWorld((s) => s.goTo)
+  const [game, setGame] = useState(() => (GAMES.some(([k]) => k === start.current) ? start.current : 'flap'))
+  const world = useRef(null)
   const setPageTheme = useThemeStore((s) => s.setPageTheme)
   useEffect(() => { setPageTheme?.('light') }, [setPageTheme])
 
@@ -63,18 +65,19 @@ export default function ZackWorldPage() {
     const html = document.documentElement
     html.classList.add('zv-html')
     // «Indietro» da una scheda: subito al negozio, senza aspettare il 3D.
-    const at = start.current && root.current.querySelector(`[data-z="${CSS.escape(start.current)}"]`)
+    const at = start.current && (root.current.querySelector(`[data-z="${CSS.escape(start.current)}"]`) || (start.current === 'play' && root.current.querySelector('.giochi')))
     if (at) window.scrollTo({ top: at.offsetTop, behavior: 'instant' })
     return () => html.classList.remove('zv-html')
   }, [])
 
   useEffect(() => {
     const { setZone, setGoTo, turnOff } = useZackWorld.getState()
-    let gone = false, world = null
+    let gone = false
     import('@/zack-world/mondo.js')
       .then(({ avvia }) => (gone ? null : avvia(root.current, {
         inizio: start.current,
         zona: setZone,
+        gioco: setGame,
         // «Indietro» dalla scheda riporta al filo coi capi, non all'inizio.
         apri: (href) => { go.current('/#shop', { replace: true }); go.current(href) },
         aggiungi: putInBag,
@@ -83,7 +86,7 @@ export default function ZackWorldPage() {
       .then((w) => {
         if (!w) return
         if (gone) { w.ferma(); return }
-        world = w
+        world.current = w
         if (import.meta.env.DEV) window.prova = w.prova
         setGoTo(w.vaiA)
         setReady(true)
@@ -91,10 +94,14 @@ export default function ZackWorldPage() {
       .catch((err) => { console.error('[zack-world]', err); if (!gone) turnOff() })
     return () => {
       gone = true
-      world?.ferma()
+      world.current?.ferma()
+      world.current = null
       setGoTo(null)
     }
   }, [])
+
+  // Cambia gioco: il mondo rimisura le schermate.
+  useLayoutEffect(() => { world.current?.pianta() }, [game])
 
   // Il video si carica e si muove solo quando si arriva ai film.
   useEffect(() => {
@@ -115,7 +122,7 @@ export default function ZackWorldPage() {
 
   usePageMeta({
     title: 'Zack the Duck — Official Site & Merch',
-    description: 'Zack the Duck: the deadpan duck. Draw with him, play with the other six, face the cat. Tee, hoodie and crewneck. Free worldwide shipping.',
+    description: 'Zack the Duck: the deadpan duck. Draw with him, play with the other six, waste time on three games. Tee, hoodie and crewneck. Free worldwide shipping.',
     image: '/zack/og-zack.jpg',
     url: 'https://zacktheduck.com/',
   })
@@ -139,7 +146,7 @@ export default function ZackWorldPage() {
         <div className="capi su">
           {garments.map((p) => (
             <div key={p.id} className="capo" data-id={p.id}>
-              <Link to={`/product/${p.id}`} title="Photos, details, size guide">{NAME[p.id]}</Link>
+              <Link to={`/product/${p.id}`} title="Photos, details, size guide">{NAME[p.id]}<span>Photos and details</span></Link>
               <span className="prezzo">
                 <Money cents={p.price} /> <WasPrice was={p.compareAtPrice} now={p.price} />
               </span>
@@ -151,6 +158,19 @@ export default function ZackWorldPage() {
           ))}
         </div>
       </section>
+
+      <div className="giochi" id="play">
+        <div className="quale su" role="group" aria-label="Pick a game">
+          {GAMES.map(([k, name]) => <button key={k} type="button" aria-pressed={game === k} onClick={() => setGame(k)}>{name}</button>)}
+        </div>
+        {GAMES.map(([k, name, line, cta]) => (
+          <section key={k} className="z gioco" data-z={k} data-stato="invito" hidden={game !== k} aria-label={`${name}, a game`}>
+            <div className="testo"><h2>{name}</h2><p>{line}</p></div>
+            <div className="conto" aria-hidden="true" />
+            <div className="basso su"><p className="esito" role="status" /><button className="b pieno via" type="button">{cta}</button></div>
+          </section>
+        ))}
+      </div>
 
       {CAST.map(([k, name, line]) => (
         <section key={k} className="z uno" data-z={k} aria-label={`${name}, playable`}>
@@ -164,25 +184,7 @@ export default function ZackWorldPage() {
 
       <section className="z" data-z="together">
         <div className="testo"><h2>All together</h2><p>It does not go well.</p></div>
-        <div className="basso fila su" id="gag" role="group" aria-label="Gags" />
-      </section>
-
-      {GAMES.map(([k, name, line, cta]) => (
-        <section key={k} className="z gioco" data-z={k} data-stato="invito" aria-label={`${name}, a game`}>
-          <div className="testo"><h2>{name}</h2><p>{line}</p></div>
-          <div className="conto" aria-hidden="true" />
-          <div className="basso su"><p className="esito" role="status" /><button className="b pieno via" type="button">{cta}</button></div>
-        </section>
-      ))}
-
-      <section className="z" data-z="critic">
-        <div className="testo" id="invitoC">
-          <h2>The critic</h2>
-          <p>Copy the shape. Zack holds the feather. The cat gives a number. Nobody gets a ten.</p>
-        </div>
-        <div id="voto" aria-hidden="true" />
-        <div id="carta" className="su" hidden><div /><div id="cosa" /></div>
-        <div className="basso su"><p id="dice" role="status" /><button className="b pieno" id="via" type="button">Face him</button></div>
+        <div className="basso su"><div id="gag" role="group" aria-label="Gags" /></div>
       </section>
 
       <section className="z" data-z="films">
@@ -202,7 +204,7 @@ export default function ZackWorldPage() {
 
       <nav className="punti" aria-label="Sections">
         {DOTS.map(([k, name]) => (
-          <button key={k} type="button" onClick={() => goTo?.(k)} aria-label={name} aria-current={zone === k || undefined}><span>{name}</span></button>
+          <button key={k} type="button" onClick={() => goTo?.(k)} aria-label={name} aria-current={(k === 'play' ? GAMES.some(([g]) => g === zone) : zone === k) || undefined}><span>{name}</span></button>
         ))}
       </nav>
     </div>

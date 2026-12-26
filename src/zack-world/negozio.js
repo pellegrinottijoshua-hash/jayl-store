@@ -4,17 +4,17 @@ import * as THREE from 'three';
 import { V } from './corpo.js';
 const st = (x, a, b) => Math.min(b, Math.max(a, x)), PI = Math.PI, ss = (p, q, x) => { x = st((x - p) / (q - p), 0, 1); return x * x * (3 - 2 * x); };
 // misure degli occhi stampati, in frazioni della foto: p pupilla, a e b i due angoli della palpebra, g il fondo dell'occhio
-const OCCHI = {
+export const OCCHI = {
   tee: { w: 711, h: 860, r: .0165, p: [.4031, .7856, .5997, .7856], a: [.2869, .8, .5613, .7869], b: [.4415, .7869, .7159, .8], g: .7289 },
   crewneck: { w: 720, h: 834, r: .0168, p: [.4054, .7564, .6002, .7564], a: [.2903, .771, .5621, .7578], b: [.4434, .7578, .7153, .771], g: .6992 },
   hoodie: { w: 690, h: 860, r: .0155, p: [.4268, .735, .6167, .735], a: [.3145, .7488, .5796, .7363], b: [.4639, .7363, .729, .7488], g: .6806 },
 };
-const TAGLIE = { S: .94, M: 1, L: 1.035, XL: 1.065, '2XL': 1.09, '3XL': 1.115, '4XL': 1.14, '5XL': 1.16 };
-const VERT = `uniform sampler2D uF; uniform float uT, uV, uW, uZ; varying vec2 u; varying vec3 vN;
+export const TAGLIE = { S: .94, M: 1, L: 1.035, XL: 1.065, '2XL': 1.09, '3XL': 1.115, '4XL': 1.14, '5XL': 1.16 };
+export const VERT = `uniform sampler2D uF; uniform float uT, uV, uW, uZ; varying vec2 u; varying vec3 vN;
 float sp(vec2 q) { return texture2D(uF, q).g; }
 void main() { u = uv; vec3 p = position; float g = .5 - p.y, k = sp(uv), e = .02; p.z = uZ * .085 * k + .02 * g * sin(uT * 1.7 + g * 5. + p.x * 3.); vec3 n = normalize(vec3((sp(uv - vec2(e, 0.)) - sp(uv + vec2(e, 0.))) * .9, (sp(uv - vec2(0., e)) - sp(uv + vec2(0., e))) * .9, 1.)); n.z *= uZ;
   p.x += uV * g * g * .5; float a = uW * g * g, c = cos(a), s = sin(a); p.xz = mat2(c, -s, s, c) * p.xz; n.xz = mat2(c, -s, s, c) * n.xz; vN = normalize(mat3(modelMatrix) * n); gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.); }`;
-const FRAG = `uniform sampler2D uM, uF; uniform vec4 uP, uA, uB; uniform vec2 uO; uniform float uL, uR, uG, uK, uZ; varying vec2 u; varying vec3 vN;
+export const FRAG = `uniform sampler2D uM, uF; uniform vec4 uP, uA, uB; uniform vec2 uO; uniform float uL, uR, uG, uK, uZ; varying vec2 u; varying vec3 vN;
 void main() { vec4 t = texture2D(uM, u); float al = clamp((t.a - .5) / max(fwidth(t.a), .02) + .5, 0., 1.); if (al < .02) discard; if (gl_FrontFacing != (uZ > 0.)) { gl_FragColor = vec4(vec3(.055), al); return; } vec3 c = t.rgb; float f = texture2D(uF, u).r;
   if (uZ > 0. && f > .002) { bool s = u.x < .51; vec2 a = s ? uA.xy : uA.zw, b = s ? uB.xy : uB.zw, p = (s ? uP.xy : uP.zw) + uO; vec3 stoffa = texture2D(uM, vec2(u.x, max(a.y, b.y) + .022)).rgb; float d = length((u - p) * vec2(uK, 1.)), q = mix(a.y, b.y, (u.x - a.x) / (b.x - a.x)), y = mix(q, uG - .004, uL); c = mix(c, stoffa, smoothstep(uR + .0016, uR - .0016, d) * step(.5, f)); c = mix(c, stoffa, uL < .01 ? 0. : smoothstep(y - .002, y + .002, u.y) * smoothstep(0., .25, f)); }
   vec3 n = normalize(vN); float l = dot(n, normalize(vec3(-.45, .55, .8))), k = clamp(.38 + .78 * l, .28, 1.5) + pow(max(0., n.x), 3.) * .35; gl_FragColor = vec4(c * k + vec3(.014, .012, .010) * (1. - abs(n.z)), al);

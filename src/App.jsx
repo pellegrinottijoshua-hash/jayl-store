@@ -3,19 +3,21 @@ import { useLayoutEffect, useEffect, useRef, lazy, Suspense } from 'react'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import CartDrawer from '@/components/cart/CartDrawer'
+import ZackBag from '@/components/zack/ZackBag'
 import ZackNavbar from '@/components/zack/ZackNavbar'
 import ZackFooter from '@/components/zack/ZackFooter'
 import ZackHomePage from '@/pages/ZackHomePage'
 import ZackWorldPage from '@/pages/ZackWorldPage'
 import { useZackWorld } from '@/lib/zackWorld'
 import { getProductById } from '@/data/products'
-import { worldFor, ZACK, SITE, crossSiteUrl } from '@/lib/world'
+import { worldFor, ZACK, SITE, crossSiteUrl, isZackProduct } from '@/lib/world'
 // Eager: the pages on the browse-to-buy path. Anything a first-time visitor is
 // likely to hit before deciding, so no chunk waterfall where it hurts.
 import HomePage from '@/pages/HomePage'
 import ArtPage from '@/pages/ArtPage'
 import ObjectsPage from '@/pages/ObjectsPage'
 import ProductPage from '@/pages/ProductPage'
+import ZackProductPage from '@/pages/ZackProductPage'
 import CollectionPage from '@/pages/CollectionPage'
 import CookieBanner from '@/components/CookieBanner'
 import { useThemeStore } from '@/store/themeStore'
@@ -90,6 +92,8 @@ function useSiteThemeAttribute(skip) {
 // si portava dietro colore, taglia e lato scelti sul prodotto precedente.
 function ProductPageFresh() {
   const { id } = useParams()
+  const product = getProductById(id)
+  if (isZackProduct(product)) return <ZackProductPage key={product.id} product={product} />
   return <ProductPage key={id} />
 }
 
@@ -126,6 +130,10 @@ export default function App() {
   const worldOn = useZackWorld((s) => s.on)
   const isWorld = isZack && pathname === '/' && worldOn
 
+  // Tutto il mondo Zack e' panna come la home 3D: scheda, cassa, legali. Nera
+  // resta solo la home classica, quella di chi non ha WebGL.
+  const isOldHome = isZack && pathname === '/' && !worldOn
+
   useGA4PageTracking()
   useSiteThemeAttribute(isAdmin || isZack)
   const mainRef = useRef(null)
@@ -135,13 +143,14 @@ export default function App() {
   useLayoutEffect(() => {
     if (isZack) document.documentElement.setAttribute('data-world', 'zack')
     else document.documentElement.removeAttribute('data-world')
-  }, [isZack])
+    document.documentElement.toggleAttribute('data-panna', isZack && !isOldHome)
+  }, [isZack, isOldHome])
 
   return (
     <>
       <ScrollToTop />
-      {!isAdmin && (isZack ? <ZackNavbar world={isWorld} /> : <Navbar />)}
-      {!isAdmin && <CartDrawer withMotion={!isZack} />}
+      {!isAdmin && (isZack ? <ZackNavbar world={isWorld} old={isOldHome} /> : <Navbar />)}
+      {!isAdmin && (isZack ? <ZackBag /> : <CartDrawer />)}
       {/* Popup email spento (23/11, scelta di Joshua). Il componente resta. */}
 
       <Suspense fallback={null}>

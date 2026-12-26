@@ -61,6 +61,24 @@
     color-scheme: light;
   }
 
+  /* Il mondo Zack: il panna del suo vuoto (#FDEDD6), nero sopra. L'attributo lo mette App.jsx. */
+  :root[data-panna] {
+    --c-off-black:      253 237 214;
+    --c-surface:        253 237 214;
+    --c-surface-2:      247 226 194;
+    --c-surface-3:      243 221 180;
+    --c-border:         221 200 164;
+    --c-border-light:   140 122 92;
+    --c-cream:          17 17 17;
+    --c-cream-muted:    68 62 54;
+    --c-fg:             17 17 17;
+    --c-text-primary:   17 17 17;
+    --c-text-secondary: 74 66 55;
+    --c-text-muted:     98 88 72;
+    color-scheme: light;
+  }
+  :root[data-panna] body { background: #FDEDD6; }
+
   * {
     box-sizing: border-box;
   }
@@ -303,7 +321,7 @@
   /* Light-page force (stays cream regardless of OS dark mode). Not .bg-cream
      under the cream site theme: there cream is the ink of a dark button. */
   @media (prefers-color-scheme: dark) {
-    .bg-paper, :root:not([data-site-theme="cream"]) .bg-cream, [data-theme="light"] {
+    .bg-paper, :root:not([data-site-theme="cream"], [data-panna]) .bg-cream, [data-theme="light"] {
       background-color: var(--jayl-cream) !important;
       color: var(--jayl-black) !important;
     }
@@ -420,3 +438,16 @@ html[data-world="zack"] h1.font-display { text-transform: uppercase; line-height
 @keyframes zk-peek-up { from { transform: translate(-50%, 70%); opacity: 0; } to { transform: translate(-50%, 0); opacity: 1; } }
 @keyframes zk-peek-blink { 0%, 92%, 100% { scale: 1 1; } 95% { scale: 1 0.1; } }
 @media (prefers-reduced-motion: reduce) { .zk-peek { animation: none; } }
+
+/* ── Mondo Zack: le pagine comuni (cassa, conferma, legali) come le sue ──────
+   Niente etichette maiuscole spaziate, tasti a pillola, testi leggibili. */
+:root[data-panna] body { font-weight: 500; }
+:root[data-panna] main .uppercase { text-transform: none; letter-spacing: 0; }
+:root[data-panna] main h3.uppercase { font-size: 24px; font-weight: 900; letter-spacing: -.03em; line-height: 1.1; color: #111111; border: 0; padding-bottom: 0; }
+:root[data-panna] main .text-xs { font-size: 14px; line-height: 1.45; }
+:root[data-panna] main .input-field { background: transparent; border: 2px solid #111111; font-size: 17px; font-weight: 500; }
+:root[data-panna] main .input-field:focus { border-color: #C4A35A; }
+:root[data-panna] main :is(.btn-primary, .btn-ink) { min-height: 54px; border-radius: 999px; background: #111111; color: #FDEDD6; font-size: 17px; font-weight: 700; letter-spacing: 0; text-transform: none; }
+:root[data-panna] main :is(.btn-primary, .btn-ink):hover { background: #C4A35A; color: #111111; }
+:root[data-panna] main .text-success { color: #111111; }
+:root[data-panna] main :is(.bg-paper, .bg-white.min-h-screen) { background-color: #FDEDD6 !important; }

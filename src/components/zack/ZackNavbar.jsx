@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { ShoppingBag, Menu, X, Music2 } from 'lucide-react'
 import { useCartStore } from '@/store/cartStore'
 import { InstagramIcon, TikTokIcon, YouTubeIcon } from '@/components/layout/Navbar'
@@ -117,18 +117,22 @@ function useGoldTurn() {
   return lit
 }
 
-// L'header della home 3D (src/pages/ZackWorldPage.jsx): sul panna, con le
-// tappe del mondo al posto della scritta. Menu e carrello sono quelli di sempre.
-function WorldHeader({ count, song, onMenu, onCart }) {
-  const zone = useZackWorld((s) => s.zone)
-  const goTo = useZackWorld((s) => s.goTo)
+// L'header di Zack, sul panna: nella home 3D (src/pages/ZackWorldPage.jsx) porta
+// alle tappe del mondo, sulle altre pagine torna alla home in quel punto.
+function WorldHeader({ world, count, song, onMenu, onCart }) {
+  const navigate = useNavigate()
+  const { pathname } = useLocation()
+  const here = useZackWorld((s) => s.zone)
+  const walk = useZackWorld((s) => s.goTo)
+  const zone = world ? here : pathname.startsWith('/product/') ? 'shop' : null
+  const goTo = world ? walk : (z) => navigate(z === 'zack' ? '/' : `/#${z}`)
   const link = 'font-bold text-[14px] sm:text-[15px] py-2.5 px-0.5 border-b-[3px] transition-colors'
   const to = (z, label, cls, at = [z]) => (
     <button key={z} type="button" onClick={() => goTo?.(z)} aria-current={at.includes(zone) || undefined}
       className={cn(link, at.includes(zone) ? 'border-current' : 'border-transparent', cls)}>{label}</button>
   )
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 font-sans pointer-events-none [&_a]:pointer-events-auto [&_button]:pointer-events-auto" style={{ color: Z.black, filter: 'drop-shadow(0 0 2px #FDEDD6) drop-shadow(0 0 3px #FDEDD6)' }}>
+    <header className="fixed top-0 left-0 right-0 z-50 font-sans pointer-events-none [&_a]:pointer-events-auto [&_button]:pointer-events-auto" style={world ? { color: Z.black, filter: 'drop-shadow(0 0 2px #FDEDD6) drop-shadow(0 0 3px #FDEDD6)' } : { color: Z.black, background: '#FDEDD6' }}>
       <div className="flex items-center justify-between px-3 sm:px-8 h-14">
         <div className="flex items-center gap-2 sm:gap-5">
           <button onClick={onMenu} aria-label="Open menu" className="p-2.5 transition-opacity hover:opacity-60"><Menu size={21} strokeWidth={2.2} /></button>
@@ -155,7 +159,7 @@ function WorldHeader({ count, song, onMenu, onCart }) {
   )
 }
 
-export default function ZackNavbar({ world = false }) {
+export default function ZackNavbar({ world = false, old = false }) {
   const { items, toggleCart } = useCartStore()
   const lit = useGoldTurn()
   const song = useSongPlaying()
@@ -183,7 +187,7 @@ export default function ZackNavbar({ world = false }) {
 
   return (
     <>
-      {world ? <WorldHeader count={count} song={song} onMenu={() => setOpen(true)} onCart={toggleCart} /> : (
+      {!old ? <WorldHeader world={world} count={count} song={song} onMenu={() => setOpen(true)} onCart={toggleCart} /> : (
       <header className="fixed top-0 left-0 right-0 z-50">
         <div className="w-full h-6 flex items-center justify-center" style={{ background: '#0a0a0a' }}>
           <p className="font-sans font-light text-[9px] uppercase select-none pl-[0.32em]" style={{ letterSpacing: '0.32em', color: Z.gold }}>

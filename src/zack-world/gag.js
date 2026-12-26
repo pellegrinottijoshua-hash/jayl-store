@@ -33,7 +33,7 @@ function* scuola(S, duo) {
 }
 // ---- il museo: lui fa il quadro, gli altri fanno il pubblico
 function* museo(S, chi) {
-  const l = uno([-1, 1]), nome = uno(['monna', 'urlo', 'onda', 'nastro', 'busto', 'girasoli', 'mobile']), D = { x: -l * .46 * S.mx, h: .9, y: -.1, r: S.tel ? .26 : .34 }; soli(S, ...chi); S.disegna(nome, D); yield 2.5; const X = { gatto: .62, piccione: -.95, tartaruga: .15 }; for (const k of chi) S.entra(k, l * X[k] * S.mx, DIETRO[k] - .1, k === 'piccione' ? -l : l);
+  const l = uno([-1, 1]), nome = uno(['cubista', 'cesare', 'poltrona', 'cleopatra', 'danzatore', 'lampada', 'nocciolo', 'violino', 'telefono', 'bici']), D = { x: -l * .46 * S.mx, h: .9, y: -.1, r: S.tel ? .26 : .34 }; soli(S, ...chi); S.disegna(nome, D); yield 2.5; const X = { gatto: .62, piccione: -.95, tartaruga: .15 }; for (const k of chi) S.entra(k, l * X[k] * S.mx, DIETRO[k] - .1, k === 'piccione' ? -l : l);
   yield [() => S.opera()?.stato === 'sta', 14]; const d = S.opera(); if (!d) return; d.dura = 99; const P = V(D.x, .38, D.y); S.guarda(P, ...chi); yield S.arriva(chi[0]); yield .6;
   const g = S.c('gatto'); if (g) { g.gira = -l * 44; g.opera = P; g.bella = Math.random() < .35; g.durata = 2.4; g.meta = null; g.cambia('giudica'); yield 3.2; } if (S.c('tartaruga')) { S.c('tartaruga').ballo(ballo('Vogue'), true); yield 2.6; }
   S.vita.fuoco = 'camera'; S.vita.batti(true, .3); if (S.tel) { yield 1.6; d.dura = d.t + 1; return; }

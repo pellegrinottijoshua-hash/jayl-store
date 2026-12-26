@@ -23,16 +23,26 @@ html.zv-html body { background: #FDEDD6; }
 .zv-etsy a { box-shadow: none; border-radius: 6px; }
 .zv .basso { position: absolute; left: 16px; right: 16px; bottom: calc(2.8vh + env(safe-area-inset-bottom)); text-align: center; font-weight: 600; font-size: 17px; line-height: 1.35; }
 .zv .fila { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-.zv #dice { margin-bottom: 12px; }
 .zv #invito, .zv .frase { transition: opacity .2s; }
 
-/* I tasti di ogni personaggio: gli stessi della tastiera */
-.zv .tasti { display: flex; justify-content: center; margin-top: 4px; min-height: 44px; }
-.zv .tasti button { position: relative; width: 28px; height: 44px; border: 0; padding: 0; background: none; color: rgba(17, 17, 17, .62); font: 600 13px Montserrat, sans-serif; cursor: pointer; touch-action: manipulation; transition: color .12s; }
-.zv .tasti button::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: 9px; height: 2px; border-radius: 1px; background: var(--nero); transform: scaleX(0); transition: transform .18s; }
-.zv .tasti button:hover, .zv .tasti button.qui { color: var(--nero); }
-.zv .tasti button.qui { font-weight: 800; }
-.zv .tasti button.qui::after { transform: none; }
+/* La striscia di quello che sanno fare: una riga di nomi che si scorre */
+.zv .nastro { position: relative; display: flex; align-items: center; width: min(760px, 100%); margin: 2px auto 0; min-height: 44px; }
+.zv .nastro .corre { position: relative; flex: 1; min-width: 0; display: flex; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; cursor: grab; touch-action: pan-x pan-y; }
+.zv .nastro .corre::-webkit-scrollbar { display: none; }
+.zv .nastro .corre:active { cursor: grabbing; }
+.zv .nastro.des .corre { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 56px), transparent); }
+.zv .nastro.sin .corre { -webkit-mask-image: linear-gradient(90deg, transparent, #000 56px); mask-image: linear-gradient(90deg, transparent, #000 56px); }
+.zv .nastro.sin.des .corre { -webkit-mask-image: linear-gradient(90deg, transparent, #000 56px calc(100% - 56px), transparent); mask-image: linear-gradient(90deg, transparent, #000 56px calc(100% - 56px), transparent); }
+.zv .nastro .corre button { position: relative; flex: none; height: 44px; border: 0; padding: 0 11px; background: none; color: rgba(17, 17, 17, .62); font: 600 14px Montserrat, sans-serif; white-space: nowrap; cursor: pointer; user-select: none; touch-action: manipulation; transition: color .12s; }
+.zv .nastro .corre button:first-child { margin-left: auto; }
+.zv .nastro .corre button:last-child { margin-right: auto; }
+.zv .nastro .corre button::after { content: ""; position: absolute; left: 11px; right: 11px; bottom: 8px; height: 2px; border-radius: 1px; background: var(--nero); transform: scaleX(0); transition: transform .18s; }
+.zv .nastro .corre button:hover, .zv .nastro .corre button.qui { color: var(--nero); }
+.zv .nastro .corre button.qui::after { transform: none; }
+.zv .nastro .corre button:focus-visible { outline-offset: -4px; }
+.zv .nastro .freccia { flex: none; width: 36px; height: 44px; display: grid; place-items: center; color: var(--nero); cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .15s; }
+.zv .nastro.sin .freccia:first-child, .zv .nastro.des .freccia:last-child { opacity: .75; pointer-events: auto; }
+.zv .nastro .freccia:hover { opacity: 1; }
 
 .zv .b { display: inline-block; border: 2px solid var(--nero); background: var(--panna); color: var(--nero); font: 700 15px Montserrat, sans-serif; border-radius: 999px; padding: 11px 18px; min-height: 44px; text-decoration: none; cursor: pointer; transition: background .15s, color .15s, transform .12s; touch-action: manipulation; }
 .zv .b:hover { background: var(--panna2); }
@@ -41,15 +51,12 @@ html.zv-html body { background: #FDEDD6; }
 .zv .b.pieno:hover { background: var(--oro); color: var(--nero); border-color: var(--oro); }
 .zv a:focus-visible, .zv button:focus-visible { outline: 3px solid var(--oro); outline-offset: 3px; }
 
-.zv #gag .b { border: 0; background: none; padding: 11px 12px; font-weight: 600; color: rgba(17, 17, 17, .68); }
-.zv #gag .b:hover { color: var(--nero); }
-.zv #gag .b[aria-pressed="true"] { color: var(--nero); font-weight: 800; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
-
 /* I capi stanno nel mondo 3D (negozio.js), qui c'e' il cartellino. Taglie e bottone solo per quello scelto */
 .zv .capi { position: absolute; inset: 0; pointer-events: none; }
 .zv .capo { position: absolute; left: 0; top: 0; text-align: center; white-space: nowrap; padding: 4px 6px; pointer-events: auto; }
 .zv .capo a { display: block; color: var(--nero); text-decoration: none; font-weight: 800; font-size: clamp(18px, 1.6vw, 23px); line-height: 1.3; letter-spacing: -.01em; }
 .zv .capo a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.zv .capo a span { display: block; font-weight: 600; font-size: 14px; line-height: 1.2; letter-spacing: 0; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; padding: 2px 0 5px; }
 .zv .capo .prezzo { display: block; font-weight: 600; font-size: 16px; line-height: 1.3; font-variant-numeric: tabular-nums; }
 .zv .capo .line-through { opacity: .62; margin-left: 4px; }
 .zv .taglie { display: flex; justify-content: center; margin-top: 2px; }
@@ -60,13 +67,16 @@ html.zv-html body { background: #FDEDD6; }
 .zv .capo .taglie, .zv .capo .prendi { opacity: 0; transition: opacity .16s, background .15s, color .15s, transform .12s; }
 .zv .capo.scelto .taglie, .zv .capo.scelto .prendi, .zv .capo:focus-within .taglie, .zv .capo:focus-within .prendi { opacity: 1; }
 
-.zv #carta { position: absolute; left: clamp(20px, 4vw, 64px); top: clamp(84px, 14vh, 136px); display: flex; align-items: center; gap: 18px; }
-.zv #carta svg { width: clamp(84px, 11vw, 150px); height: auto; display: block; }
-.zv #carta div:last-child { font-weight: 700; font-size: 17px; line-height: 1.35; }
-.zv #voto { position: absolute; z-index: 1; left: 0; right: 0; top: 15vh; text-align: center; font-weight: 900; font-size: min(34vw, 46vh); letter-spacing: -.06em; line-height: .8; font-variant-numeric: tabular-nums; opacity: 0; transform: scale(1.25); transition: opacity .12s, transform .28s cubic-bezier(.2, 1.4, .4, 1); }
-.zv #voto.si { opacity: 1; transform: none; }
-
-/* I giochi: il numero sta dietro a tutto, enorme */
+/* I giochi: tre nella stessa schermata, si sceglie in alto */
+.zv .giochi { position: relative; scroll-snap-align: start; }
+.zv .quale { position: absolute; left: 0; right: 0; top: 66px; display: flex; justify-content: center; gap: 6px; }
+.zv .quale button { position: relative; height: 44px; padding: 0 14px; color: rgba(17, 17, 17, .62); font: 700 15px Montserrat, sans-serif; white-space: nowrap; cursor: pointer; transition: color .12s; }
+.zv .quale button:hover, .zv .quale button[aria-pressed="true"] { color: var(--nero); }
+.zv .quale button::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 7px; height: 2px; background: var(--nero); transform: scaleX(0); transition: transform .2s cubic-bezier(.22, 1, .36, 1); }
+.zv .quale button[aria-pressed="true"]::after { transform: none; }
+.zv .giochi:has([data-stato="gioco"]:not([hidden])) .quale { opacity: 0; pointer-events: none; }
+.zv .gioco .testo { top: clamp(118px, 18vh, 170px); }
+/* Il numero sta dietro a tutto, enorme */
 .zv .conto { position: absolute; z-index: 1; left: 0; right: 0; top: 13vh; text-align: center; font-weight: 900; font-size: min(38vw, 50vh); letter-spacing: -.06em; line-height: .8; font-variant-numeric: tabular-nums; color: #F1D9B4; user-select: none; }
 .zv .conto.colpo { animation: zv-colpo .22s cubic-bezier(.2, 1.4, .4, 1); }
 @keyframes zv-colpo { from { transform: scale(1.09); } }
@@ -101,9 +111,10 @@ html.zv-html body { background: #FDEDD6; }
   .zv .testo, .zv #negozio .testo { top: 82px; right: 20px; max-width: none; }
   .zv .testo p { margin-top: .5em; }
   .zv .basso { font-size: 16px; text-wrap: balance; }
-  .zv #carta { top: 82px; }
   .zv .b { padding: 11px 15px; }
-  .zv #voto { top: 20vh; font-size: 42vw; }
+  .zv .quale { top: 60px; gap: 0; } .zv .quale button { padding: 0 9px; font-size: 13px; } .zv .quale button::after { left: 9px; right: 9px; }
+  .zv .gioco .testo { top: 112px; }
+  .zv .nastro { width: auto; margin: 2px -16px 0; } .zv .nastro .freccia { display: none; } .zv .nastro .corre { padding: 0 10px; } .zv .nastro .corre button { padding: 0 10px; }
   .zv #negozio { touch-action: pan-y; }
   .zv #negozio .testo { top: 78px; max-width: none; right: 20px; }
   .zv #negozio .testo p { max-width: none; margin-top: .4em; font-size: 15px; }
@@ -112,4 +123,4 @@ html.zv-html body { background: #FDEDD6; }
   .zv .taglie button { min-width: 40px; font-size: 15px; }
   .zv .film { left: 50%; transform: translateX(-50%); top: 25.5vh; height: 30vh; }
 }
-@media (prefers-reduced-motion: reduce) { .zv #voto { transition: none; transform: none; } }
+
