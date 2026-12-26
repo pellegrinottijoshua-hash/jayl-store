@@ -284,6 +284,22 @@
       "destination": "/api/orders?handler=prerender&path=/&site=zack"
     },
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?jayl\\.store"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "classic"
+        }
+      ],
+      "destination": "/tees/index.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/app.html"
     }

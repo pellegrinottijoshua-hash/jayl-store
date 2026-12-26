@@ -581,7 +581,10 @@ export default function ProductPage() {
     ? product?.sizes?.[1]?.id
     : (product?.sizes?.some((x) => x.id === 'M') ? 'M' : product?.sizes?.[0]?.id)
   const defaultSize  = pickDefault(product?.sizes,  dropDefaults?.size)  ?? fallbackSize
-  const defaultColor = pickDefault(product?.colors, dropDefaults?.color)
+  // ?color=: dalla home 3D (public/tees) la scheda si apre sul colore appena visto.
+  const linkColor    = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('color') : null
+  const defaultColor = pickDefault(product?.colors, linkColor)
+    ?? pickDefault(product?.colors, dropDefaults?.color)
     ?? pickDefault(product?.colors, product?.storeColors?.[0])
     ?? product?.colors?.[0]?.id
   // Tre colori, non sette: quello d'apertura, poi nero e bianco (vedi
@@ -597,7 +600,7 @@ export default function ProductPage() {
   const lowStock      = lowStockFor(product, colors, { inDrop: inDropNow, finished: finishedColor })
 
   const [selectedSize,  setSelectedSize]  = useState(defaultSize)
-  const [selectedColor, setSelectedColor] = useState(defaultColor)
+  const [selectedColor, setSelectedColor] = useState(defaultColor === finishedColor ? colors?.[0]?.id : defaultColor)
   // Lato di stampa (null = quello principale). Si torna al principale se il
   // colore scelto non offre l'altro lato.
   // Aperta da un vecchio link di una maglia front (formerIds): parte da Front.
@@ -606,6 +609,8 @@ export default function ProductPage() {
   const [printSide, setPrintSide] = useState(() => (
     // ?side=back: dalla home Zack con la felpa girata si arriva sul retro.
     typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('side') === 'back' ? 'back'
+    // ?side=front: dalla home 3D di jayl.store (public/tees) con «Front print» scelto.
+    : typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('side') === 'front' ? 'front'
     : product && product.id !== id ? 'front'
       : inDropNow && dropCfg?.current?.defaultSide === 'front' ? 'front'
       : null

@@ -21,6 +21,7 @@ import ZackProductPage from '@/pages/ZackProductPage'
 import CollectionPage from '@/pages/CollectionPage'
 import CookieBanner from '@/components/CookieBanner'
 import { useThemeStore } from '@/store/themeStore'
+import { useCartStore } from '@/store/cartStore'
 
 // Admin panel is owner-only + heavy (generate-assets, big editors) — lazy-load it
 // so its code and deps stay OUT of the storefront's main bundle.
@@ -87,6 +88,17 @@ function useSiteThemeAttribute(skip) {
   }, [siteTheme, skip])
 }
 
+// La home di jayl.store e' la pagina 3D statica public/tees (rewrite su "/" in
+// vercel.json). Tornandoci da dentro l'app serve un caricamento vero. Se invece
+// l'app e' partita proprio da "/" vuol dire che qui la 3D non c'e' (?classic,
+// browser senza WebGL 2): resta la home classica, e non si ricarica all'infinito.
+const BOOT_PATH = typeof window !== 'undefined' ? window.location.pathname : '/'
+function JaylHome() {
+  const to3d = BOOT_PATH !== '/'
+  useEffect(() => { if (to3d) window.location.reload() }, [to3d])
+  return to3d ? null : <HomePage />
+}
+
 // Una scheda nuova per ogni prodotto: senza key, passando da una maglia
 // all'altra (miniature "You may also like") React riusava la stessa pagina e
 // si portava dietro colore, taglia e lato scelti sul prodotto precedente.
@@ -134,6 +146,11 @@ export default function App() {
   // resta solo la home classica, quella di chi non ha WebGL.
   const isOldHome = isZack && pathname === '/' && !worldOn
 
+  // «Bag» nella home 3D: arriva con ?bag e apre il carrello.
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).has('bag')) useCartStore.getState().openCart()
+  }, [])
+
   useGA4PageTracking()
   useSiteThemeAttribute(isAdmin || isZack)
   const mainRef = useRef(null)
@@ -163,7 +180,7 @@ export default function App() {
         <Route path="*" element={
           <main ref={mainRef}>
             {away ? null : <Routes>
-              <Route path="/"                               element={SITE === 'jayl' ? <HomePage /> : worldOn ? <ZackWorldPage /> : <ZackHomePage />} />
+              <Route path="/"                               element={SITE === 'jayl' ? <JaylHome /> : worldOn ? <ZackWorldPage /> : <ZackHomePage />} />
               <Route path="/jayl"                           element={SITE === 'jayl' ? <Navigate to="/" replace /> : <HomePage />} />
               <Route path="/zack"                           element={<Navigate to="/" replace />} />
               <Route path="/art"                            element={<ArtPage />} />

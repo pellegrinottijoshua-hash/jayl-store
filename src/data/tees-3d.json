@@ -1,0 +1,1485 @@
+{
+ "hero": {
+  "telefono": null,
+  "computer": null
+ },
+ "collezioni": [
+  {
+   "id": "pokemon",
+   "nome": "Cool Pokémon",
+   "maglie": [
+    {
+     "id": "chansey-t-shirt",
+     "n": "chansey",
+     "nome": "Chansey",
+     "lati": [
+      "front",
+      "back"
+     ],
+     "lato": "back",
+     "colori": [
+      {
+       "id": "white",
+       "label": "White"
+      },
+      {
+       "id": "black",
+       "label": "Black"
+      },
+      {
+       "id": "azalea",
+       "label": "Azalea"
+      }
+     ],
+     "colore": "white",
+     "taglie": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+     ],
+     "aura": "#45a5b7",
+     "bbox": {
+      "front": [
+       0.6066,
+       0.0207,
+       0.9617,
+       0.281
+      ],
+      "back": [
+       0.0437,
+       0.0248,
+       0.9563,
+       0.7066
+      ]
+     },
+     "clip": true
+    },
+    {
+     "id": "sudowoodo-t-shirt-pok-mon-fan-art-tee-funny-pok-mon-gift",
+     "n": "sudowoodo",
+     "nome": "Sudowoodo",
+     "lati": [
+      "front",
+      "back"
+     ],
+     "lato": "back",
+     "colori": [
+      {
+       "id": "black",
+       "label": "Black"
+      },
+      {
+       "id": "military-green",
+       "label": "Military Green"
+      },
+      {
+       "id": "white",
+       "label": "White"
+      }
+     ],
+     "colore": "military-green",
+     "taglie": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+     ],
+     "aura": "#129a6c",
+     "bbox": {
+      "front": [
+       0.6448,
+       0.0,
+       1.0,
+       0.2686
+      ],
+      "back": [
+       0.071,
+       0.0289,
+       0.9836,
+       0.7273
+      ]
+     },
+     "clip": true
+    },
+    {
+     "id": "farfetch-d-t-shirt",
+     "n": "farfetchd",
+     "nome": "Farfetch'd",
+     "lati": [
+      "front",
+      "back"
+     ],
+     "lato": "back",
+     "colori": [
+      {
+       "id": "black",
+       "label": "Black"
+      },
+      {
+       "id": "white",
+       "label": "White"
+      },
+      {
+       "id": "military-green",
+       "label": "Military Green"
+      }
+     ],
+     "colore": "white",
+     "taglie": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+     ],
+     "aura": "#1c5fae",
+     "bbox": {
+      "front": [
+       0.6448,
+       0.0207,
+       0.9945,
+       0.2851
+      ],
+      "back": [
+       0.0546,
+       0.0579,
+       0.9672,
+       0.7438
+      ]
+     },
+     "clip": true
+    },
+    {
+     "id": "cool-snorlax-back-t-shirt",
+     "n": "snorlax",
+     "nome": "Snorlax",
+     "lati": [
+      "back",
+      "front"
+     ],
+     "lato": "back",
+     "colori": [
+      {
+       "id": "sand",
+       "label": "Sand"
+      },
+      {
+       "id": "black",
+       "label": "Black"
+      },
+      {
+       "id": "rs-sport-grey",
+       "label": "Rs Sport Grey"
+      },
+      {
+       "id": "white",
+       "label": "White"
+      },
+      {
+       "id": "military-green",
+       "label": "Military Green"
+      }
+     ],
+     "colore": "sand",
+     "taglie": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "aura": "#6fcaa0",
+     "bbox": {
+      "back": [
+       0.0383,
+       0.1364,
+       0.9617,
+       0.8636
+      ],
+      "front": [
+       0.6066,
+       0.0207,
+       0.9617,
+       0.2975
+      ]
+     },
+     "clip": true
+    },
+    {
+     "id": "cool-mewtwo-back-t-shirt",
+     "n": "mewtwo",
+     "nome": "Mewtwo",
+     "lati": [
+      "back",
+      "front"
+     ],
+     "lato": "back",
+     "colori": [
+      {
+       "id": "heather-navy",
+       "label": "Heather Navy"
+      },
+      {
+       "id": "black",
+       "label": "Black"
+      },
+      {
+       "id": "navy",
+       "label": "Navy"
+      },
+      {
+       "id": "white",
+       "label": "White"
+      },
+      {
+       "id": "purple",
+       "label": "Purple"
+      }
+     ],
+     "colore": "heather-navy",
+     "taglie": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "aura": "#a9dc3a",
+     "bbox": {
+      "back": [
+       0.0383,
+       0.1405,
+       0.9617,
+       0.8595
+      ],
+      "front": [
+       0.6066,
+       0.0207,
+       0.9617,
+       0.2975
+      ]
+     },
+     "clip": true
+    },
+    {
+     "id": "gengar-pok-mon-back-t-shirt-cool-anime-fan-art-gift-retro-90s-style-funny-pok-mon-lover-gift-gildan-64000",
+     "n": "gengar",
+     "nome": "Gengar",
+     "lati": [
+      "back",
+      "front"
+     ],
+     "lato": "back",
+     "colori": [
+      {
+       "id": "purple",
+       "label": "Purple"
+      },
+      {
+       "id": "black",
+       "label": "Black"
+      },
+      {
+       "id": "white",
+       "label": "White"
+      },
+      {
+       "id": "navy",
+       "label": "Navy"
+      }
+     ],
+     "colore": "purple",
+     "taglie": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "aura": "#f2cf1a",
+     "bbox": {
+      "back": [
+       0.0383,
+       0.1198,
+       0.9617,
+       0.8802
+      ],
+      "front": [
+       0.623,
+       0.0207,
+       0.9508,
+       0.2893
+      ]
+     },
+     "clip": true
+    },
+    {
+     "id": "cool-charmander-back-t-shirt",
+     "n": "charmander",
+     "nome": "Charmander",
+     "lati": [
+      "back",
+      "front"
+     ],
+     "lato": "back",
+     "colori": [
+      {
+       "id": "light-blue",
+       "label": "Light Blue"
+      },
+      {
+       "id": "white",
+       "label": "White"
+      },
+      {
+       "id": "red",
+       "label": "Red"
+      },
+      {
+       "id": "cardinal-red",
+       "label": "Cardinal Red"
+      },
+      {
+       "id": "black",
+       "label": "Black"
+      }
+     ],
+     "colore": "light-blue",
+     "taglie": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "aura": "#3a8fb8",
+     "bbox": {
+      "back": [
+       0.0383,
+       0.1529,
+       0.9617,
+       0.8471
+      ],
+      "front": [
+       0.6066,
+       0.0207,
+       0.9672,
+       0.2893
+      ]
+     },
+     "clip": true
+    },
+    {
+     "id": "meganium-back-print-shirt-funny-retro-90s-anime-graphic-tee-large-back-design-unisex-cotton-t-shirt-grass-pokemon-gift-for-him",
+     "n": "meganium",
+     "nome": "Meganium",
+     "lati": [
+      "back"
+     ],
+     "lato": "back",
+     "colori": [
+      {
+       "id": "azalea",
+       "label": "Azalea"
+      },
+      {
+       "id": "navy",
+       "label": "Navy"
+      },
+      {
+       "id": "white",
+       "label": "White"
+      },
+      {
+       "id": "black",
+       "label": "Black"
+      },
+      {
+       "id": "irish-green",
+       "label": "Irish Green"
+      },
+      {
+       "id": "light-blue",
+       "label": "Light Blue"
+      },
+      {
+       "id": "purple",
+       "label": "Purple"
+      }
+     ],
+     "colore": "purple",
+     "taglie": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "aura": "#8a55c4",
+     "bbox": {
+      "back": [
+       0.0437,
+       0.1529,
+       0.9563,
+       0.8471
+      ]
+     },
+     "clip": true
+    },
+    {
+     "id": "elekid-back-print-shirt-funny-retro-90s-anime-graphic-tee-large-back-design-unisex-cotton-t-shirt-electric-pokemon-gift-for-him",
+     "n": "elekid",
+     "nome": "Elekid",
+     "lati": [
+      "back"
+     ],
+     "lato": "back",
+     "colori": [
+      {
+       "id": "white",
+       "label": "White"
+      },
+      {
+       "id": "navy",
+       "label": "Navy"
+      },
+      {
+       "id": "red",
+       "label": "Red"
+      },
+      {
+       "id": "daisy",
+       "label": "Daisy"
+      },
+      {
+       "id": "royal",
+       "label": "Royal"
+      },
+      {
+       "id": "natural",
+       "label": "Natural"
+      },
+      {
+       "id": "light-blue",
+       "label": "Light Blue"
+      },
+      {
+       "id": "rs-sport-grey",
+       "label": "Rs Sport Grey"
+      },
+      {
+       "id": "black",
+       "label": "Black"
+      }
+     ],
+     "colore": "black",
+     "taglie": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "aura": "#febb39",
+     "bbox": {
+      "back": [
+       0.0437,
+       0.1529,
+       0.9563,
+       0.8967
+      ]
+     },
+     "clip": true
+    },
+    {
+     "id": "cool-charizard-pok-mon-t-shirt-cool-anime-fan-art-gift-retro-90s-style-funny-pok-mon-lover-gift-gildan-64000",
+     "n": "charizard",
+     "nome": "Charizard",
+     "lati": [
+      "front",
+      "back"
+     ],
+     "lato": "back",
+     "colori": [
+      {
+       "id": "white",
+       "label": "White"
+      },
+      {
+       "id": "cardinal-red",
+       "label": "Cardinal Red"
+      },
+      {
+       "id": "light-blue",
+       "label": "Light Blue"
+      },
+      {
+       "id": "black",
+       "label": "Black"
+      },
+      {
+       "id": "red",
+       "label": "Red"
+      }
+     ],
+     "colore": "white",
+     "taglie": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "aura": "#2beddb",
+     "bbox": {
+      "back": [
+       0.0383,
+       0.186,
+       0.9617,
+       0.814
+      ],
+      "front": [
+       0.6066,
+       0.0207,
+       0.9617,
+       0.2603
+      ]
+     },
+     "clip": false
+    },
+    {
+     "id": "psyduck-pok-mon-t-shirt-cool-anime-fan-art-gift-retro-90s-style-funny-pok-mon-lover-gift-gildan-64000",
+     "n": "psyduck",
+     "nome": "Psyduck",
+     "lati": [
+      "front",
+      "back"
+     ],
+     "lato": "back",
+     "colori": [
+      {
+       "id": "white",
+       "label": "White"
+      },
+      {
+       "id": "black",
+       "label": "Black"
+      },
+      {
+       "id": "daisy",
+       "label": "Daisy"
+      },
+      {
+       "id": "carolina-blue",
+       "label": "Carolina Blue"
+      }
+     ],
+     "colore": "white",
+     "taglie": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "aura": "#1e5ca8",
+     "bbox": {
+      "back": [
+       0.0383,
+       0.1488,
+       0.9617,
+       0.8471
+      ],
+      "front": [
+       0.6066,
+       0.0207,
+       0.9617,
+       0.2851
+      ]
+     },
+     "clip": false
+    },
+    {
+     "id": "cool-ditto-back-t-shirt",
+     "n": "ditto",
+     "nome": "Ditto",
+     "lati": [
+      "front",
+      "back"
+     ],
+     "lato": "back",
+     "colori": [
+      {
+       "id": "light-blue",
+       "label": "Light Blue"
+      },
+      {
+       "id": "white",
+       "label": "White"
+      },
+      {
+       "id": "azalea",
+       "label": "Azalea"
+      },
+      {
+       "id": "black",
+       "label": "Black"
+      }
+     ],
+     "colore": "light-blue",
+     "taglie": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "aura": "#47ca9e",
+     "bbox": {
+      "back": [
+       0.0383,
+       0.1405,
+       0.9617,
+       0.8595
+      ],
+      "front": [
+       0.6066,
+       0.0207,
+       0.9617,
+       0.2934
+      ]
+     },
+     "clip": false
+    },
+    {
+     "id": "cool-slowpoke-back-t-shirt",
+     "n": "slowpoke",
+     "nome": "Slowpoke",
+     "lati": [
+      "front",
+      "back"
+     ],
+     "lato": "back",
+     "colori": [
+      {
+       "id": "white",
+       "label": "White"
+      },
+      {
+       "id": "azalea",
+       "label": "Azalea"
+      },
+      {
+       "id": "black",
+       "label": "Black"
+      },
+      {
+       "id": "light-blue",
+       "label": "Light Blue"
+      }
+     ],
+     "colore": "white",
+     "taglie": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "aura": "#7a7de9",
+     "bbox": {
+      "back": [
+       0.0383,
+       0.157,
+       0.9617,
+       0.843
+      ],
+      "front": [
+       0.6066,
+       0.0207,
+       0.9617,
+       0.281
+      ]
+     },
+     "clip": false
+    },
+    {
+     "id": "cool-arcanine-back-shirt",
+     "n": "arcanine",
+     "nome": "Arcanine",
+     "lati": [
+      "front",
+      "back"
+     ],
+     "lato": "back",
+     "colori": [
+      {
+       "id": "red",
+       "label": "Red"
+      },
+      {
+       "id": "navy",
+       "label": "Navy"
+      },
+      {
+       "id": "cardinal-red",
+       "label": "Cardinal Red"
+      },
+      {
+       "id": "heather-maroon",
+       "label": "Heather Maroon"
+      },
+      {
+       "id": "black",
+       "label": "Black"
+      },
+      {
+       "id": "gold",
+       "label": "Gold"
+      },
+      {
+       "id": "white",
+       "label": "White"
+      }
+     ],
+     "colore": "red",
+     "taglie": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "aura": "#299fe1",
+     "bbox": {
+      "back": [
+       0.0383,
+       0.1529,
+       0.9617,
+       0.8926
+      ],
+      "front": [
+       0.6066,
+       0.0207,
+       0.9617,
+       0.3017
+      ]
+     },
+     "clip": false
+    },
+    {
+     "id": "blastoise-pok-mon-back-t-shirt-cool-anime-fan-art-gift-retro-90s-style-funny-pok-mon-lover-gift-gildan-64000",
+     "n": "blastoise",
+     "nome": "Blastoise",
+     "lati": [
+      "front",
+      "back"
+     ],
+     "lato": "back",
+     "colori": [
+      {
+       "id": "navy",
+       "label": "Navy"
+      },
+      {
+       "id": "white",
+       "label": "White"
+      },
+      {
+       "id": "carolina-blue",
+       "label": "Carolina Blue"
+      },
+      {
+       "id": "royal",
+       "label": "Royal"
+      },
+      {
+       "id": "black",
+       "label": "Black"
+      }
+     ],
+     "colore": "navy",
+     "taglie": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "aura": "#e9b249",
+     "bbox": {
+      "back": [
+       0.0383,
+       0.1529,
+       0.9617,
+       0.8471
+      ],
+      "front": [
+       0.6066,
+       0.0207,
+       0.9617,
+       0.2851
+      ]
+     },
+     "clip": false
+    },
+    {
+     "id": "cool-vileplume-back-t-shirt",
+     "n": "vileplume",
+     "nome": "Vileplume",
+     "lati": [
+      "front",
+      "back"
+     ],
+     "lato": "back",
+     "colori": [
+      {
+       "id": "white",
+       "label": "White"
+      },
+      {
+       "id": "military-green",
+       "label": "Military Green"
+      },
+      {
+       "id": "azalea",
+       "label": "Azalea"
+      },
+      {
+       "id": "irish-green",
+       "label": "Irish Green"
+      },
+      {
+       "id": "black",
+       "label": "Black"
+      }
+     ],
+     "colore": "white",
+     "taglie": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "aura": "#a83946",
+     "bbox": {
+      "back": [
+       0.0383,
+       0.1736,
+       0.9617,
+       0.8264
+      ],
+      "front": [
+       0.6066,
+       0.0207,
+       0.9617,
+       0.2686
+      ]
+     },
+     "clip": false
+    }
+   ]
+  },
+  {
+   "id": "eevees",
+   "nome": "Eevees",
+   "maglie": [
+    {
+     "id": "cool-eevee-t-shirt",
+     "n": "eevee",
+     "nome": "Eevee",
+     "lati": [
+      "front",
+      "back"
+     ],
+     "lato": "back",
+     "colori": [
+      {
+       "id": "white",
+       "label": "White"
+      },
+      {
+       "id": "natural",
+       "label": "Natural"
+      },
+      {
+       "id": "black",
+       "label": "Black"
+      }
+     ],
+     "colore": "white",
+     "taglie": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "aura": "#ae6b4a",
+     "bbox": {
+      "back": [
+       0.0601,
+       0.0,
+       0.9836,
+       0.8223
+      ],
+      "front": [
+       0.6066,
+       0.0207,
+       0.9617,
+       0.3306
+      ]
+     },
+     "clip": false
+    },
+    {
+     "id": "cool-vaporeon-t-shirt",
+     "n": "vaporeon",
+     "nome": "Vaporeon",
+     "lati": [
+      "front",
+      "back"
+     ],
+     "lato": "back",
+     "colori": [
+      {
+       "id": "white",
+       "label": "White"
+      },
+      {
+       "id": "light-blue",
+       "label": "Light Blue"
+      },
+      {
+       "id": "royal",
+       "label": "Royal"
+      },
+      {
+       "id": "black",
+       "label": "Black"
+      },
+      {
+       "id": "navy",
+       "label": "Navy"
+      }
+     ],
+     "colore": "white",
+     "taglie": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+     ],
+     "aura": "#ffe42e",
+     "bbox": {
+      "front": [
+       0.612,
+       0.0207,
+       0.9563,
+       0.3017
+      ],
+      "back": [
+       0.0492,
+       0.0124,
+       0.8798,
+       0.686
+      ]
+     },
+     "clip": false
+    },
+    {
+     "id": "jolteon-t-shirt-electric-type-pok-mon-fan-art-tee-eeveelution-gift",
+     "n": "jolteon",
+     "nome": "Jolteon",
+     "lati": [
+      "front",
+      "back"
+     ],
+     "lato": "back",
+     "colori": [
+      {
+       "id": "black",
+       "label": "Black"
+      },
+      {
+       "id": "white",
+       "label": "White"
+      },
+      {
+       "id": "daisy",
+       "label": "Daisy"
+      }
+     ],
+     "colore": "black",
+     "taglie": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+     ],
+     "aura": "#2a56a8",
+     "bbox": {
+      "front": [
+       0.6339,
+       0.0289,
+       0.9836,
+       0.3099
+      ],
+      "back": [
+       0.1475,
+       0.0372,
+       0.9891,
+       0.7107
+      ]
+     },
+     "clip": false
+    },
+    {
+     "id": "flareon-t-shirt-fire-type-pok-mon-fan-art-tee-eeveelution-gift",
+     "n": "flareon",
+     "nome": "Flareon",
+     "lati": [
+      "front",
+      "back"
+     ],
+     "lato": "back",
+     "colori": [
+      {
+       "id": "black",
+       "label": "Black"
+      },
+      {
+       "id": "red",
+       "label": "Red"
+      },
+      {
+       "id": "white",
+       "label": "White"
+      }
+     ],
+     "colore": "black",
+     "taglie": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+     ],
+     "aura": "#3c62a8",
+     "bbox": {
+      "front": [
+       0.6066,
+       0.0207,
+       0.9617,
+       0.3017
+      ],
+      "back": [
+       0.0437,
+       0.0124,
+       0.9617,
+       0.7562
+      ]
+     },
+     "clip": false
+    },
+    {
+     "id": "cool-espeon-t-shirt",
+     "n": "espeon",
+     "nome": "Espeon",
+     "lati": [
+      "front",
+      "back"
+     ],
+     "lato": "back",
+     "colori": [
+      {
+       "id": "black",
+       "label": "Black"
+      },
+      {
+       "id": "purple",
+       "label": "Purple"
+      },
+      {
+       "id": "white",
+       "label": "White"
+      }
+     ],
+     "colore": "black",
+     "taglie": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "aura": "#6664c9",
+     "bbox": {
+      "back": [
+       0.0055,
+       0.0,
+       0.9235,
+       0.7107
+      ],
+      "front": [
+       0.6011,
+       0.0207,
+       1.0,
+       0.3306
+      ]
+     },
+     "clip": false
+    },
+    {
+     "id": "umbreon-t-shirt-dark-type-pok-mon-fan-art-tee-gamer-gift",
+     "n": "umbreon",
+     "nome": "Umbreon",
+     "lati": [
+      "front",
+      "back"
+     ],
+     "lato": "back",
+     "colori": [
+      {
+       "id": "white",
+       "label": "White"
+      },
+      {
+       "id": "black",
+       "label": "Black"
+      }
+     ],
+     "colore": "white",
+     "taglie": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "aura": "#fec451",
+     "bbox": {
+      "back": [
+       0.0437,
+       0.0083,
+       0.9563,
+       0.8264
+      ],
+      "front": [
+       0.6011,
+       0.0207,
+       1.0,
+       0.376
+      ]
+     },
+     "clip": false
+    },
+    {
+     "id": "cool-leafeon-t-shirt",
+     "n": "leafeon",
+     "nome": "Leafeon",
+     "lati": [
+      "front",
+      "back"
+     ],
+     "lato": "back",
+     "colori": [
+      {
+       "id": "irish-green",
+       "label": "Irish Green"
+      },
+      {
+       "id": "military-green",
+       "label": "Military Green"
+      },
+      {
+       "id": "white",
+       "label": "White"
+      },
+      {
+       "id": "black",
+       "label": "Black"
+      }
+     ],
+     "colore": "irish-green",
+     "taglie": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "aura": "#1ea87b",
+     "bbox": {
+      "back": [
+       0.0109,
+       0.0,
+       0.8798,
+       0.7273
+      ],
+      "front": [
+       0.5628,
+       0.0207,
+       0.9508,
+       0.343
+      ]
+     },
+     "clip": false
+    },
+    {
+     "id": "cool-glaceon-t-shirt",
+     "n": "glaceon",
+     "nome": "Glaceon",
+     "lati": [
+      "front",
+      "back"
+     ],
+     "lato": "back",
+     "colori": [
+      {
+       "id": "carolina-blue",
+       "label": "Carolina Blue"
+      },
+      {
+       "id": "navy",
+       "label": "Navy"
+      },
+      {
+       "id": "light-blue",
+       "label": "Light Blue"
+      },
+      {
+       "id": "royal",
+       "label": "Royal"
+      },
+      {
+       "id": "white",
+       "label": "White"
+      },
+      {
+       "id": "black",
+       "label": "Black"
+      }
+     ],
+     "colore": "carolina-blue",
+     "taglie": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "aura": "#4586a8",
+     "bbox": {
+      "back": [
+       0.1366,
+       0.0124,
+       1.0,
+       0.5372
+      ],
+      "front": [
+       0.5574,
+       0.0331,
+       1.0,
+       0.3058
+      ]
+     },
+     "clip": false
+    },
+    {
+     "id": "cool-sylveon-t-shirt",
+     "n": "sylveon",
+     "nome": "Sylveon",
+     "lati": [
+      "front",
+      "back"
+     ],
+     "lato": "back",
+     "colori": [
+      {
+       "id": "azalea",
+       "label": "Azalea"
+      },
+      {
+       "id": "black",
+       "label": "Black"
+      },
+      {
+       "id": "white",
+       "label": "White"
+      },
+      {
+       "id": "light-blue",
+       "label": "Light Blue"
+      },
+      {
+       "id": "carolina-blue",
+       "label": "Carolina Blue"
+      }
+     ],
+     "colore": "azalea",
+     "taglie": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "aura": "#1e82a8",
+     "bbox": {
+      "back": [
+       0.1093,
+       0.0,
+       1.0,
+       0.7025
+      ],
+      "front": [
+       0.6011,
+       0.0331,
+       0.9727,
+       0.3223
+      ]
+     },
+     "clip": false
+    }
+   ]
+  },
+  {
+   "id": "legendary",
+   "nome": "Legendary",
+   "maglie": [
+    {
+     "id": "cool-celebi-t-shirt",
+     "n": "celebi",
+     "nome": "Celebi",
+     "lati": [
+      "front",
+      "back"
+     ],
+     "lato": "back",
+     "colori": [
+      {
+       "id": "white",
+       "label": "White"
+      },
+      {
+       "id": "irish-green",
+       "label": "Irish Green"
+      },
+      {
+       "id": "black",
+       "label": "Black"
+      }
+     ],
+     "colore": "white",
+     "taglie": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+     ],
+     "aura": "#ffeb2e",
+     "bbox": {
+      "front": [
+       0.6503,
+       0.0207,
+       1.0,
+       0.281
+      ],
+      "back": [
+       0.0601,
+       0.0331,
+       0.9727,
+       0.7107
+      ]
+     },
+     "clip": false
+    },
+    {
+     "id": "ho-oh-t-shirt-legendary-pok-mon-fan-art-tee-gamer-gift",
+     "n": "hooh",
+     "nome": "Ho-Oh",
+     "lati": [
+      "front",
+      "back"
+     ],
+     "lato": "back",
+     "colori": [
+      {
+       "id": "white",
+       "label": "White"
+      },
+      {
+       "id": "heather-red",
+       "label": "Heather Red"
+      },
+      {
+       "id": "black",
+       "label": "Black"
+      }
+     ],
+     "colore": "white",
+     "taglie": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+     ],
+     "aura": "#2256bc",
+     "bbox": {
+      "front": [
+       0.6448,
+       0.0124,
+       0.9945,
+       0.281
+      ],
+      "back": [
+       0.0383,
+       0.0,
+       0.9563,
+       0.7025
+      ]
+     },
+     "clip": false
+    },
+    {
+     "id": "cool-lugia-t-shirt",
+     "n": "lugia",
+     "nome": "Lugia",
+     "lati": [
+      "front",
+      "back"
+     ],
+     "lato": "back",
+     "colori": [
+      {
+       "id": "heather-royal",
+       "label": "Heather Royal"
+      },
+      {
+       "id": "black",
+       "label": "Black"
+      },
+      {
+       "id": "white",
+       "label": "White"
+      }
+     ],
+     "colore": "heather-royal",
+     "taglie": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+     ],
+     "aura": "#2466ac",
+     "bbox": {
+      "front": [
+       0.6503,
+       0.0165,
+       1.0,
+       0.2397
+      ],
+      "back": [
+       0.153,
+       0.0083,
+       0.9563,
+       0.5165
+      ]
+     },
+     "clip": false
+    }
+   ]
+  }
+ ]
+}

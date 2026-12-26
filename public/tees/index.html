@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>JAYL — Cool Pokémon tees, printed for you</title>
+<meta name="description" content="Pokémon fan art tees, printed for you when you order. Front or back print. Free worldwide shipping.">
+<link rel="canonical" href="https://jayl.store/"><link rel="icon" type="image/png" href="/favicon.png">
+<meta property="og:site_name" content="JAYL"><meta property="og:type" content="website"><meta property="og:title" content="JAYL — Cool Pokémon tees"><meta property="og:description" content="Printed for you when you order. Free worldwide shipping."><meta property="og:image" content="https://jayl.store/api/og">
+<script>
+/* Senza WebGL 2, o se il 3D non parte: la home classica, con gli stessi parametri. */
+(function () {
+  function classica() { var q = new URLSearchParams(location.search); q.set('classic', '1'); location.replace('/?' + q); }
+  var gl = null; try { gl = document.createElement('canvas').getContext('webgl2'); } catch (e) {}
+  if (!gl) return classica();
+  var x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext();
+  function rotta() { if (!document.body || !document.body.classList.contains('aperta')) classica(); }
+  addEventListener('unhandledrejection', rotta);
+  addEventListener('error', function (e) { if (e.error || (e.target && e.target.tagName === 'SCRIPT' && /\/tees\//.test(e.target.src))) rotta(); }, true);
+})();
+</script>
+<script>
+  /* Website ID — Umami Cloud → Settings → Websites → Edit → Website ID.
+     Con null lo script NON si carica e trackUmami() è un no-op. */
+  window.__jaylUmamiId = '3b187707-e34c-4148-90b9-ae7b4ff9d002';
+  /* Filtro prima di ogni invio:
+     - /admin non si conta, e il browser che lo apre smette di essere
+       contato (umami.disabled). Idem aprendo il sito con ?notrack.
+     - dell'URL restano solo i parametri utm_*: via fbclid, session id e
+       client secret di Stripe, qualunque altro identificativo.
+     - l'id ordine nella pagina di conferma diventa un percorso generico.
+     - del referrer esterno restano dominio e percorso, non la query. */
+  window.__jaylUmamiBeforeSend = function (type, payload) {
+    try {
+      if (location.pathname.indexOf('/admin') === 0 || /[?&]notrack\b/.test(location.search)) {
+        localStorage.setItem('umami.disabled', '1');
+        return false;
+      }
+    } catch (e) {}
+    try {
+      var u = new URL(payload.url, location.origin), keep = new URLSearchParams();
+      u.searchParams.forEach(function (v, k) { if (/^utm_/.test(k)) keep.append(k, v); });
+      u.search = keep.toString();
+      u.hash = '';
+      u.pathname = u.pathname.replace(/^\/order-confirmation\/.*/, '/order-confirmation');
+      payload.url = u.toString();
+    } catch (e) {}
+    try {
+      if (payload.referrer && /^https?:/.test(payload.referrer)) {
+        var r = new URL(payload.referrer);
+        payload.referrer = r.origin + r.pathname;
+      }
+    } catch (e) {}
+    return payload;
+  };
+  if (window.__jaylUmamiId) {
+    var s = document.createElement('script');
+    s.async = true;
+    s.id = 'jayl-umami';
+    s.src = 'https://cloud.umami.is/script.js';
+    s.setAttribute('data-website-id', window.__jaylUmamiId);
+    s.setAttribute('data-domains', 'jayl.store,www.jayl.store,zacktheduck.com');
+    s.setAttribute('data-before-send', '__jaylUmamiBeforeSend');
+    s.setAttribute('data-performance', 'true');
+    document.head.appendChild(s);
+  }
+</script>
+<meta name="theme-color" content="#0b0b0a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Tenor+Sans&display=swap" rel="stylesheet">
+<link rel="modulepreload" href="/tees/vendor/three.module.min.js"><link rel="preload" href="/tees/maglia/maglia.bin" as="fetch" crossorigin>
+<link rel="stylesheet" href="/tees/stile.css">
+</head>
+<body>
+<header class="testa"><a href="/" aria-label="JAYL, home"><img src="/tees/logo.svg" alt="JAYL"></a><nav><a href="#fila" id="aFila">Collections</a><a href="/objects">All tees</a><a href="/objects?bag=1" id="bag">Bag</a></nav></header>
+<main>
+  <h1 class="solo-lettori">JAYL, Cool Pokémon tees</h1>
+  <noscript><p style="padding:90px 20px"><a href="/objects">See all tees</a></p></noscript>
+  <section class="atto" id="scelta"><div class="fermo"><div class="banco">
+    <div class="nome cresce"><span id="nome"></span><span id="prezzo"></span></div>
+    <div class="dischi cresce" id="dischi" role="group" aria-label="Choose a tee"></div>
+    <div class="compra cresce"><div class="lati" id="lati"><button data-l="front">Front print</button><button data-l="back">Back print</button></div><a class="vai" id="vai" href="#">Choose your size</a></div>
+  </div></div></section>
+  <section class="atto" id="guarda"><div class="fermo">
+    <div class="nota"><h2>Printed for you.</h2><p>The ink goes straight into the cotton, only when you order.</p></div>
+    <div class="nota"><h2>Soft cotton.</h2><p>Light, with a double stitch on the hem and sleeves.</p></div>
+    <div class="nota"><h2>JAYL inside.</h2><p>Our logo, printed in the collar.</p></div>
+  </div></section>
+  <section class="atto" id="fila"><div class="fermo"><div class="banco"><div class="collezioni" id="collezioni" role="group" aria-label="Collections" hidden></div><div class="nome"><span id="fPrezzo"></span></div><a class="vai" id="fVai" href="#">See this tee</a></div></div></section>
+  <section class="muro"><h2>Choose yours.</h2><div class="galleria" id="galleria"></div>
+    <div class="fatti"><div><b>4.9 on Etsy</b><p>20 reviews, 90+ tees sold.</p></div><div><b>Free shipping</b><p>Worldwide.</p></div><div><b>Printed near you</b><p>Made to order at the print shop nearest you. Ready in 2–4 business days.</p></div></div>
+    <form class="posta" id="posta"><label for="email">Never miss a new release.</label><div><input id="email" type="email" required autocomplete="email" placeholder="your@email.com"><button>Join the waitlist</button></div><p id="postaEsito" role="status"></p></form>
+    <footer class="piede"><img src="/tees/logo.svg" alt="JAYL"><nav aria-label="Footer"><a href="https://zacktheduck.com/">Zack the Duck</a><a href="https://www.instagram.com/jayl_store/">Instagram</a><a href="https://www.tiktok.com/@jayl.store">TikTok</a><a href="/contact">Contact</a><a href="/track">Track order</a><a href="/shipping">Shipping</a><a href="/returns">Returns</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/cookies">Cookies</a></nav></footer></section>
+</main>
+<div class="velo"></div>
+<script src="/tees/vendor/gsap.min.js"></script>
+<script type="module" src="/tees/casa.js"></script>
+</body>
+</html>
